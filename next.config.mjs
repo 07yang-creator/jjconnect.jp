@@ -18,29 +18,31 @@ const nextConfig = {
         destination: 'https://www.jjconnect.jp/:path*',
         permanent: true,
       },
+      // Retired pages (2026-12 reform): products taken offline, Arena / publishing removed, old login.
+      ...[
+        ['/mansion_home.html', '/services.html'],
+        ['/mansion_info.html', '/services.html'],
+        ['/property_report.html', '/services.html'],
+        ['/property_report_info.html', '/services.html'],
+        ['/ai.html', '/'],
+        ['/home.html', '/'],
+        ['/category.html', '/'],
+        ['/feed', '/'],
+        ['/publish', '/'],
+        ['/admin-console.html', '/admin'],
+        ['/admin.html', '/admin'],
+        ['/admin_dashboard.html', '/admin'],
+        ['/backend-status.html', '/'],
+        ['/login.html', '/login'],
+        ['/profile.html', '/account'],
+      ].map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
   },
   async rewrites() {
     return [
       { source: '/', destination: '/index.html' },
     ];
-  },
-  async headers() {
-    return [
-      {
-        source: '/admin_dashboard.html',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate' },
-        ],
-      },
-      {
-        source: '/admin-console.html',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate' },
-        ],
-      },
-    ];
-  },
+  }
 };
 
 export default nextConfig;

@@ -1,295 +1,89 @@
 /**
- * JJConnect 通用导航栏组件
- * 动态生成导航栏，支持登录状态检测和产品下拉菜单
+ * JJCONNECT shared chrome for the static pages: navbar (with the member menu) + footer.
+ * Who is signed in comes from GET /api/me (Auth.js session in the Neon members database).
  */
 
 (function() {
     'use strict';
-    
-    const API_ENDPOINT = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) ? 'http://localhost:8787' : (window.JJCONNECT_CONFIG?.workerUrl || 'https://jjconnect-auth-worker.07-yang.workers.dev');
-    const supabaseCfg = window.JJCONNECT_CONFIG || {};
-    let runtimeAuthProvider = (supabaseCfg.authProvider || 'supabase').toLowerCase();
 
-    function isAuth0() {
-        return runtimeAuthProvider === 'auth0';
-    }
-
-    function createSafeStorage() {
-        const memory = {};
-        const canUseLocalStorage = (() => {
-            try {
-                if (typeof localStorage === 'undefined') return false;
-                const testKey = '__jjc_storage_test__';
-                localStorage.setItem(testKey, '1');
-                localStorage.removeItem(testKey);
-                return true;
-            } catch (_) {
-                return false;
-            }
-        })();
-
-        return {
-            getItem(key) {
-                if (canUseLocalStorage) {
-                    try {
-                        const value = localStorage.getItem(key);
-                        if (value !== null) return value;
-                    } catch (_) {
-                        // fallback to memory storage
-                    }
-                }
-                return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null;
-            },
-            setItem(key, value) {
-                memory[key] = String(value);
-                if (!canUseLocalStorage) return;
-                try {
-                    localStorage.setItem(key, String(value));
-                } catch (_) {
-                    // Ignore quota/storage errors and keep in memory.
-                }
-            },
-            removeItem(key) {
-                delete memory[key];
-                if (!canUseLocalStorage) return;
-                try {
-                    localStorage.removeItem(key);
-                } catch (_) {
-                    // Ignore storage errors.
-                }
-            }
-        };
-    }
-
-    let supabase = null;
-    /** Avoid multiple GoTrueClient instances for the same project (same browser storage key). */
-    let supabaseCacheKey = '';
-
-    function recreateSupabaseClient() {
-        const cfg = window.JJCONNECT_CONFIG || {};
-        const url = cfg.supabaseUrl;
-        const key = cfg.supabaseAnonKey;
-        if (!window.supabase || !url || !key) {
-            supabase = null;
-            supabaseCacheKey = '';
-            return;
-        }
-        const nextKey = String(url) + '\0' + String(key);
-        if (supabase && supabaseCacheKey === nextKey) {
-            return;
-        }
-        supabaseCacheKey = nextKey;
-        supabase = window.supabase.createClient(url, key, {
-            auth: {
-                storage: createSafeStorage(),
-                detectSessionInUrl: true
-            }
-        });
-    }
-
-    recreateSupabaseClient();
-
-    /** Shared browser Supabase client for static pages (e.g. login.html). */
-    window.__jjc_getSupabaseBrowserClient = function() {
-        recreateSupabaseClient();
-        return supabase;
-    };
-
-    /** Align with Next `/api/public-config` (JJC_AUTH_PROVIDER precedence) so Sign in uses Auth0 without editing jjc-default-config.js. */
-    async function mergeRemotePublicConfig() {
-        const origin = typeof window !== 'undefined' && window.location.origin ? window.location.origin : '';
-        if (!origin || origin === 'null') return;
-        if (typeof window !== 'undefined' && window.__JJC_SKIP_REMOTE_PUBLIC_CONFIG__ === true) return;
-        if (typeof document !== 'undefined' && document.documentElement && document.documentElement.hasAttribute('data-jjc-skip-public-config')) return;
-        try {
-            const res = await fetch(origin + '/api/public-config', { credentials: 'include' });
-            if (!res.ok) return;
-            const text = await res.text();
-            if (!text || !String(text).trim()) return;
-            let j;
-            try {
-                j = JSON.parse(text);
-            } catch (_) {
-                return;
-            }
-            if (!j || typeof j !== 'object') return;
-            window.JJCONNECT_CONFIG = Object.assign({}, window.JJCONNECT_CONFIG || {}, {
-                authProvider: j.authProvider || (window.JJCONNECT_CONFIG && window.JJCONNECT_CONFIG.authProvider),
-                supabaseUrl: j.supabaseUrl || (window.JJCONNECT_CONFIG && window.JJCONNECT_CONFIG.supabaseUrl),
-                supabaseAnonKey: j.supabaseAnonKey || (window.JJCONNECT_CONFIG && window.JJCONNECT_CONFIG.supabaseAnonKey),
-            });
-            runtimeAuthProvider = ((window.JJCONNECT_CONFIG || {}).authProvider || 'supabase').toLowerCase();
-            recreateSupabaseClient();
-        } catch (_) {
-            /* keep JJCONNECT_CONFIG defaults */
-        }
-    }
-    
-    /** Root-relative so logo/home work on nested App Router paths (e.g. /article/…). */
-    /** Bundled mark: `public/brand/jjconnect-logo.png` (no WordPress path). Fallback: JJ monogram SVG. */
     const LOGO_IMG_PRIMARY = '/brand/jjconnect-logo.png';
     const LOGO_IMG_FALLBACK = '/brand/jjconnect-logo.png';
 
     const USER_PLACEHOLDER_SVG = '<svg class="jjc-user-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
 
-    function signInHrefForCurrentPage() {
-        const returnPath = typeof window !== 'undefined'
-            ? (window.location.pathname || '') + (window.location.search || '')
-            : '/';
-        return isAuth0()
-            ? `/auth/login?returnTo=${encodeURIComponent(returnPath)}`
-            : `/login?next=${encodeURIComponent(returnPath)}`;
+    function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    /**
-     * 生成导航栏 HTML
-     */
-    function createNavbarHTML(isLoggedIn, userData) {
+    function signInHrefForCurrentPage() {
+        const returnPath = (window.location.pathname || '/') + (window.location.search || '');
+        return '/login?next=' + encodeURIComponent(returnPath);
+    }
+
+    /** Services menu items (desktop + mobile). */
+    const SERVICES = [
+        { href: '/raft_info.html', icon: '🚢', label: 'RAFT2.03' },
+    ];
+
+    function createNavbarHTML(user) {
+        const isLoggedIn = !!user;
+        const isAdmin = !!(user && user.isAdmin);
         const signInHref = signInHrefForCurrentPage();
-        const currentRole = userData?.role || 'T';
-        const isAdmin = currentRole === 'A';
-        const canUseAiTool = isLoggedIn && currentRole !== 'T';
-        let monoPageLinkDesktop = '';
-        let monoPageLinkMobile = '';
-        if (currentRole === 'B') {
-            monoPageLinkDesktop = '<a href="mono_bb.html" class="jjc-user-dropdown-item">Mono Page BB</a>';
-            monoPageLinkMobile = '<a href="mono_bb.html" class="jjc-mobile-link">Mono Page BB</a>';
-        } else if (currentRole === 'CB') {
-            monoPageLinkDesktop = '<a href="mono_cb.html" class="jjc-user-dropdown-item">Mono Page CB</a>';
-            monoPageLinkMobile = '<a href="mono_cb.html" class="jjc-mobile-link">Mono Page CB</a>';
-        } else if (currentRole === 'VB') {
-            monoPageLinkDesktop = '<a href="mono_vb.html" class="jjc-user-dropdown-item">Mono Page VB</a>';
-            monoPageLinkMobile = '<a href="mono_vb.html" class="jjc-mobile-link">Mono Page VB</a>';
-        }
-        const avatarUrl = userData?.avatar_url || (typeof localStorage !== 'undefined' ? localStorage.getItem('jjc_avatar_url') : null);
-        const avatarSrc = avatarUrl ? (avatarUrl.startsWith('http') ? avatarUrl : (API_ENDPOINT || (typeof window !== 'undefined' && window.location.origin) || '') + avatarUrl) : '';
+        const avatar = user && user.image
+            ? '<img class="jjc-user-avatar" src="' + esc(user.image) + '" alt="" referrerpolicy="no-referrer">'
+            : USER_PLACEHOLDER_SVG;
+        const servicesDesktop = SERVICES.map((s) =>
+            '<a href="' + s.href + '" class="jjc-nav-dropdown-item"><span class="jjc-nav-dropdown-icon">' + s.icon + '</span><span>' + s.label + '</span></a>'
+        ).join('');
+        const servicesMobile = SERVICES.map((s) =>
+            '<a href="' + s.href + '" class="jjc-mobile-service-link"><span>' + s.icon + '</span><span>' + s.label + '</span></a>'
+        ).join('');
         return `
         <nav class="jjc-navbar">
             <div class="jjc-navbar-container">
-                <!-- Logo -->
                 <a href="/" class="jjc-navbar-logo" aria-label="JJCONNECT home">
                     <img src="${LOGO_IMG_PRIMARY}" alt="" height="40" decoding="async" onerror="this.onerror=null;this.src='${LOGO_IMG_FALLBACK}'">
                     <span>JJCONNECT</span>
                 </a>
-                
-                <!-- 导航链接（桌面端） -->
+
                 <div class="jjc-navbar-nav">
-                    <!-- Services dropdown -->
                     <div class="jjc-nav-dropdown" id="jjc-services-dropdown">
-                        <a href="services.html" class="jjc-nav-link jjc-nav-dropdown-toggle">Services</a>
-                        <div class="jjc-nav-dropdown-menu">
-                            <a href="/raft_info.html" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">🚢</span>
-                                <span>RAFT2.03</span>
-                            </a>
-                            <a href="/mansion_info.html" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">🏢</span>
-                                <span>Mansion Manager</span>
-                            </a>
-                            <a href="/property_report_info.html" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">📊</span>
-                                <span>Property Report</span>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Arena dropdown -->
-                    <div class="jjc-nav-dropdown" id="jjc-arena-dropdown">
-                        <a href="#" class="jjc-nav-link jjc-nav-dropdown-toggle">Arena</a>
-                        <div class="jjc-nav-dropdown-menu">
-                            <a href="admin-console.html" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">🛠️</span>
-                                <span>Admin Console</span>
-                            </a>
-                            <a href="/publish" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">✍️</span>
-                                <span>Writing Articles</span>
-                            </a>
-                            <a href="home.html" class="jjc-nav-dropdown-item">
-                                <span class="jjc-nav-dropdown-icon">📄</span>
-                                <span>Articles</span>
-                            </a>
-                        </div>
+                        <a href="/services.html" class="jjc-nav-link jjc-nav-dropdown-toggle">Services</a>
+                        <div class="jjc-nav-dropdown-menu">${servicesDesktop}</div>
                     </div>
                     <a href="/ai-katsuyo.html" class="jjc-nav-link">AIかつよ</a>
-                    ${canUseAiTool ? '<a href="ai.html" class="jjc-nav-link">✨AI empowered</a>' : ''}
-                    <a href="about.html" class="jjc-nav-link">About Us</a>
                 </div>
-                
-                <!-- 用户区域：已登录为头像+菜单；未登录为占位图标，点击去登录 -->
+
                 <div class="jjc-navbar-user">
                     ${isLoggedIn ? `
                         <div class="jjc-user-menu">
-                            <button type="button" class="jjc-user-button" id="jjc-user-menu-btn" aria-label="Account menu" aria-haspopup="true">
-                                ${avatarSrc ? '<img class="jjc-user-avatar" src="' + avatarSrc + '" alt="" referrerpolicy="no-referrer">' : USER_PLACEHOLDER_SVG}
-                            </button>
+                            <button type="button" class="jjc-user-button" id="jjc-user-menu-btn" aria-label="Account menu" aria-haspopup="true">${avatar}</button>
                             <div class="jjc-user-dropdown" id="jjc-user-dropdown">
-                                <a href="profile.html?view=own" class="jjc-user-dropdown-item">My Profile</a>
-                                ${isAdmin ? '<a href="admin-console.html" class="jjc-user-dropdown-item">Admin Console</a>' : ''}
-                                ${monoPageLinkDesktop}
-                                <button id="jjc-logout-btn" class="jjc-user-dropdown-item">Logout</button>
+                                <a href="/account" class="jjc-user-dropdown-item">マイページ</a>
+                                ${isAdmin ? '<a href="/admin" class="jjc-user-dropdown-item">管理</a>' : ''}
+                                <button id="jjc-logout-btn" class="jjc-user-dropdown-item">ログアウト</button>
                             </div>
                         </div>
                     ` : `
-                        <a href="${signInHref}" class="jjc-user-button jjc-user-button--guest" id="jjc-user-signin-link" aria-label="Sign in">
-                            ${USER_PLACEHOLDER_SVG}
-                        </a>
+                        <a href="${signInHref}" class="jjc-user-button jjc-user-button--guest" id="jjc-user-signin-link" aria-label="Sign in">${USER_PLACEHOLDER_SVG}</a>
                     `}
                 </div>
-                
-                <!-- 移动端菜单按钮 -->
-                <button class="jjc-mobile-toggle" id="jjc-mobile-toggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+
+                <button class="jjc-mobile-toggle" id="jjc-mobile-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
                 </button>
             </div>
-            
-            <!-- 移动端菜单 -->
+
             <div class="jjc-mobile-menu" id="jjc-mobile-menu">
                 <div class="jjc-mobile-divider"></div>
-                <a href="services.html" class="jjc-mobile-link" style="font-weight: 600;">Services</a>
-                <div class="jjc-mobile-services">
-                    <a href="/raft_info.html" class="jjc-mobile-service-link">
-                        <span>🚢</span>
-                        <span>RAFT2.03</span>
-                    </a>
-                    <a href="/mansion_info.html" class="jjc-mobile-service-link">
-                        <span>🏢</span>
-                        <span>Mansion Manager</span>
-                    </a>
-                    <a href="/property_report_info.html" class="jjc-mobile-service-link">
-                        <span>📊</span>
-                        <span>Property Report</span>
-                    </a>
-                </div>
-                
-                <div class="jjc-mobile-divider"></div>
-                <a href="#" class="jjc-mobile-link" style="font-weight: 600;" onclick="event.preventDefault();">Arena</a>
-                <div class="jjc-mobile-services">
-                    <a href="admin-console.html" class="jjc-mobile-service-link">
-                        <span>🛠️</span>
-                        <span>Admin Console</span>
-                    </a>
-                    <a href="/publish" class="jjc-mobile-service-link">
-                        <span>✍️</span>
-                        <span>Writing Articles</span>
-                    </a>
-                    <a href="home.html" class="jjc-mobile-service-link">
-                        <span>📄</span>
-                        <span>Articles</span>
-                    </a>
-                </div>
+                <a href="/services.html" class="jjc-mobile-link" style="font-weight: 600;">Services</a>
+                <div class="jjc-mobile-services">${servicesMobile}</div>
                 <a href="/ai-katsuyo.html" class="jjc-mobile-link">AIかつよ</a>
-                ${canUseAiTool ? '<a href="ai.html" class="jjc-mobile-link">✨AI empowered</a>' : ''}
-                <a href="about.html" class="jjc-mobile-link">About Us</a>
-                
                 <div class="jjc-mobile-divider"></div>
                 ${isLoggedIn ? `
-                    <a href="profile.html?view=own" class="jjc-mobile-link">My Profile</a>
-                    <div class="jjc-mobile-user" aria-hidden="true">${avatarSrc ? '<img class="jjc-mobile-avatar" src="' + avatarSrc + '" alt="" referrerpolicy="no-referrer">' : '<span class="jjc-mobile-user-fallback">👤</span>'}</div>
-                    ${isAdmin ? '<a href="admin-console.html" class="jjc-mobile-link">Admin Console</a>' : ''}
-                    ${monoPageLinkMobile}
-                    <button id="jjc-mobile-logout" class="jjc-mobile-link">Logout</button>
+                    <a href="/account" class="jjc-mobile-link">マイページ</a>
+                    ${isAdmin ? '<a href="/admin" class="jjc-mobile-link">管理</a>' : ''}
+                    <button id="jjc-mobile-logout" class="jjc-mobile-link">ログアウト</button>
                 ` : `
                     <a href="${signInHref}" class="jjc-mobile-link">Sign in</a>
                 `}
@@ -297,111 +91,40 @@
         </nav>
         `;
     }
-    
-    /**
-     * 检查登录状态
-     */
+
+    let mePromise = null;
+    /** The signed-in member, or null. Cached per page load; also used by other scripts (window.JJCNavbar.me). */
+    function fetchMe() {
+        if (!mePromise) {
+            mePromise = fetch('/api/me', { credentials: 'include', cache: 'no-store' })
+                .then((r) => (r.ok ? r.json() : { user: null }))
+                .then((j) => (j && j.user) || null)
+                .catch(() => null);
+        }
+        return mePromise;
+    }
+
     async function checkAuthStatus() {
-        if (isAuth0()) {
-            try {
-                const res = await fetch('/api/me', { credentials: 'include' });
-                if (!res.ok) return { isLoggedIn: false, userData: null };
-                const payload = await res.json();
-                if (!payload?.isLoggedIn || !payload?.userData) {
-                    return { isLoggedIn: false, userData: null };
-                }
-                return { isLoggedIn: true, userData: payload.userData };
-            } catch (error) {
-                console.error('Auth0 auth check failed:', error);
-                return { isLoggedIn: false, userData: null };
-            }
-        }
-
-        if (!supabase) {
-            return { isLoggedIn: false, userData: null };
-        }
-
-        try {
-            const { data: sessionData } = await supabase.auth.getSession();
-            const session = sessionData?.session;
-            if (!session) {
-                return { isLoggedIn: false, userData: null };
-            }
-
-            const user = session.user;
-            const { data: profileData, error: profileError } = await supabase
-                .from('profiles')
-                .select('role, avatar_url, display_name')
-                .eq('id', user.id)
-                .single();
-            if (profileError) {
-                console.warn('Failed to load profile role, fallback to T:', profileError);
-            }
-            const meta = user?.user_metadata || {};
-            const avatarFromMeta =
-                meta.avatar_url || meta.picture || meta.profile_image_url || meta.photo_url || null;
-            return {
-                isLoggedIn: true,
-                userData: {
-                    username:
-                        profileData?.display_name ||
-                        meta.username ||
-                        meta.name ||
-                        user?.email ||
-                        'User',
-                    email: user?.email || '',
-                    avatar_url: profileData?.avatar_url || avatarFromMeta || null,
-                    role: profileData?.role || 'T'
-                }
-            };
-        } catch (error) {
-            console.error('Auth check failed:', error);
-            return { isLoggedIn: false, userData: null };
-        }
-    }
-    
-    /** Clear Next/Supabase SSR auth cookies (no-op if not on app origin). */
-    async function clearServerSupabaseSession() {
-        const origin = typeof window !== 'undefined' && window.location.origin ? window.location.origin : '';
-        if (!origin || origin === 'null') return;
-        try {
-            await fetch(origin + '/api/auth/sign-out', { method: 'POST', credentials: 'include' });
-        } catch (_) {
-            /* static hosting / offline */
-        }
+        const user = await fetchMe();
+        return { isLoggedIn: !!user, userData: user };
     }
 
-    /**
-     * 退出登录
-     */
+    /** Auth.js sign-out: needs its CSRF token, then reload. */
     async function handleLogout() {
-        const clearLocalChrome = () => {
-            localStorage.removeItem('user_info');
-            localStorage.removeItem('jjc_avatar_url');
-            document.cookie = 'jjc_sb_access_token=; Path=/; Max-Age=0; SameSite=Lax';
-        };
-
-        if (isAuth0()) {
-            clearLocalChrome();
-            await clearServerSupabaseSession();
-            window.location.href = `/auth/logout?returnTo=${encodeURIComponent(window.location.origin)}`;
-            return;
-        }
-
-        const finalize = () => {
-            clearLocalChrome();
-            window.location.reload();
-        };
-
         try {
-            if (supabase) await supabase.auth.signOut();
+            const { csrfToken } = await fetch('/api/auth/csrf', { credentials: 'include' }).then((r) => r.json());
+            await fetch('/api/auth/signout', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ csrfToken, callbackUrl: window.location.href }),
+            });
         } catch (error) {
             console.error('Logout failed:', error);
         }
-        await clearServerSupabaseSession();
-        finalize();
+        window.location.reload();
     }
-    
+
     /**
      * 生成 Footer HTML
      */
@@ -413,7 +136,11 @@
                 <div class="jjc-footer-logo">
                     <img src="${LOGO_IMG_PRIMARY}" alt="" height="40" decoding="async" onerror="this.onerror=null;this.src='${LOGO_IMG_FALLBACK}'">
                     <span class="jjc-footer-copy">©JJCONNECT 2025</span>
-                    <a href="/support" class="jjc-footer-support-link" style="display:block;margin-top:8px;font-size:0.8125rem;color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Help &amp; support</a>
+                    <span style="display:block;margin-top:8px;font-size:0.8125rem;">
+                        <a href="/about.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">About Us</a>
+                        <span style="opacity:0.5;margin:0 6px;">·</span>
+                        <a href="/support" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Help &amp; support</a>
+                    </span>
                 </div>
                 
                 <!-- Social Media Links -->
@@ -448,8 +175,6 @@
         if (window.__JJC_NAVBAR_INIT_DONE__) {
             return;
         }
-        await mergeRemotePublicConfig();
-
         // 检查是否已存在导航栏 (id check or class check)
         if (document.getElementById('jjconnect-navbar') || document.querySelector('.jjc-navbar')) {
             window.__JJC_NAVBAR_INIT_DONE__ = true;
@@ -457,11 +182,11 @@
         }
         
         // 检查登录状态
-        const { isLoggedIn, userData } = await checkAuthStatus();
-        
-        // 创建临时容器以解析 HTML
+        const user = await fetchMe();
+        const isLoggedIn = !!user;
+
         const temp = document.createElement('div');
-        temp.innerHTML = createNavbarHTML(isLoggedIn, userData);
+        temp.innerHTML = createNavbarHTML(user);
         const navElement = temp.firstElementChild;
         
         if (navElement) {
@@ -477,6 +202,7 @@
     /** Ensure refresh can bypass the flag to actually update the UI */
     async function refreshNavbar() {
         window.__JJC_NAVBAR_INIT_DONE__ = false;
+        mePromise = null;
         document.getElementById('jjconnect-navbar')?.remove();
         document.querySelector('.jjc-navbar')?.remove();
         return initNavbar();
@@ -507,27 +233,6 @@
      * 设置事件监听
      */
     function setupEventListeners(isLoggedIn) {
-        // Arena dropdown
-        const arenaDropdown = document.getElementById('jjc-arena-dropdown');
-        if (arenaDropdown) {
-            const toggle = arenaDropdown.querySelector('.jjc-nav-dropdown-toggle');
-            toggle.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                arenaDropdown.classList.toggle('active');
-            });
-            document.addEventListener('click', (e) => {
-                if (!arenaDropdown.contains(e.target)) {
-                    arenaDropdown.classList.remove('active');
-                }
-            });
-            arenaDropdown.querySelectorAll('.jjc-nav-dropdown-item').forEach((item) => {
-                item.addEventListener('click', () => {
-                    arenaDropdown.classList.remove('active');
-                });
-            });
-        }
-
         // Services dropdown
         const servicesDropdown = document.getElementById('jjc-services-dropdown');
         if (servicesDropdown) {
@@ -615,6 +320,7 @@
         refresh: refreshNavbar,
         refreshFooter: initFooter,
         logout: handleLogout,
-        checkAuth: checkAuthStatus
+        checkAuth: checkAuthStatus,
+        me: fetchMe
     };
 })();

@@ -298,8 +298,6 @@
 </head>
 <body>
     <!-- Navbar will be injected here -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="jjc-default-config.js"></script>
 <script src="navbar.js"></script>
     
     <!-- Hero Section -->
@@ -430,111 +428,19 @@
     </div>
     
     <!-- Login Modal -->
-    <div class="modal" id="login-modal">
-        <div class="modal-content">
-            <button class="modal-close" id="modal-close">&times;</button>
-            <h2>Sign In to Continue</h2>
-            <div id="message-container"></div>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="username">Email</label>
-                    <input type="text" id="username" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" required>
-                </div>
-                <button type="submit" class="cta-button" style="width: 100%;">Sign In</button>
-            </form>
-            <p style="text-align: center; margin-top: 1rem;">
-                Don't have an account? <a href="login.html" style="color: var(--product-color);">Register now</a>
-            </p>
-        </div>
-    </div>
-    
     <script>
-        const API_ENDPOINT = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) ? 'http://localhost:8787' : (window.JJCONNECT_CONFIG?.workerUrl || 'https://jjconnect-auth-worker.07-yang.workers.dev');
-        const supabaseCfg = window.JJCONNECT_CONFIG || {};
-        const SUPABASE_URL = supabaseCfg.supabaseUrl;
-        const SUPABASE_ANON_KEY = supabaseCfg.supabaseAnonKey;
-        const supabaseClient = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
-        
-        // Check if user is logged in
-        async function checkAuth() {
-            if (!supabaseClient) return false;
-
-            try {
-                const { data } = await supabaseClient.auth.getSession();
-                return !!data?.session;
-            } catch (error) {
-                return false;
-            }
+        async function isSignedIn() {
+            const me = window.JJCNavbar && window.JJCNavbar.me
+                ? await window.JJCNavbar.me()
+                : await fetch('/api/me', { credentials: 'include' }).then((r) => r.json()).then((j) => j.user).catch(() => null);
+            return !!me;
         }
-        
-        // Show modal
-        function showModal() {
-            document.getElementById('login-modal').classList.add('active');
+        function goSignIn(next) {
+            window.location.href = '/login?next=' + encodeURIComponent(next);
         }
-        
-        // Hide modal
-        function hideModal() {
-            document.getElementById('login-modal').classList.remove('active');
-        }
-        
-        // Show message
-        function showMessage(text, type = 'success') {
-            const container = document.getElementById('message-container');
-            container.innerHTML = `<div class="alert alert-${type}">${text}</div>`;
-            setTimeout(() => container.innerHTML = '', 3000);
-        }
-        
-        // Handle login
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('username').value.trim();
-            const password = document.getElementById('password').value;
-            
-            try {
-                const { data, error } = await supabaseClient.auth.signInWithPassword({
-                    email,
-                    password
-                });
-                
-                if (!error && data?.session) {
-                    localStorage.setItem('user_info', JSON.stringify(data.user || {}));
-                    showMessage('Login successful! Redirecting...');
-                    setTimeout(() => {
-                        window.location.href = 'raft_home.html';
-                    }, 1000);
-                } else {
-                    showMessage(error?.message || 'Login failed', 'error');
-                }
-            } catch (error) {
-                showMessage('Network error, please try again', 'error');
-            }
-        });
-        
-        // Enter system button handler
         document.getElementById('enter-system-btn').addEventListener('click', async () => {
-            const isLoggedIn = await checkAuth();
-            if (!isLoggedIn) {
-                showModal();
-            } else {
-                window.location.href = 'raft_home.html';
-            }
-        });
-        
-        // Close modal
-        document.getElementById('modal-close').addEventListener('click', hideModal);
-        
-        // Close modal on outside click
-        document.getElementById('login-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'login-modal') {
-                hideModal();
-            }
+            if (await isSignedIn()) window.location.href = '/raft_home.html';
+            else goSignIn('/raft_home.html');
         });
     </script>
 </body>

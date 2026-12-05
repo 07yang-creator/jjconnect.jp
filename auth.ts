@@ -1,0 +1,81 @@
+/**
+ * Members login (Auth.js v5). Accounts and sessions live in the Neon members database
+ * (db/schema.sql); sign-in with Google or with an e-mailed link (sent through Resend).
+ *
+ * Env: AUTH_SECRET, DATABASE_URL, AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET (falls back to the older
+ * google_0auth_client_id / google_0auth_client_secret), RESEND_API_KEY, ADMIN_EMAILS
+ * (comma-separated; those members become admins on sign-in).
+ */
+import NextAuth, { type DefaultSession } from 'next-auth';
+import NeonAdapter from '@auth/neon-adapter';
+import Google from 'next-auth/providers/google';
+import Resend from 'next-auth/providers/resend';
+import { Pool } from '@neondatabase/serverless';
+import { DEFAULT_FROM_EMAIL } from '@/lib/email';
+
+declare module 'next-auth' {
+  interface Session {
+    user: { id: string; role: 'member' | 'admin' } & DefaultSession['user'];
+  }
+}
+
+export function adminEmails(): string[] {
+  return (process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** Share the login with jp.jjconnect.jp: in production the session cookie is set on .jjconnect.jp. */
+const COOKIE_DOMAIN = process.env.VERCEL_ENV === 'production' ? '.jjconnect.jp' : undefined;
+
+export const { handlers, auth, signIn, signOut } = NextAuth(() => {
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  return {
+    adapter: NeonAdapter(pool),
+    session: { strategy: 'database', maxAge: 60 * 60 * 24 * 60 },
+    trustHost: true,
+    providers: [
+      Google({
+        clientId: process.env.AUTH_GOOGLE_ID || process.env.google_0auth_client_id,
+        clientSecret: process.env.AUTH_GOOGLE_SECRET || process.env.google_0auth_client_secret,
+        // Google verifies the address, so a member who first used an e-mail link keeps one account.
+        allowDangerousEmailAccountLinking: true,
+      }),
+      Resend({
+        apiKey: process.env.RESEND_API_KEY,
+        from: process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL,
+      }),
+    ],
+    pages: { signIn: '/login', verifyRequest: '/login?sent=1', error: '/login' },
+    cookies: COOKIE_DOMAIN
+      ? {
+          sessionToken: {
+            name: '__Secure-authjs.session-token',
+            options: { httpOnly: true, sameSite: 'lax', path: '/', secure: true, domain: COOKIE_DOMAIN },
+          },
+        }
+      : undefined,
+    callbacks: {
+      async session({ session, user }) {
+        const u = user as typeof user & { role?: 'member' | 'admin' };
+        session.user.id = String(u.id);
+        session.user.role = u.role === 'admin' ? 'admin' : 'member';
+        return session;
+      },
+    },
+    events: {
+      // Promote ADMIN_EMAILS on every sign-in, so the owner is admin whichever way they log in.
+      async signIn({ user }) {
+        const email = user.email?.toLowerCase();
+        if (!email || !adminEmails().includes(email)) return;
+        const p = new Pool({ connectionString: process.env.DATABASE_URL });
+        try {
+          await p.query(`update users set role = 'admin' where lower(email) = $1 and role <> 'admin'`, [email]);
+        } finally {
+          await p.end();
+        }
+      },
+    },
+  };
+});

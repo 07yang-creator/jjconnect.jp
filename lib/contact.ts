@@ -1,31 +1,23 @@
 /**
- * Public contact forms (feedback.html, About subscribe / logo).
- * Stores into public.contact_messages (migration 019) and mails the site owner.
+ * Public contact forms (feedback.html; About subscribe / logo).
+ * Rows go to contact_messages in the members database (db/schema.sql); attachments to the
+ * private Vercel Blob store under contact/<form>/…; the owner is mailed through Resend.
  */
-
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { escapeHtml } from './escape-html';
 import { REVIEW_ADMIN_EMAIL, sendEmail } from './email';
 
-export const CONTACT_BUCKET = 'contact-uploads';
 export const CONTACT_FORMS = ['feedback', 'subscribe', 'logo'] as const;
 export type ContactForm = (typeof CONTACT_FORMS)[number];
 
 export const MAX_FILES = 10;
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
-/** Photos / videos for feedback; images only for logos. */
-export function isAllowedType(form: ContactForm, type: string): boolean {
-  if (form === 'logo') return /^image\//.test(type);
-  if (form === 'feedback') return /^(image|video)\//.test(type);
-  return false;
-}
+export const UPLOAD_TYPES: Record<'feedback' | 'logo', string[]> = {
+  feedback: ['image/*', 'video/*'],
+  logo: ['image/*'],
+};
 
-/** Untyped service-role client (contact_messages is not in types/database). */
-export function contactAdminClient(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+export function siteOrigin(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jjconnect.jp').replace(/\/$/, '');
 }
 
 export interface ContactInput {
@@ -42,11 +34,10 @@ export interface ContactInput {
   page_url?: string;
 }
 
-const clip = (v: unknown, n: number) =>
-  typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined;
+const clip = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Validate and normalise a request body. Returns an error message (Japanese, shown to the visitor) or the input. */
+/** Validate a request body. Returns a message for the visitor (Japanese) or the clean input. */
 export function parseContactInput(body: Record<string, unknown>): ContactInput | string {
   const form = body.form as ContactForm;
   if (!CONTACT_FORMS.includes(form)) return '不正なリクエストです。';
@@ -64,7 +55,7 @@ export function parseContactInput(body: Record<string, unknown>): ContactInput |
     page_url: clip(body.page_url, 500),
     attachments: Array.isArray(body.attachments)
       ? body.attachments
-          .filter((p): p is string => typeof p === 'string' && p.startsWith(`${form}/`) && !p.includes('..'))
+          .filter((p): p is string => typeof p === 'string' && p.startsWith(`contact/${form}/`) && !p.includes('..'))
           .slice(0, MAX_FILES)
       : [],
   };
@@ -90,17 +81,10 @@ const FORM_LABEL: Record<ContactForm, string> = {
   logo: 'ロゴ送付',
 };
 
-/** Mail the owner. Attachments are linked with signed URLs valid for 7 days. */
-export async function notifyOwner(
-  id: string,
-  input: ContactInput,
-  supabase: SupabaseClient
-): Promise<boolean> {
-  const links: string[] = [];
-  for (const path of input.attachments ?? []) {
-    const { data } = await supabase.storage.from(CONTACT_BUCKET).createSignedUrl(path, 7 * 24 * 3600);
-    if (data?.signedUrl) links.push(data.signedUrl);
-  }
+/** Mail the owner. Attachments link to the admin-only file route. */
+export async function notifyOwner(id: number, input: ContactInput): Promise<boolean> {
+  const origin = siteOrigin();
+  const links = (input.attachments ?? []).map((p) => `${origin}/api/admin/file?path=${encodeURIComponent(p)}`);
 
   const rows: [string, string | undefined][] = [
     ['お名前', input.name],
@@ -124,14 +108,16 @@ export async function notifyOwner(
         `<tr><th align="left" valign="top" style="white-space:nowrap;color:#555">${k}</th><td style="white-space:pre-wrap">${escapeHtml(v!)}</td></tr>`
     )
     .join('')}</table>
-${links.length ? `<p><strong>添付ファイル（7日間有効）</strong><br>${links.map((u, i) => `<a href="${escapeHtml(u)}">ファイル ${i + 1}</a>`).join('<br>')}</p>` : ''}
-<p style="color:#888;font-size:12px">ID: ${escapeHtml(id)}${input.email ? ' · このメールに返信すると送信者に届きます' : ''}</p></div>`;
+${links.length ? `<p><strong>添付ファイル</strong>（管理者ログインが必要）<br>${links.map((u, i) => `<a href="${escapeHtml(u)}">ファイル ${i + 1}</a>`).join('<br>')}</p>` : ''}
+<p><a href="${origin}/admin">管理ページで見る</a></p>
+<p style="color:#888;font-size:12px">No. ${id}${input.email ? ' · このメールに返信すると送信者に届きます' : ''}</p></div>`;
 
   const text = [
     FORM_LABEL[input.form],
     ...shown.map(([k, v]) => `${k}: ${v}`),
     ...links.map((u, i) => `ファイル ${i + 1}: ${u}`),
-    `ID: ${id}`,
+    `管理ページ: ${origin}/admin`,
+    `No. ${id}`,
   ].join('\n');
 
   const res = await sendEmail({ to: REVIEW_ADMIN_EMAIL, subject, html, text, replyTo: input.email });
