@@ -73,6 +73,14 @@
 
 站长的原则：Supabase 只给需要多层次、按数据段分配权限的多用户应用（Rakusalab、孵化器里的两个项目）。官网和日语学习站没有这种需求，所以不用 Supabase，**但仍然要有会员**：要能登录，还要存会员自己的数据（自己发布的文章、浏览记录、学习进度等）。这些用更简单的方案来做（站长 2026-12-05 澄清）。torimemo 将来会变复杂，安排另议。
 
+**会员系统方案（2026-12-05 定，代码已写好，在本地提交 `839643f`、`6c3a5b8`，未推送）**：Auth.js v5（Google 加邮箱登录链接）＋ Neon Postgres（Vercel Marketplace，库名 `neon-charcoal-queen`，连 jjconnect.jp 和 jp-learn）＋ 私有 Vercel Blob `jjconnect-files`。表结构见 `db/schema.sql`。
+
+上线前站长要做的：
+- [ ] 在 Neon 的 SQL Editor 里运行 `db/schema.sql`
+- [ ] Vercel 环境变量：`AUTH_SECRET`、`RESEND_API_KEY`、`ADMIN_EMAILS`
+- [ ] Google OAuth 凭据加上两条 redirect URI（`https://www.jjconnect.jp/api/auth/callback/google` 和 `http://localhost:3100/api/auth/callback/google`）
+- [ ] Neon 断开 ym 和 jjcashflowdiary 的连接（误连）
+
 以下为当时的分析：
 
 - 现状：官网线上连的是 Supabase `iagbrhyqatsccwdlxoww`。按 JJcashflow `docs/INCUBATOR.md`，这是 jjpp / BIT 的免费位 ①，第二阶段会暂停释放。官网的登录和用户资料都寄住在里面
