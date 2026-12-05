@@ -251,3 +251,7 @@
   .ja-earn-lines p, .ja-earn h2.ja-earn-title { margin-right: 0; }
   .ja-slogan, .ja-earn-ja { padding-right: 0; }
 }
+
+.ja-card-ja { font-size: 0.8em; font-weight: 600; color: var(--a-soft); margin-left: 0.35em; }
+.ja-card-link { display: inline-block; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--a-blue); text-decoration: none; }
+.ja-card-link:hover { color: var(--a-blue-dark); text-decoration: underline; }
