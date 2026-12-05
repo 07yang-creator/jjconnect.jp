@@ -41,6 +41,9 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/', destination: '/index.html' },
+      // Language versions (scripts/build-site.mjs): /zh-tw and /en are their home pages.
+      { source: '/zh-tw', destination: '/zh-tw/index.html' },
+      { source: '/en', destination: '/en/index.html' },
     ];
   }
 };

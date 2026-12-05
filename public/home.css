@@ -1,0 +1,117 @@
+/* Home page top (hero + "Present by" + Drop a Message). Replaces the old Kadence/WordPress styles; look unchanged. */
+body {
+  margin: 0;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: #1A202C;
+}
+
+.jh-hero {
+  position: relative;
+  min-height: 66vh;
+  display: flex;
+  align-items: center;
+  padding: 48px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.jh-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jh-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #747f8f;
+  opacity: 0.3;
+}
+.jh-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1290px;
+  margin: 0 auto;
+}
+.jh-hero-line {
+  margin: 0;
+  max-width: 75%;
+  font-size: 6rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 8px 8px 8px #2D3748;
+}
+
+.jh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  min-width: 180px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  color: #2B6CB0;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.jh-btn:hover {
+  background: #2B6CB0;
+  color: #fff;
+  border-color: #2B6CB0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43, 108, 176, 0.3);
+}
+.jh-btn--explore {
+  margin-top: calc(72px + 2rem);
+  opacity: 0.5;
+  min-width: 135px;
+  padding: 0.5rem 1.5rem;
+}
+.jh-btn--explore:hover { opacity: 1; }
+
+.jh-present {
+  text-align: center;
+  padding: 1.25rem 1.5rem 4rem;
+}
+.jh-present-by {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #215387;
+}
+.jh-board {
+  display: block;
+  width: 100%;
+  max-width: 1024px;
+  height: auto;
+  margin: 0 auto;
+}
+.jh-message {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #2D3748;
+}
+.jh-btn--drop { margin-top: 5rem; }
+
+@media (max-width: 1024px) {
+  .jh-hero-line { font-size: 2rem; }
+}
+@media (max-width: 767px) {
+  .jh-hero { padding: 32px 24px; }
+  .jh-btn { padding: 0.6rem 1.5rem; font-size: 14px; min-width: 150px; }
+  .jh-message { font-size: 0.9rem; }
+  .jh-btn--drop { margin-top: 3rem; }
+}

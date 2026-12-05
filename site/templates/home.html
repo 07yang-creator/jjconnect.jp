@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{@htmlLang}}">
+<head>
+{{>head}}
+<link rel="stylesheet" href="/home.css">
+<title>{{page.home.title}}</title>
+<meta name="description" content="{{page.home.description}}">
+</head>
+<body>
+<script src="/navbar.js"></script>
+<main>
+  <section class="jh-hero">
+    <img class="jh-hero-bg" src="/wp-content/uploads/2025/09/三浦海岸-2025-2-1024x576.jpg" srcset="/wp-content/uploads/2025/09/三浦海岸-2025-2-1024x576.jpg 1024w, /wp-content/uploads/2025/09/三浦海岸-2025-2-1536x864.jpg 1536w, /wp-content/uploads/2025/09/三浦海岸-2025-2-2048x1152.jpg 2048w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    <div class="jh-hero-inner">
+      <p class="jh-hero-line">GET CONNECTED,</p>
+      <p class="jh-hero-line">GET BEYOND.</p>
+      <a class="jh-btn jh-btn--explore" href="#about">{{home.explore}}</a>
+    </div>
+  </section>
+
+  <section class="jh-present">
+    <p class="jh-present-by">{{home.presentBy}}</p>
+    <img class="jh-board" src="/wp-content/uploads/2025/11/company-front-door-board_0001_カブシキガイシャ・ジェイジェイコネクト-1-1024x207.jpg" srcset="/wp-content/uploads/2025/11/company-front-door-board_0001_カブシキガイシャ・ジェイジェイコネクト-1-1024x207.jpg 1024w, /wp-content/uploads/2025/11/company-front-door-board_0001_カブシキガイシャ・ジェイジェイコネクト-1-2048x414.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" width="1024" height="207" alt="株式会社JJCONNECT">
+    <p class="jh-message">{{home.message}}</p>
+    <a class="jh-btn jh-btn--drop" href="/feedback.html" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span>{{home.drop}}</span>
+    </a>
+  </section>
+
+{{>about}}
+</main>
+<script src="/vendor/vercel-blob-client.js"></script>
+<script src="/about-section.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "langs": [
+    { "code": "ja", "htmlLang": "ja", "prefix": "" },
+    { "code": "zh-tw", "htmlLang": "zh-Hant-TW", "prefix": "/zh-tw" },
+    { "code": "en", "htmlLang": "en", "prefix": "/en" }
+  ],
+  "pages": [
+    { "path": "/", "template": "home.html", "file": "index.html" },
+    { "path": "/about.html", "template": "about.html", "file": "about.html" }
+  ]
+}

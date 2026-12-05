@@ -1,0 +1,166 @@
+<!-- About JJCONNECT（由 scripts/build-site.mjs 生成；改这里的模板或 site/i18n/*.json，不要直接改 public/ 下的页面） -->
+<div class="jjc-about" id="about">
+
+  <section class="ja-wrap">
+    <div class="ja-who">
+      <div class="ja-who-figure">
+        <ol class="ja-journey" aria-label="{{journey.label}}">
+          <li><span class="ja-journey-when">{{journey.1.when}}</span><span class="ja-journey-what">{{journey.1.what}}</span></li>
+          <li><span class="ja-journey-when">{{journey.2.when}}</span><span class="ja-journey-what">{{journey.2.what}}</span></li>
+          <li><span class="ja-journey-when">{{journey.3.when}}</span><span class="ja-journey-what">{{journey.3.what}}</span></li>
+        </ol>
+        <div class="ja-stats">
+          <div><div class="ja-stat-num">2</div><div class="ja-stat-label">RAFT 2.03</div></div>
+          <div><div class="ja-stat-num">98</div><div class="ja-stat-label">TapTap Conn</div></div>
+          <div><div class="ja-stat-num">60yr</div><div class="ja-stat-label">{{stats.insights}}</div></div>
+        </div>
+      </div>
+      <div class="ja-who-text ja-text">
+        <span class="ja-eyebrow">{{who.eyebrow}}</span>
+        <h2 class="ja-title">{{who.title}}</h2>
+        <p>{{who.p1}}</p>
+        <p>{{who.p2}}</p>
+        <p>{{who.p3}}</p>
+        <p>{{who.p4}}</p>
+        <p>{{who.p5}}</p>
+        <p>{{who.sign}}</p>
+      </div>
+    </div>
+  </section>
+{{#if who_en.title}}
+  <div class="ja-bg">
+    <section class="ja-wrap">
+      <div class="ja-en">
+        <div class="ja-en-text">
+          <span class="ja-eyebrow">{{who_en.eyebrow}}</span>
+          <h2 class="ja-title">{{who_en.title}}</h2>
+          <p>{{who_en.p1}}</p>
+          <p>{{who_en.p2}}</p>
+          <p>{{who_en.p3}}</p>
+          <p>{{who_en.p4}}</p>
+          <p>{{who_en.p5}}</p>
+          <p><br>{{who.sign}}</p>
+        </div>
+        <img class="ja-hex" src="/wp-content/uploads/2025/08/close-up-of-a-laptop-screen-displaying-team-683x1024.jpeg" width="683" height="1024" alt="Close-up of a laptop screen displaying team collaboration discussing a business project." loading="lazy" decoding="async">
+      </div>
+    </section>
+  </div>
+{{/if}}
+  <section class="ja-wrap">
+    <div class="ja-deliver">
+      <div class="ja-deliver-photo">
+        <img src="/wp-content/uploads/2025/08/construction-site-view-in-Shinjuku-576x1024.jpg" width="576" height="1024" alt="" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <span class="ja-eyebrow">{{deliver.eyebrow}}</span>
+        <h2 class="ja-title">{{deliver.title}}</h2>
+        <div class="ja-cards">
+          <div class="ja-card">
+            {{>check}}
+            <div>
+              <h3><strong>RAFT</strong> 2.03</h3>
+              <p class="ja-card-sub">{{deliver.raft.sub}}</p>
+              <p>{{deliver.raft.text}}</p>
+            </div>
+          </div>
+          <div class="ja-card">
+            {{>check}}
+            <div>
+              <h3>Rakusalab <span class="ja-card-ja">落札ラボ</span></h3>
+              <p class="ja-card-sub">{{deliver.rakusa.sub}}</p>
+              <p>{{deliver.rakusa.text}}</p>
+            </div>
+          </div>
+          <div class="ja-card">
+            {{>check}}
+            <div>
+              <h3>AIかつよ</h3>
+              <p class="ja-card-sub">{{deliver.katsuyo.sub}}</p>
+              <p>{{deliver.katsuyo.text}}</p>
+              <a class="ja-card-link" href="/ai-katsuyo.html">{{deliver.katsuyo.link}}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ja-bg">
+    <section class="ja-wrap ja-forms">
+      <div class="ja-form-row">
+        <div class="ja-form-head">
+          <h2>{{contact.title}}</h2>
+          <h3>{{contact.lead}}</h3>
+        </div>
+        <form class="ja-form-box" id="ja-subscribe" novalidate>
+          <h3>{{contact.ask}}</h3>
+          <input type="email" name="email" placeholder="{{contact.email}}" autocomplete="email" required aria-label="{{contact.email}}">
+          <div class="ja-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="ja-btn">{{contact.submit}}</button>
+          <p class="ja-status" role="status"></p>
+        </form>
+      </div>
+
+      <div class="ja-form-row">
+        <div class="ja-form-head">
+          <h2>{{logo.title}}</h2>
+          <h3>{{logo.lead}}</h3>
+        </div>
+        <form class="ja-form-box" id="ja-logo" novalidate>
+          <h3>{{logo.ask}}</h3>
+          <label for="ja-logo-name">{{logo.name}}</label>
+          <input type="text" id="ja-logo-name" name="name" placeholder="{{logo.name}}" autocomplete="name" required>
+          <label for="ja-logo-company">{{logo.company}}</label>
+          <input type="text" id="ja-logo-company" name="company" placeholder="{{logo.companyPh}}" autocomplete="organization">
+          <label for="ja-logo-file">{{logo.file}}</label>
+          <input type="file" id="ja-logo-file" name="logo" accept="image/*" multiple required>
+          <div class="ja-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="ja-btn">{{logo.submit}}</button>
+          <p class="ja-note">{{logo.note}}</p>
+          <p class="ja-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <section class="ja-wrap">
+    <span class="ja-eyebrow ja-center">{{team.eyebrow}}</span>
+    <h2 class="ja-title ja-center">{{team.title}}</h2>
+    <div class="ja-team">
+      <div class="ja-member">
+        <img src="/wp-content/uploads/2025/08/a-laptop-screen-shows-a-coding-application-with-a-calculator-design-in-a-tech-office-setting.-907489-2048x1536.jpg" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div><p class="ja-member-name">Judy Chiu</p><p class="ja-member-role">{{team.champion}}</p><span class="ja-member-tag">{{team.tag}}</span></div>
+      </div>
+      <div class="ja-member">
+        <img src="/wp-content/uploads/2025/08/DSC8665-1024x683.jpg" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div><p class="ja-member-name">Yano Gin</p><p class="ja-member-role">{{team.duty}}</p><span class="ja-member-tag">{{team.tag}}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ja-earn">
+    <div class="ja-earn-inner">
+      <div class="ja-earn-col">
+        <h2 class="ja-earn-title">Earn this Connection.</h2>
+        <div class="ja-earn-lines">
+          <p>{{earn.l1}}</p>
+          <p>{{earn.l2}}</p>
+          <p>{{earn.l3}}</p>
+          <p>{{earn.l4}}</p>
+          <p>{{earn.l5}}</p>
+        </div>
+        <a href="/services.html" class="ja-btn">{{earn.more}}</a>
+        <p class="ja-slogan">{{earn.slogan}}</p>
+        <div class="ja-earn-ja">
+          <p>{{earn.p1}}</p>
+          <p>{{earn.p2}}</p>
+          <p>{{earn.p3}}</p>
+          <p>{{earn.p4}}</p>
+          <p>{{earn.p5}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- /About JJCONNECT -->

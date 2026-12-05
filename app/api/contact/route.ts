@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { query } from '@/lib/db';
-import { notifyOwner, parseContactInput } from '@/lib/contact';
+import { contactMessages, notifyOwner, parseContactInput } from '@/lib/contact';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +54,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error('[contact]', e);
-    return NextResponse.json({ error: '送信に失敗しました。時間をおいて再度お試しください。' }, { status: 500 });
+    return NextResponse.json({ error: contactMessages(body.lang).fail }, { status: 500 });
   }
 }

@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About JJCONNECT | JJCONNECT</title>
-<meta name="description" content="About JJCONNECT — 私たちは何者？">
 <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+<link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/about.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/about.html">
+<link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/about.html">
 <link rel="stylesheet" href="/navbar.css">
 <link rel="stylesheet" href="/about-section.css">
+<title>About JJCONNECT | JJCONNECT</title>
+<meta name="description" content="About JJCONNECT — 私たちは何者？">
 <style>body { margin: 0; background: #fff; }</style>
 </head>
 <body>
 <script src="/navbar.js"></script>
 <main>
-<!-- About JJCONNECT（首页与 about.html 共用这一段；改动时两处一起改） -->
+<!-- About JJCONNECT（由 scripts/build-site.mjs 生成；改这里的模板或 site/i18n/*.json，不要直接改 public/ 下的页面） -->
 <div class="jjc-about" id="about">
 
   <section class="ja-wrap">
@@ -60,7 +64,6 @@
       </div>
     </section>
   </div>
-
   <section class="ja-wrap">
     <div class="ja-deliver">
       <div class="ja-deliver-photo">
@@ -179,6 +182,7 @@
 
 </div>
 <!-- /About JJCONNECT -->
+
 </main>
 <script src="/vendor/vercel-blob-client.js"></script>
 <script src="/about-section.js"></script>

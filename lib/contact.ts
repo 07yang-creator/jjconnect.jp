@@ -37,10 +37,49 @@ export interface ContactInput {
 const clip = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Validate a request body. Returns a message for the visitor (Japanese) or the clean input. */
+/** Messages for the visitor, in the language of the page that sent the form (body.lang). */
+const MSG = {
+  ja: {
+    bad: '不正なリクエストです。',
+    email: 'メールアドレスの形式が正しくありません。',
+    sns: 'SNS には https:// から始まる URL を入力してください。',
+    name: 'お名前を入力してください。',
+    agree: 'プライバシーポリシーへの同意が必要です。',
+    needEmail: 'メールアドレスを入力してください。',
+    logo: 'ロゴ画像を選択してください。',
+    fail: '送信に失敗しました。時間をおいて再度お試しください。',
+  },
+  'zh-tw': {
+    bad: '無效的請求。',
+    email: '電子郵件地址格式不正確。',
+    sns: '社群網址請以 https:// 開頭。',
+    name: '請輸入姓名。',
+    agree: '需要同意隱私權政策。',
+    needEmail: '請輸入電子郵件地址。',
+    logo: '請選擇標誌圖片。',
+    fail: '送出失敗，請稍後再試。',
+  },
+  en: {
+    bad: 'Invalid request.',
+    email: 'Please check the email address.',
+    sns: 'The social media URL must start with https://.',
+    name: 'Please enter your name.',
+    agree: 'Please agree to the privacy policy.',
+    needEmail: 'Please enter your email address.',
+    logo: 'Please choose a logo image.',
+    fail: 'Sending failed. Please try again later.',
+  },
+} as const;
+export type ContactLang = keyof typeof MSG;
+export function contactMessages(lang: unknown) {
+  return MSG[(typeof lang === 'string' && lang in MSG ? lang : 'ja') as ContactLang];
+}
+
+/** Validate a request body. Returns a message for the visitor or the clean input. */
 export function parseContactInput(body: Record<string, unknown>): ContactInput | string {
+  const m = contactMessages(body.lang);
   const form = body.form as ContactForm;
-  if (!CONTACT_FORMS.includes(form)) return '不正なリクエストです。';
+  if (!CONTACT_FORMS.includes(form)) return m.bad;
 
   const input: ContactInput = {
     form,
@@ -60,17 +99,17 @@ export function parseContactInput(body: Record<string, unknown>): ContactInput |
       : [],
   };
 
-  if (input.email && !EMAIL_RE.test(input.email)) return 'メールアドレスの形式が正しくありません。';
-  if (input.sns_url && !/^https?:\/\//i.test(input.sns_url)) return 'SNS には https:// から始まる URL を入力してください。';
+  if (input.email && !EMAIL_RE.test(input.email)) return m.email;
+  if (input.sns_url && !/^https?:\/\//i.test(input.sns_url)) return m.sns;
 
   if (form === 'feedback') {
-    if (!input.name) return 'お名前を入力してください。';
-    if (!input.agreed) return 'プライバシーポリシーへの同意が必要です。';
+    if (!input.name) return m.name;
+    if (!input.agreed) return m.agree;
   }
-  if (form === 'subscribe' && !input.email) return 'メールアドレスを入力してください。';
+  if (form === 'subscribe' && !input.email) return m.needEmail;
   if (form === 'logo') {
-    if (!input.name) return 'お名前を入力してください。';
-    if (!input.attachments?.length) return 'ロゴ画像を選択してください。';
+    if (!input.name) return m.name;
+    if (!input.attachments?.length) return m.logo;
   }
   return input;
 }

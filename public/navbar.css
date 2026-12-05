@@ -289,6 +289,102 @@ a.jjc-user-button {
     background: #EDF2F7 !important;
 }
 
+/* 语言切换（头像旁边） */
+.jjc-lang {
+    position: relative !important;
+}
+
+.jjc-lang-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    height: 40px !important;
+    padding: 0 0.75rem !important;
+    background: none !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 999px !important;
+    color: #4A5568 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: all 0.2s !important;
+}
+
+.jjc-lang-button:hover,
+.jjc-lang.active .jjc-lang-button {
+    border-color: #2B6CB0 !important;
+    color: #2B6CB0 !important;
+}
+
+.jjc-lang-button svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+.jjc-lang-menu {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 0.5rem) !important;
+    right: 0 !important;
+    background: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    min-width: 150px !important;
+    overflow: hidden !important;
+    z-index: 10001 !important;
+}
+
+.jjc-lang.active .jjc-lang-menu {
+    display: block !important;
+}
+
+.jjc-lang-item {
+    display: block !important;
+    width: 100% !important;
+    padding: 0.7rem 1rem !important;
+    background: none !important;
+    border: none !important;
+    text-align: left !important;
+    font-size: 0.875rem !important;
+    color: #1A202C !important;
+    cursor: pointer !important;
+}
+
+.jjc-lang-item:hover {
+    background: #EDF2F7 !important;
+}
+
+.jjc-lang-item.is-current {
+    color: #2B6CB0 !important;
+    font-weight: 700 !important;
+}
+
+/* 手机：语言按钮只留地球图标，给汉堡菜单让出位置 */
+@media (max-width: 600px) {
+    .jjc-navbar-container {
+        gap: 0.5rem !important;
+        padding: 1rem 1rem !important;
+    }
+    .jjc-navbar-user {
+        gap: 0.4rem !important;
+        margin-left: auto !important;
+    }
+    .jjc-lang-button {
+        width: 40px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+    }
+    .jjc-lang-button span {
+        display: none !important;
+    }
+    .jjc-lang-button svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+}
+
 /* ========================================
    移动端菜单
    ======================================== */

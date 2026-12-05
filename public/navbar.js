@@ -25,6 +25,71 @@
         { href: '/raft_info.html', icon: '🚢', label: 'RAFT2.03' },
     ];
 
+    /*
+     * Languages. Japanese pages live at the root (/, /about.html), the others under /zh-tw/ and /en/.
+     * LOCALIZED = the root pages that have all three versions; keep in step with site/pages.json
+     * (scripts/build-site.mjs checks it) and middleware.ts.
+     */
+    const LANGS = [
+        { code: 'ja', label: '日本語', short: '日本語', prefix: '' },
+        { code: 'zh-tw', label: '繁體中文', short: '繁中', prefix: '/zh-tw' },
+        { code: 'en', label: 'English', short: 'EN', prefix: '/en' },
+    ];
+    const LOCALIZED = ['/', '/about.html'];
+    const LANG_COOKIE = 'jjc_lang';
+
+    function currentLang() {
+        const l = (document.documentElement.lang || 'ja').toLowerCase();
+        if (l.startsWith('zh')) return 'zh-tw';
+        if (l.startsWith('en')) return 'en';
+        return 'ja';
+    }
+    const LANG = currentLang();
+
+    /** The same page in another language (or that language's home when this page has no version there). */
+    function pathInLang(code) {
+        let p = window.location.pathname.replace(/\/index\.html$/, '/');
+        for (const L of LANGS) {
+            if (L.prefix && (p === L.prefix || p.startsWith(L.prefix + '/'))) { p = p.slice(L.prefix.length) || '/'; break; }
+        }
+        if (!LOCALIZED.includes(p)) p = '/';
+        const target = LANGS.find((L) => L.code === code) || LANGS[0];
+        if (!target.prefix) return p;
+        return p === '/' ? target.prefix : target.prefix + p;
+    }
+
+    function chooseLang(code) {
+        document.cookie = LANG_COOKIE + '=' + code + ';path=/;max-age=31536000;samesite=lax';
+        window.location.href = pathInLang(code) + window.location.hash;
+    }
+
+    /** Navbar and footer wording per language. */
+    const T = {
+        ja: { services: 'Services', signIn: 'ログイン', myPage: 'マイページ', admin: '管理', logout: 'ログアウト', about: 'About Us', help: 'ヘルプ', privacy: 'プライバシー', terms: '利用規約', lang: '言語' },
+        'zh-tw': { services: '服務', signIn: '登入', myPage: '我的頁面', admin: '管理', logout: '登出', about: '關於我們', help: '說明', privacy: '隱私權政策', terms: '使用條款', lang: '語言' },
+        en: { services: 'Services', signIn: 'Sign in', myPage: 'My page', admin: 'Admin', logout: 'Sign out', about: 'About Us', help: 'Help & support', privacy: 'Privacy', terms: 'Terms', lang: 'Language' },
+    }[LANG];
+    const HOME = (LANGS.find((L) => L.code === LANG) || LANGS[0]).prefix || '/';
+    const ABOUT = pathInLangStatic(LANG, '/about.html');
+    function pathInLangStatic(code, p) {
+        const L = LANGS.find((x) => x.code === code) || LANGS[0];
+        return (L.prefix || '') + p;
+    }
+
+    const GLOBE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+
+    function langMenuHTML() {
+        const cur = LANGS.find((L) => L.code === LANG) || LANGS[0];
+        const items = LANGS.map((L) =>
+            '<button type="button" class="jjc-lang-item' + (L.code === LANG ? ' is-current' : '') + '" data-lang="' + L.code + '"' +
+            (L.code === LANG ? ' aria-current="true"' : '') + ' lang="' + (L.code === 'zh-tw' ? 'zh-Hant-TW' : L.code) + '">' + L.label + '</button>'
+        ).join('');
+        return '<div class="jjc-lang" id="jjc-lang">' +
+            '<button type="button" class="jjc-lang-button" id="jjc-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + T.lang + ' / Language">' +
+            GLOBE_SVG + '<span>' + cur.short + '</span></button>' +
+            '<div class="jjc-lang-menu" id="jjc-lang-menu" role="menu">' + items + '</div></div>';
+    }
+
     function createNavbarHTML(user) {
         const isLoggedIn = !!user;
         const isAdmin = !!(user && user.isAdmin);
@@ -41,31 +106,32 @@
         return `
         <nav class="jjc-navbar">
             <div class="jjc-navbar-container">
-                <a href="/" class="jjc-navbar-logo" aria-label="JJCONNECT home">
+                <a href="${HOME}" class="jjc-navbar-logo" aria-label="JJCONNECT home">
                     <img src="${LOGO_IMG_PRIMARY}" alt="" height="40" decoding="async" onerror="this.onerror=null;this.src='${LOGO_IMG_FALLBACK}'">
                     <span>JJCONNECT</span>
                 </a>
 
                 <div class="jjc-navbar-nav">
                     <div class="jjc-nav-dropdown" id="jjc-services-dropdown">
-                        <a href="/services.html" class="jjc-nav-link jjc-nav-dropdown-toggle">Services</a>
+                        <a href="/services.html" class="jjc-nav-link jjc-nav-dropdown-toggle">${T.services}</a>
                         <div class="jjc-nav-dropdown-menu">${servicesDesktop}</div>
                     </div>
                     <a href="/ai-katsuyo.html" class="jjc-nav-link">AIかつよ</a>
                 </div>
 
                 <div class="jjc-navbar-user">
+                    ${langMenuHTML()}
                     ${isLoggedIn ? `
                         <div class="jjc-user-menu">
                             <button type="button" class="jjc-user-button" id="jjc-user-menu-btn" aria-label="Account menu" aria-haspopup="true">${avatar}</button>
                             <div class="jjc-user-dropdown" id="jjc-user-dropdown">
-                                <a href="/account" class="jjc-user-dropdown-item">マイページ</a>
-                                ${isAdmin ? '<a href="/admin" class="jjc-user-dropdown-item">管理</a>' : ''}
-                                <button id="jjc-logout-btn" class="jjc-user-dropdown-item">ログアウト</button>
+                                <a href="/account" class="jjc-user-dropdown-item">${T.myPage}</a>
+                                ${isAdmin ? '<a href="/admin" class="jjc-user-dropdown-item">' + T.admin + '</a>' : ''}
+                                <button id="jjc-logout-btn" class="jjc-user-dropdown-item">${T.logout}</button>
                             </div>
                         </div>
                     ` : `
-                        <a href="${signInHref}" class="jjc-user-button jjc-user-button--guest" id="jjc-user-signin-link" aria-label="Sign in">${USER_PLACEHOLDER_SVG}</a>
+                        <a href="${signInHref}" class="jjc-user-button jjc-user-button--guest" id="jjc-user-signin-link" aria-label="${T.signIn}">${USER_PLACEHOLDER_SVG}</a>
                     `}
                 </div>
 
@@ -76,16 +142,16 @@
 
             <div class="jjc-mobile-menu" id="jjc-mobile-menu">
                 <div class="jjc-mobile-divider"></div>
-                <a href="/services.html" class="jjc-mobile-link" style="font-weight: 600;">Services</a>
+                <a href="/services.html" class="jjc-mobile-link" style="font-weight: 600;">${T.services}</a>
                 <div class="jjc-mobile-services">${servicesMobile}</div>
                 <a href="/ai-katsuyo.html" class="jjc-mobile-link">AIかつよ</a>
                 <div class="jjc-mobile-divider"></div>
                 ${isLoggedIn ? `
-                    <a href="/account" class="jjc-mobile-link">マイページ</a>
-                    ${isAdmin ? '<a href="/admin" class="jjc-mobile-link">管理</a>' : ''}
-                    <button id="jjc-mobile-logout" class="jjc-mobile-link">ログアウト</button>
+                    <a href="/account" class="jjc-mobile-link">${T.myPage}</a>
+                    ${isAdmin ? '<a href="/admin" class="jjc-mobile-link">' + T.admin + '</a>' : ''}
+                    <button id="jjc-mobile-logout" class="jjc-mobile-link">${T.logout}</button>
                 ` : `
-                    <a href="${signInHref}" class="jjc-mobile-link">Sign in</a>
+                    <a href="${signInHref}" class="jjc-mobile-link">${T.signIn}</a>
                 `}
             </div>
         </nav>
@@ -137,13 +203,13 @@
                     <img src="${LOGO_IMG_PRIMARY}" alt="" height="40" decoding="async" onerror="this.onerror=null;this.src='${LOGO_IMG_FALLBACK}'">
                     <span class="jjc-footer-copy">©JJCONNECT 2025</span>
                     <span style="display:block;margin-top:8px;font-size:0.8125rem;">
-                        <a href="/about.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">About Us</a>
+                        <a href="${ABOUT}" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">${T.about}</a>
                         <span style="opacity:0.5;margin:0 6px;">·</span>
-                        <a href="/support" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Help &amp; support</a>
+                        <a href="/support" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">${esc(T.help)}</a>
                         <span style="opacity:0.5;margin:0 6px;">·</span>
-                        <a href="/privacy.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Privacy</a>
+                        <a href="/privacy.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">${T.privacy}</a>
                         <span style="opacity:0.5;margin:0 6px;">·</span>
-                        <a href="/terms.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Terms</a>
+                        <a href="/terms.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">${T.terms}</a>
                     </span>
                 </div>
                 
@@ -261,6 +327,26 @@
             });
         }
 
+        // Language switcher
+        const langBtn = document.getElementById('jjc-lang-btn');
+        const langBox = document.getElementById('jjc-lang');
+        if (langBtn && langBox) {
+            langBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const open = langBox.classList.toggle('active');
+                langBtn.setAttribute('aria-expanded', String(open));
+            });
+            document.addEventListener('click', (e) => {
+                if (!langBox.contains(e.target)) { langBox.classList.remove('active'); langBtn.setAttribute('aria-expanded', 'false'); }
+            });
+            langBox.querySelectorAll('.jjc-lang-item').forEach((b) => {
+                b.addEventListener('click', () => {
+                    if (b.dataset.lang === LANG) { langBox.classList.remove('active'); return; }
+                    chooseLang(b.dataset.lang);
+                });
+            });
+        }
+
         // 用户菜单下拉
         const userMenuBtn = document.getElementById('jjc-user-menu-btn');
         const userDropdown = document.getElementById('jjc-user-dropdown');
@@ -325,6 +411,7 @@
         refreshFooter: initFooter,
         logout: handleLogout,
         checkAuth: checkAuthStatus,
-        me: fetchMe
+        me: fetchMe,
+        lang: LANG
     };
 })();
