@@ -713,3 +713,44 @@ html { scroll-behavior: smooth; }
     .katsuyo-teaser .container { padding: 2.5rem 1.25rem 0; }
     .katsuyo-more a { width: 100%; }
 }
+
+/* ---- AIかつよ index: one block per article ---- */
+.ak-index { display: grid; gap: 1.75rem; }
+.ak-block {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.ak-block:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(43, 108, 176, 0.12); border-color: #BEE3F8; }
+.ak-deco {
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #EBF8FF 0%, #FFFAF0 100%);
+    display: grid;
+    place-items: center;
+}
+.ak-deco svg { width: 132px; height: 132px; }
+.ak-block--qa .ak-deco { background: linear-gradient(135deg, #FFFAF0 0%, #EBF8FF 100%); }
+.ak-no { display: inline-block; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; color: #2B6CB0; background: #EBF4FA; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; }
+.ak-block--qa .ak-no { color: #B7791F; background: #FEF6E7; }
+.ak-block h2 { font-size: 1.5rem; line-height: 1.5; margin: 0 0 0.75rem; color: #1A202C; }
+.ak-summary { color: #4A5568; font-size: 1rem; line-height: 1.85; margin: 0 0 0.5rem; }
+.ak-en { color: #718096; font-size: 0.875rem; margin: 0 0 0.75rem; }
+.ak-more { color: #2B6CB0; font-weight: 700; font-size: 0.9375rem; }
+.ak-index .cta-band { margin-top: 1.5rem; }
+.lp-nav a.back { color: #4A5568; font-weight: 700; }
+@media (max-width: 640px) {
+    .ak-block { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem; }
+    .ak-deco { width: 100%; height: 120px; }
+    .ak-deco svg { width: 100px; height: 100px; }
+    .ak-block h2 { font-size: 1.25rem; }
+}
