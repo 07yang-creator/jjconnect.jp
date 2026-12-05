@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { auth, enabledSocial, signIn } from '@/auth';
+import { auth, signIn } from '@/auth';
 
 export const metadata = { title: 'ログイン | JJCONNECT' };
 
@@ -29,10 +29,6 @@ export default async function LoginPage({
   async function withGoogle() {
     'use server';
     await signIn('google', { redirectTo: next });
-  }
-  async function withFacebook() {
-    'use server';
-    await signIn('facebook', { redirectTo: next });
   }
   async function withEmail(formData: FormData) {
     'use server';
@@ -73,19 +69,6 @@ export default async function LoginPage({
             </button>
           </form>
 
-          {enabledSocial.facebook && (
-            <form action={withFacebook} className="mt-3">
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#1877F2] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#166FE5]"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z" />
-                </svg>
-                Facebook でログイン
-              </button>
-            </form>
-          )}
 
           <div className="my-6 flex items-center gap-3 text-xs text-gray-400">
             <span className="h-px flex-1 bg-gray-200" />
