@@ -584,3 +584,19 @@ a.jjc-user-button {
         text-align: center !important;
     }
 }
+
+.jjc-lang-item[disabled] {
+    color: #A0AEC0 !important;
+    cursor: default !important;
+}
+.jjc-lang-item[disabled]:hover {
+    background: none !important;
+}
+.jjc-lang-note {
+    margin: 0 !important;
+    padding: 0.5rem 1rem 0.7rem !important;
+    border-top: 1px solid #EDF2F7 !important;
+    font-size: 0.75rem !important;
+    color: #718096 !important;
+    line-height: 1.4 !important;
+}

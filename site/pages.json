@@ -1,11 +1,51 @@
 {
   "langs": [
-    { "code": "ja", "htmlLang": "ja", "prefix": "" },
-    { "code": "zh-tw", "htmlLang": "zh-Hant-TW", "prefix": "/zh-tw" },
-    { "code": "en", "htmlLang": "en", "prefix": "/en" }
+    {
+      "code": "ja",
+      "htmlLang": "ja",
+      "prefix": ""
+    },
+    {
+      "code": "zh-tw",
+      "htmlLang": "zh-Hant-TW",
+      "prefix": "/zh-tw"
+    },
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "prefix": "/en"
+    }
   ],
   "pages": [
-    { "path": "/", "template": "home.html", "file": "index.html" },
-    { "path": "/about.html", "template": "about.html", "file": "about.html" }
+    {
+      "path": "/",
+      "template": "home.html",
+      "file": "index.html"
+    },
+    {
+      "path": "/about.html",
+      "template": "about.html",
+      "file": "about.html"
+    },
+    {
+      "path": "/raft_info.html",
+      "template": "raft_info.html",
+      "file": "raft_info.html"
+    },
+    {
+      "path": "/services.html",
+      "template": "services.html",
+      "file": "services.html"
+    },
+    {
+      "path": "/rakusalab.html",
+      "template": "rakusalab.html",
+      "file": "rakusalab.html"
+    },
+    {
+      "path": "/ai-apps.html",
+      "template": "ai-apps.html",
+      "file": "ai-apps.html"
+    }
   ]
 }

@@ -6,6 +6,8 @@
  *                                        public/zh-tw/…, public/en/…
  *   node scripts/build-site.mjs --check  fail if public/ is out of date (nothing written)
  *   node scripts/build-site.mjs --lock   record the current Japanese text as reviewed
+ *   node scripts/build-site.mjs --preview  write pages even with unreviewed Japanese (local look only;
+ *                                        the deploy build runs --check, which still refuses them)
  *
  * Every language is stored, human-reviewed text: nothing here translates anything.
  * Japanese is locked: site/i18n/ja.lock.json holds a fingerprint of every reviewed Japanese string,
@@ -46,15 +48,22 @@ if (mode === 'lock') {
 const problems = [];
 
 // 1. Japanese lock
+const lockProblems = [];
 if (existsSync(LOCK)) {
   const lock = JSON.parse(readFileSync(LOCK, 'utf8'));
   for (const [k, v] of Object.entries(dict.ja)) {
     if (k.startsWith('_')) continue;
-    if (!(k in lock)) problems.push(`ja: "${k}" is new and not reviewed yet — review it, then run --lock`);
-    else if (lock[k] !== fingerprint(v)) problems.push(`ja: "${k}" changed after review — review it, then run --lock`);
+    if (!(k in lock)) lockProblems.push(`ja: "${k}" is new and not reviewed yet — review it, then run --lock`);
+    else if (lock[k] !== fingerprint(v)) lockProblems.push(`ja: "${k}" changed after review — review it, then run --lock`);
   }
 } else {
-  problems.push('site/i18n/ja.lock.json is missing — run --lock once the Japanese text is reviewed');
+  lockProblems.push('site/i18n/ja.lock.json is missing — run --lock once the Japanese text is reviewed');
+}
+const preview = process.argv.includes('--preview');
+if (preview && lockProblems.length) {
+  console.warn(`build-site --preview: ${lockProblems.length} unreviewed Japanese strings (not deployable until --lock)`);
+} else {
+  problems.push(...lockProblems);
 }
 
 // 2. The localized-page list must match navbar.js and middleware.ts
@@ -86,7 +95,7 @@ function render(tpl, lang, page) {
     .map((l) => `<link rel="alternate" hreflang="${l.htmlLang}" href="${ORIGIN}${urlFor(l, page.path)}">`)
     .concat(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${page.path}">`)
     .join('\n');
-  out = out.replace(/\{\{@htmlLang\}\}/g, lang.htmlLang).replace(/\{\{@alternates\}\}/g, alternates);
+  out = out.replace(/\{\{@prefix\}\}/g, lang.prefix).replace(/\{\{@htmlLang\}\}/g, lang.htmlLang).replace(/\{\{@alternates\}\}/g, alternates);
   out = out.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
     if (!(k in d)) {
       problems.push(`${lang.code}: missing "${k}" (${page.template})`);

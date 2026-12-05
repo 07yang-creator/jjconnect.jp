@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{@htmlLang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{svc.page.title}}</title>
+<meta name="description" content="{{svc.page.description}}">
+<link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+{{@alternates}}
+<link rel="stylesheet" href="/navbar.css">
+<link rel="stylesheet" href="/services.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+<div class="hero">
+  <h1>{{svc.hero.title}}</h1>
+  <p>{{svc.hero.sub}}</p>
+</div>
+<div class="container">
+  <div class="intro-text">
+    <h2>{{svc.intro.title}}</h2>
+    <p>{{svc.intro.text}}</p>
+  </div>
+  <div class="service-cards">
+    <div class="service-card blue">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+      <h3>RAFT2.03</h3>
+      <p class="service-sub">{{raft.tagline}}</p>
+      <p class="service-text">{{raft.badge}}</p>
+      <a href="{{@prefix}}/raft_info.html" class="service-cta">{{svc.more}}</a>
+    </div>
+    <div class="service-card amber">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01"/><path d="M15 11h.01"/></svg></div>
+      <h3>Rakusalab <span style="font-size:0.7em;color:#718096;font-weight:600">落札ラボ</span></h3>
+      <p class="service-sub">{{deliver.rakusa.sub}}</p>
+      <p class="service-text">{{deliver.rakusa.text}}</p>
+      <a href="{{@prefix}}/rakusalab.html" class="service-cta">{{svc.more}}</a>
+    </div>
+    <div class="service-card violet">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <h3>{{svc.ai.title}}</h3>
+      <p class="service-sub">{{svc.ai.sub}}</p>
+      <p class="service-text">{{deliver.katsuyo.text}}</p>
+      <a href="{{@prefix}}/ai-apps.html" class="service-cta">{{svc.more}}</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

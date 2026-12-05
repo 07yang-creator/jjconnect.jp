@@ -1,447 +1,109 @@
 <!DOCTYPE html>
-<html lang="en" data-jjc-skip-public-config>
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAFT2.03 - Intelligent Financial Analysis System | JJConnect</title>
-    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
-    <link rel="stylesheet" href="navbar.css">
-    <style>
-        :root {
-            --product-color: #2B6CB0;
-            --product-color-light: #EBF4FA;
-            --product-color-dark: #215387;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            color: #1A202C;
-            background: #F7FAFC;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--product-color) 0%, var(--product-color-dark) 100%);
-            color: white;
-            padding: 5rem 2rem 3rem;
-            text-align: center;
-        }
-        
-        .hero-icon {
-            font-size: 5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .hero-tagline {
-            font-size: 1.5rem;
-            opacity: 0.95;
-            margin-bottom: 2rem;
-        }
-        
-        .hero-description {
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 1.125rem;
-            opacity: 0.9;
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-        
-        /* Section */
-        .section {
-            background: white;
-            border-radius: 8px;
-            padding: 3rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-        
-        .section-title {
-            font-size: 2rem;
-            color: var(--product-color);
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-        
-        .section-subtitle {
-            font-size: 1.25rem;
-            color: #2D3748;
-            margin-bottom: 2rem;
-            margin-top: 2rem;
-            font-weight: 600;
-        }
-        
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .feature-card {
-            background: var(--product-color-light);
-            padding: 2rem;
-            border-radius: 8px;
-            transition: transform 0.3s;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .feature-card h3 {
-            color: var(--product-color-dark);
-            margin-bottom: 0.75rem;
-            font-size: 1.25rem;
-        }
-        
-        .feature-card p {
-            color: #2D3748;
-            line-height: 1.7;
-        }
-        
-        /* Benefits List */
-        .benefits-list {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .benefits-list li {
-            padding: 1rem 0;
-            border-bottom: 1px solid #EDF2F7;
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-        
-        .benefits-list li:last-child {
-            border-bottom: none;
-        }
-        
-        .benefit-icon {
-            color: var(--product-color);
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        
-        .benefit-content h4 {
-            color: #1A202C;
-            margin-bottom: 0.5rem;
-            font-size: 1.125rem;
-        }
-        
-        .benefit-content p {
-            color: #4A5568;
-        }
-        
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--product-color-light) 0%, white 100%);
-            border-radius: 12px;
-            padding: 3rem;
-            text-align: center;
-            margin-top: 3rem;
-        }
-        
-        .cta-section h2 {
-            font-size: 2rem;
-            color: var(--product-color-dark);
-            margin-bottom: 1rem;
-        }
-        
-        .cta-section p {
-            font-size: 1.125rem;
-            color: #4A5568;
-            margin-bottom: 2rem;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 3rem;
-            background: var(--product-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1.125rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .cta-button:hover {
-            background: var(--product-color-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-        
-        /* Login Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 10000;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            max-width: 400px;
-            width: 90%;
-            position: relative;
-        }
-        
-        .modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #718096;
-        }
-        
-        .modal h2 {
-            margin-bottom: 1.5rem;
-            color: var(--product-color);
-        }
-        
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #E2E8F0;
-            border-radius: 6px;
-            font-size: 1rem;
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--product-color);
-        }
-        
-        .alert {
-            padding: 0.75rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-        }
-        
-        .alert-success {
-            background: #D1FAE5;
-            color: #065F46;
-        }
-        
-        .alert-error {
-            background: #FEE2E2;
-            color: #991B1B;
-        }
-        
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .hero-tagline {
-                font-size: 1.25rem;
-            }
-            
-            .section {
-                padding: 2rem 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFT2.03 — 財務分析・予測システム | JJCONNECT</title>
+<meta name="description" content="RAFT2.03は、特定のお客さま向けに個別開発した財務分析・予測システムです。">
+<link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+<link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/raft_info.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/raft_info.html">
+<link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/raft_info.html">
+<link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/raft_info.html">
+<link rel="stylesheet" href="/navbar.css">
+<link rel="stylesheet" href="/raft.css">
 </head>
 <body>
-    <!-- Navbar will be injected here -->
-<script src="navbar.js"></script>
-    
-    <!-- Hero Section -->
-    <div class="hero">
-        <div class="hero-icon">🚢</div>
-        <h1>RAFT2.03</h1>
-        <p class="hero-tagline">Intelligent Financial Analysis & Forecasting System</p>
-        <p class="hero-description">Navigate the business ocean with data-driven insights and intelligent decision-making</p>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+  <h1>RAFT2.03</h1>
+  <p class="hero-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <span>特定のお客さま専用に開発したシステムです（一般向けには提供していません）</span>
+  </p>
+  <p class="hero-tagline">財務分析と予測のためのインテリジェントシステム</p>
+  <p class="hero-description">データにもとづく洞察と的確な判断で、ビジネスの海を進んでいくために。</p>
+</div>
+
+<div class="container">
+  <div class="section">
+    <h2 class="section-title">製品概要</h2>
+    <p class="lead-text">RAFT2.03は、企業向けに開発した財務分析・予測システムです。高度なデータ分析とAIアルゴリズムを組み合わせ、財務指標のリアルタイムな把握、将来のトレンドの予測、本格的なレポートの作成を支援します。財務管理を、よりシンプルに、より効率的に。</p>
+    <p class="lead-text">スタートアップから歴史ある企業まで、それぞれの状況に合わせた財務ソリューションで、確かな判断にもとづく事業運営をお手伝いします。</p>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">主な機能</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+        <h3>リアルタイムのデータ分析</h3>
+        <p>財務指標をリアルタイムで追える可視化ツールで、すべての取引を見える化します。多角的なデータビューやカスタムダッシュボードにも対応しています。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <h3>AIによる予測</h3>
+        <p>機械学習を使ったトレンド分析エンジンが、過去のデータと市場の動きをあわせて読み解き、精度の高い財務予測とリスクアラートをお届けします。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>レポートの自動作成</h3>
+        <p>損益計算書、貸借対照表、キャッシュフロー計算書など、基準に沿ったレポートをワンクリックで作成。PDFやExcelにそのまま出力できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+        <h3>踏み込んだ財務分析</h3>
+        <p>収益性・安全性・効率性などの財務指標を多角的に自動で算出し、専門的な解説を添えてお届けします。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>アラート機能</h3>
+        <p>財務上の異常を自動で監視し、リスクを早い段階で検知。メール、SMS、アプリ内通知で担当者にすぐお知らせします。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="14" height="11" rx="2"/><path d="M6 18h6"/><path d="M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></div>
+        <h3>マルチプラットフォーム</h3>
+        <p>Web、モバイルアプリ、APIから利用できます。チームのメンバーが、いつでもどこでも財務データを確認・管理できます。</p>
+      </div>
     </div>
-    
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Introduction -->
-        <div class="section">
-            <h2 class="section-title">Product Overview</h2>
-            <p style="font-size: 1.125rem; line-height: 1.8; color: #2D3748;">
-                RAFT2.03 is an intelligent financial analysis and forecasting system built for modern enterprises. By integrating advanced data analytics and AI algorithms,
-                RAFT2.03 helps businesses track financial metrics in real time, predict future trends, and generate professional reports — making financial management simpler and more efficient.
-            </p>
-            <p style="font-size: 1.125rem; line-height: 1.8; color: #2D3748; margin-top: 1rem;">
-                Whether you are a startup or an established corporation, RAFT2.03 provides tailored financial solutions to help you navigate the business landscape with confidence.
-            </p>
-        </div>
-        
-        <!-- Core Features -->
-        <div class="section">
-            <h2 class="section-title">Core Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Real-Time Data Analytics</h3>
-                    <p>Powerful data visualization tools that track your financial metrics in real time, making every transaction visible. Supports multi-dimensional data views and custom dashboards.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🔮</div>
-                    <h3>AI-Powered Forecasting</h3>
-                    <p>A machine-learning-based trend analysis engine that combines historical data with market conditions to deliver accurate financial forecasts and risk alerts.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>Professional Report Generation</h3>
-                    <p>Generate standards-compliant professional reports with one click — including income statements, balance sheets, and cash flow statements. Export directly to PDF or Excel.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>In-Depth Financial Analysis</h3>
-                    <p>Multi-dimensional financial ratio analysis that automatically calculates profitability, solvency, and operational efficiency metrics, along with expert interpretation.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Intelligent Alert System</h3>
-                    <p>Automatically monitors unusual financial activity and detects potential risks early. Notifies managers promptly via email, SMS, or in-app notifications.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🌐</div>
-                    <h3>Multi-Platform Collaboration</h3>
-                    <p>Accessible via Web, mobile app, and API. Team members can view and manage financial data anytime, anywhere.</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Benefits -->
-        <div class="section">
-            <h2 class="section-title">Why Choose RAFT2.03?</h2>
-            <ul class="benefits-list">
-                <li>
-                    <span class="benefit-icon">✅</span>
-                    <div class="benefit-content">
-                        <h4>Faster Decision-Making</h4>
-                        <p>With real-time data and intelligent analysis, management can make informed financial decisions quickly — reducing decision time by up to 60%.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="benefit-icon">✅</span>
-                    <div class="benefit-content">
-                        <h4>Lower Operating Costs</h4>
-                        <p>Automated financial workflows reduce manual work and errors, saving finance teams up to 40% of their working hours each month.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="benefit-icon">✅</span>
-                    <div class="benefit-content">
-                        <h4>Enhanced Risk Control</h4>
-                        <p>The intelligent alert system detects potential risks early, enabling businesses to take proactive measures and minimize financial losses.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="benefit-icon">✅</span>
-                    <div class="benefit-content">
-                        <h4>Secure & Reliable Data</h4>
-                        <p>Bank-grade encryption and multi-layer backup mechanisms ensure your financial data is completely secure, meeting international data protection standards.</p>
-                    </div>
-                </li>
-            </ul>
-        </div>
-        
-        <!-- Use Cases -->
-        <div class="section">
-            <h2 class="section-title">Use Cases</h2>
-            
-            <h3 class="section-subtitle">Startups</h3>
-            <p style="color: #4A5568; line-height: 1.8;">
-                Quickly establish a financial management framework, monitor cash flow in real time, and provide data-backed support for fundraising decisions.
-            </p>
-            
-            <h3 class="section-subtitle">Small & Medium Businesses</h3>
-            <p style="color: #4A5568; line-height: 1.8;">
-                Optimize financial processes, improve management efficiency, and discover growth opportunities through data analysis.
-            </p>
-            
-            <h3 class="section-subtitle">Enterprise Groups</h3>
-            <p style="color: #4A5568; line-height: 1.8;">
-                Centrally manage financial data across multiple subsidiaries, enable group-wide financial monitoring and analysis, and generate consolidated reports.
-            </p>
-        </div>
-        
-        <!-- CTA -->
-        <div class="cta-section">
-            <h2>Ready to Get Started?</h2>
-            <p>Enter the RAFT2.03 system now and experience the power of intelligent financial management</p>
-            <button class="cta-button" id="enter-system-btn">Enter System</button>
-        </div>
-    </div>
-    
-    <!-- Login Modal -->
-    <script>
-        async function isSignedIn() {
-            const me = window.JJCNavbar && window.JJCNavbar.me
-                ? await window.JJCNavbar.me()
-                : await fetch('/api/me', { credentials: 'include' }).then((r) => r.json()).then((j) => j.user).catch(() => null);
-            return !!me;
-        }
-        function goSignIn(next) {
-            window.location.href = '/login?next=' + encodeURIComponent(next);
-        }
-        document.getElementById('enter-system-btn').addEventListener('click', async () => {
-            if (await isSignedIn()) window.location.href = '/raft_home.html';
-            else goSignIn('/raft_home.html');
-        });
-    </script>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">RAFT2.03が選ばれる理由</h2>
+    <ul class="benefits-list">
+      <li><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div class="benefit-content"><h4>意思決定のスピードアップ</h4><p>リアルタイムのデータと分析により、経営陣はすばやく、根拠のある判断ができます。意思決定にかかる時間を最大60%短縮します。</p></div></li>
+      <li><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div class="benefit-content"><h4>運用コストの削減</h4><p>財務業務の自動化で手作業とミスを減らし、財務チームの作業時間を毎月最大40%削減します。</p></div></li>
+      <li><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div class="benefit-content"><h4>リスク管理の強化</h4><p>アラート機能がリスクを早期に検知するので、先手を打った対策で損失を最小限に抑えられます。</p></div></li>
+      <li><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div class="benefit-content"><h4>安全で信頼できるデータ管理</h4><p>金融機関レベルの暗号化と多重バックアップで財務データをしっかり守り、国際的なデータ保護の基準にも対応しています。</p></div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">活用シーン</h2>
+    <h3 class="section-subtitle">スタートアップ</h3>
+    <p class="body-text">財務管理の仕組みをすばやく整え、キャッシュフローをリアルタイムで把握。資金調達の判断をデータで支えます。</p>
+    <h3 class="section-subtitle">中小企業</h3>
+    <p class="body-text">財務プロセスを見直して管理の効率を高め、データ分析から成長の機会を見つけます。</p>
+    <h3 class="section-subtitle">企業グループ</h3>
+    <p class="body-text">複数の子会社の財務データを一元管理し、グループ全体の財務を監視・分析。連結レポートも作成できます。</p>
+  </div>
+
+  <div class="cta-section">
+    <h2>さっそく始めましょう</h2>
+    <p>RAFT2.03にアクセスして、インテリジェントな財務管理を体験してください。</p>
+    <button class="cta-button" id="enter-system-btn" type="button">システムに入る</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('enter-system-btn').addEventListener('click', async function () {
+    var me = window.JJCNavbar && window.JJCNavbar.me
+      ? await window.JJCNavbar.me()
+      : await fetch('/api/me', { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (j) { return j.user; }).catch(function () { return null; });
+    if (me) window.location.href = '/raft_home.html';
+    else window.location.href = '/login?next=' + encodeURIComponent('/raft_home.html');
+  });
+</script>
 </body>
 </html>
