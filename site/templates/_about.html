@@ -120,7 +120,8 @@
   <section class="ja-earn">
     <div class="ja-earn-inner">
       <div class="ja-earn-col">
-        <h2 class="ja-earn-title">Earn this Connection.</h2>
+        <h2 class="ja-earn-title">{{earn.title}}</h2>
+{{#if earn.l1}}
         <div class="ja-earn-lines">
           <p>{{earn.l1}}</p>
           <p>{{earn.l2}}</p>
@@ -128,8 +129,8 @@
           <p>{{earn.l4}}</p>
           <p>{{earn.l5}}</p>
         </div>
-        <a href="/services.html" class="ja-btn">{{earn.more}}</a>
-        <p class="ja-slogan">{{earn.slogan}}</p>
+{{/if}}
+{{#if earn.p1}}
         <div class="ja-earn-ja">
           <p>{{earn.p1}}</p>
           <p>{{earn.p2}}</p>
@@ -137,6 +138,8 @@
           <p>{{earn.p4}}</p>
           <p>{{earn.p5}}</p>
         </div>
+{{/if}}
+        <a href="/services.html" class="ja-btn">{{earn.more}}</a>
       </div>
     </div>
   </section>
