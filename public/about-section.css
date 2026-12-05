@@ -1,0 +1,202 @@
+/*
+ * About JJCONNECT — shared by the home page (below "Drop a Message") and about.html.
+ * Replaces the old Kadence (WordPress) layout with plain CSS; look kept the same.
+ * Everything is scoped under .jjc-about so the WordPress styles still on index.html don't reach in.
+ */
+.jjc-about {
+  --a-blue: #2B6CB0;
+  --a-blue-dark: #215387;
+  --a-ink: #1A202C;
+  --a-ink-2: #2D3748;
+  --a-muted: #4A5568;
+  --a-soft: #718096;
+  --a-line: #EDF2F7;
+  --a-bg: #F7FAFC;
+  --a-edge: clamp(1.25rem, 4vw, 2.5rem);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: var(--a-ink);
+  line-height: 1.7;
+  text-align: left;
+}
+.jjc-about *, .jjc-about *::before, .jjc-about *::after { box-sizing: border-box; }
+.jjc-about img { max-width: 100%; height: auto; display: block; }
+.jjc-about h2, .jjc-about h3, .jjc-about p { margin: 0; }
+.jjc-about section { scroll-margin-top: 72px; }
+
+.ja-wrap { max-width: 1290px; margin: 0 auto; padding: 5rem var(--a-edge); }
+.ja-bg { background: var(--a-bg); }
+.ja-eyebrow {
+  display: block;
+  color: var(--a-blue);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.ja-title { font-size: 2rem; line-height: 1.2; font-weight: 700; color: var(--a-ink); margin-bottom: 1.25rem; }
+.ja-center { text-align: center; }
+.ja-text p { color: var(--a-ink); margin-bottom: 1.1rem; font-size: 1rem; }
+
+/* 1 · 私たちは何者？ */
+.ja-who { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.ja-who-figure img { border-radius: 5px; filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.2)); }
+.ja-who-caption { text-align: center; color: var(--a-ink); margin: 1.5rem 0 0; font-size: 0.9375rem; }
+.ja-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.ja-stat-num { color: var(--a-blue); font-size: 3rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.ja-stat-label { color: var(--a-ink); font-size: 1.25rem; margin-top: 1rem; }
+.ja-who-text .ja-eyebrow, .ja-who-text .ja-title { text-align: center; }
+
+/* 2 · Who we are */
+.ja-en { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start; }
+.ja-en-text { max-width: 1018px; }
+.ja-en-text p { color: var(--a-ink); margin-bottom: 1.1rem; }
+.ja-hex {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  aspect-ratio: 683 / 1024;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* 3 · We deliver … */
+.ja-deliver { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+.ja-deliver-photo img { border-radius: 5px; width: 100%; aspect-ratio: 576 / 1024; object-fit: cover; }
+.ja-cards { display: grid; gap: 1.5rem; }
+.ja-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 80px -10px rgba(0, 0, 0, 0.1);
+  padding: 1.75rem 2rem;
+}
+.ja-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--a-bg);
+  color: var(--a-blue);
+  display: grid;
+  place-items: center;
+}
+.ja-card-icon svg { width: 14px; height: 14px; }
+.ja-card h3 { font-size: 20px; line-height: 1.2; color: var(--a-ink); margin-bottom: 10px; }
+.ja-card .ja-card-sub { font-weight: 700; color: var(--a-muted); margin-bottom: 1rem; font-size: 0.9375rem; }
+.ja-card p { color: var(--a-muted); font-size: 0.9375rem; }
+
+/* 4 · Contact Us / Contribute Us */
+.ja-forms { display: grid; gap: 4rem; }
+.ja-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.ja-form-head h2 { color: var(--a-blue-dark); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; font-weight: 800; margin-bottom: 0.5rem; }
+.ja-form-head h3 { font-size: 1.125rem; color: var(--a-ink); font-weight: 700; }
+.ja-form-box { background: #fff; padding: 2rem; border-radius: 4px; box-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.08); }
+.ja-form-box h3 { font-size: 0.9375rem; text-align: center; font-weight: 600; margin-bottom: 1rem; }
+.ja-form-box label { display: block; font-size: 0.875rem; color: var(--a-muted); margin: 0.75rem 0 0.25rem; }
+.ja-form-box input[type="email"],
+.ja-form-box input[type="text"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #CBD5E0;
+  border-radius: 3px;
+  font-size: 0.9375rem;
+  background: #fff;
+}
+.ja-form-box input[type="file"] { font-size: 0.875rem; width: 100%; }
+.ja-btn {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--a-blue);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.ja-btn:hover { background: var(--a-blue-dark); color: #fff; }
+.ja-btn[disabled] { opacity: 0.6; cursor: default; }
+.ja-note { font-size: 0.8125rem; color: var(--a-muted); margin-top: 0.75rem; text-align: center; }
+.ja-status { font-size: 0.875rem; margin-top: 0.75rem; text-align: center; min-height: 1.2em; }
+.ja-status.ok { color: #276749; }
+.ja-status.err { color: #C53030; }
+.ja-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* 5 · Thanks for connected with us */
+.ja-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 340px)); gap: 1.5rem; margin-top: 2.5rem; }
+.ja-member {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--a-line);
+  border-radius: 5px;
+  padding: 1.25rem;
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+.ja-member:hover { box-shadow: 0 0 80px 0 rgba(0, 0, 0, 0.1); }
+.ja-member img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.ja-member-name { font-weight: 700; font-size: 18px; color: var(--a-ink); }
+.ja-member-role { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--a-soft); margin: 0.4rem 0 0.6rem; }
+.ja-member-tag {
+  display: inline-block;
+  font-size: 0.8125rem;
+  color: var(--a-blue);
+  background: var(--a-bg);
+  border-radius: 40px;
+  padding: 2px 14px;
+}
+
+/* 6 · Earn this Connection（末尾のブロック：背景の山とグラデーションはそのまま） */
+.ja-earn {
+  position: relative;
+  background: url('/wp-content/uploads/2025/08/misty-mountain-scaled.jpg') 73% 36% / cover no-repeat;
+}
+.ja-earn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #F7FAFC 0%, rgba(247, 250, 252, 0) 76%);
+  opacity: 0.76;
+  pointer-events: none;
+}
+.ja-earn-inner {
+  position: relative;
+  max-width: 1290px;
+  margin: 0 auto;
+  min-height: 670px;
+  padding: 10rem var(--a-edge) 3rem;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+}
+.ja-earn-col {
+  background: rgba(247, 250, 252, 0.72);
+  padding: 3rem 1.5rem;
+  border-radius: 2px;
+}
+.ja-earn h2.ja-earn-title { font-size: 4rem; line-height: 1.2; color: #4A5568; margin: 0 3rem 3rem 0; font-weight: 700; }
+.ja-earn-lines p { color: var(--a-ink-2); font-size: 0.9rem; padding-left: 0.5rem; margin: 0 3rem 3rem 0; }
+.ja-earn .ja-btn { display: inline-block; width: auto; margin: 0 0 2.5rem 0.5rem; padding: 0.6rem 1.5rem; }
+.ja-slogan { color: var(--a-ink-2); font-size: 1.5rem; font-weight: 700; padding: 0 3rem 0 0.5rem; margin-bottom: 1.25rem; }
+.ja-earn-ja { color: var(--a-ink-2); font-size: 0.9rem; padding: 0 3rem 0 0.5rem; }
+.ja-earn-ja p { margin-bottom: 1.2rem; }
+
+@media (max-width: 1024px) {
+  .ja-earn-inner { grid-template-columns: 1fr; padding-top: 6.5rem; padding-bottom: 6.5rem; min-height: 600px; }
+  .ja-earn h2.ja-earn-title { font-size: 2rem; }
+}
+@media (max-width: 860px) {
+  .ja-wrap { padding: 3.5rem var(--a-edge); }
+  .ja-who, .ja-en, .ja-deliver, .ja-form-row { grid-template-columns: 1fr; gap: 2rem; }
+  .ja-hex { max-width: 320px; margin: 0 auto; }
+  .ja-deliver-photo img { aspect-ratio: 16 / 10; }
+  .ja-stat-num { font-size: 2.25rem; }
+  .ja-stat-label { font-size: 1rem; }
+  .ja-earn-lines p, .ja-earn h2.ja-earn-title { margin-right: 0; }
+  .ja-slogan, .ja-earn-ja { padding-right: 0; }
+}
