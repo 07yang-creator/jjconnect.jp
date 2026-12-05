@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{svc.aipage.title}}</title>
-<meta name="description" content="{{deliver.katsuyo.text}}">
+<meta name="description" content="{{svc.ai.sub}}">
 <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
 {{@alternates}}
 <link rel="stylesheet" href="/navbar.css">
@@ -17,11 +17,26 @@
   <p>{{svc.ai.sub}}</p>
 </div>
 <div class="container">
-  <div class="ai-lead">
+  <article class="ai-article">
+    <p>{{aiapps.p1}}</p>
+    <p>{{aiapps.p2}}</p>
+    <p>{{aiapps.p3}}</p>
+    <p>{{aiapps.p4}}</p>
+    <p>{{aiapps.p5}}</p>
+    <p class="ai-closing">{{aiapps.closing}}</p>
+  </article>
+
+  <section class="ai-tools">
+    <h2>{{aiapps.tools.title}}</h2>
+    <p class="ai-tools-note">{{aiapps.tools.note}}</p>
+    <!-- 站长决定放哪些工具后，在这里加卡片 -->
+  </section>
+
+  <section class="ai-lead">
+    <h2>{{aiapps.service.title}}</h2>
     <p>{{deliver.katsuyo.text}}</p>
-    <a class="ai-link" href="/ai-katsuyo.html">{{deliver.katsuyo.link}}</a>
-  </div>
-  <!-- 其余内容由站长决定后再加 -->
+    <a class="ai-link" href="/feedback.html" target="_blank" rel="noopener">{{home.drop}} →</a>
+  </section>
 </div>
 </body>
 </html>

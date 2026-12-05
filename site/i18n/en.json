@@ -222,5 +222,14 @@
   "svc.more": "Learn more →",
   "svc.ai.title": "Putting AI to Work",
   "svc.ai.sub": "Tailored AI applications for small businesses and individuals",
-  "svc.aipage.title": "Putting AI to Work | JJCONNECT"
+  "svc.aipage.title": "Putting AI to Work | JJCONNECT",
+  "aiapps.p1": "Our approach starts from one basic observation: AI models and computing power are advancing so fast that, for today’s small and mid-sized companies, long-term planning and building big systems is not only hard — it may not even be necessary.",
+  "aiapps.p2": "We believe the coming AI era will be one in which everyone uses AI to make tools that suit them. In time, those personal tools will come together, in a more advanced form, into new platforms whose shape and functions will be quite unlike the platforms we use today. But such general-purpose platforms are themselves still changing fast. So our focus has always been on tools built around the needs of individuals and small and mid-sized companies — tools that fit the hand.",
+  "aiapps.p3": "With today’s AI, making a tool that suits you and quickly proves useful is no longer hard. Yet more than 90% of users still use AI only to answer questions, or rely on tools other people have made. In other words, putting AI to work has a threshold: knowing how to use AI to build your own tools.",
+  "aiapps.p4": "If you have not yet crossed that threshold, we suggest starting with our <a href=\"/ai-katsuyo.html\">AIかつよ</a> essays, to see how we think about AI and the values and capabilities at the core of the AI products we build. If you already have, take a look below at some simple products we have built for ourselves and our clients. Some took only a few hours to develop and launch — yet they support dozens, sometimes more than a hundred, people over the long term.",
+  "aiapps.p5": "A tool that fits the hand must do two things. First, it must meet the needs of the people using it on the front line, whether or not they understand AI’s potential and how it works. Second, it must capture the experience that truly matters, without spending effort on trivia. The failures we see in AI adoption today lie precisely in these two points: either users feel no gain in efficiency, or the tool is full of plausible-sounding but unreliable knowledge. Such a tool wastes time — and may cost you the real chance to work more efficiently.",
+  "aiapps.closing": "We hope to connect with more people putting AI to work, and to take on the many different scenes and ways of using AI together.",
+  "aiapps.tools.title": "Tools we have built for ourselves and our clients",
+  "aiapps.tools.note": "We will introduce them here, one by one.",
+  "aiapps.service.title": "What we offer"
 }
