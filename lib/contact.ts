@@ -1,19 +1,18 @@
 /**
- * Public contact forms (feedback.html; About subscribe / logo).
+ * Public contact forms (feedback.html; the About section's e-mail sign-up).
  * Rows go to contact_messages in the members database (db/schema.sql); attachments to the
  * private Vercel Blob store under contact/<form>/…; the owner is mailed through Resend.
  */
 import { escapeHtml } from './escape-html';
 import { REVIEW_ADMIN_EMAIL, sendEmail } from './email';
 
-export const CONTACT_FORMS = ['feedback', 'subscribe', 'logo'] as const;
+export const CONTACT_FORMS = ['feedback', 'subscribe'] as const;
 export type ContactForm = (typeof CONTACT_FORMS)[number];
 
 export const MAX_FILES = 10;
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
-export const UPLOAD_TYPES: Record<'feedback' | 'logo', string[]> = {
+export const UPLOAD_TYPES: Record<'feedback', string[]> = {
   feedback: ['image/*', 'video/*'],
-  logo: ['image/*'],
 };
 
 export function siteOrigin(): string {
@@ -46,7 +45,6 @@ const MSG = {
     name: 'お名前を入力してください。',
     agree: 'プライバシーポリシーへの同意が必要です。',
     needEmail: 'メールアドレスを入力してください。',
-    logo: 'ロゴ画像を選択してください。',
     fail: '送信に失敗しました。時間をおいて再度お試しください。',
   },
   'zh-tw': {
@@ -56,7 +54,6 @@ const MSG = {
     name: '請輸入姓名。',
     agree: '需要同意隱私權政策。',
     needEmail: '請輸入電子郵件地址。',
-    logo: '請選擇標誌圖片。',
     fail: '送出失敗，請稍後再試。',
   },
   en: {
@@ -66,7 +63,6 @@ const MSG = {
     name: 'Please enter your name.',
     agree: 'Please agree to the privacy policy.',
     needEmail: 'Please enter your email address.',
-    logo: 'Please choose a logo image.',
     fail: 'Sending failed. Please try again later.',
   },
 } as const;
@@ -107,17 +103,12 @@ export function parseContactInput(body: Record<string, unknown>): ContactInput |
     if (!input.agreed) return m.agree;
   }
   if (form === 'subscribe' && !input.email) return m.needEmail;
-  if (form === 'logo') {
-    if (!input.name) return m.name;
-    if (!input.attachments?.length) return m.logo;
-  }
   return input;
 }
 
 const FORM_LABEL: Record<ContactForm, string> = {
   feedback: 'お問い合わせ',
   subscribe: 'メールアドレス登録',
-  logo: 'ロゴ送付',
 };
 
 /** Mail the owner. Attachments link to the admin-only file route. */

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Issues short-lived client tokens so the browser uploads attachments straight to the private
- * Blob store (no 4.5 MB function body limit). Only contact/feedback/… and contact/logo/… paths.
+ * Blob store (no 4.5 MB function body limit). Only contact/feedback/… paths.
  */
 export async function POST(request: Request) {
   const body = (await request.json()) as HandleUploadBody;
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
-        const form = pathname.match(/^contact\/(feedback|logo)\/[^/]+$/)?.[1] as 'feedback' | 'logo' | undefined;
+        const form = pathname.match(/^contact\/(feedback)\/[^/]+$/)?.[1] as 'feedback' | undefined;
         if (!form) throw new Error('invalid path');
         return {
           allowedContentTypes: UPLOAD_TYPES[form],

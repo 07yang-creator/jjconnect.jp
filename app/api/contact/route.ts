@@ -6,7 +6,7 @@ import { contactMessages, notifyOwner, parseContactInput } from '@/lib/contact';
 export const dynamic = 'force-dynamic';
 
 /**
- * POST a contact form (feedback / subscribe / logo) as JSON.
+ * POST a contact form (feedback / subscribe) as JSON.
  * Spam guard: the honeypot `website` must be empty and the form open ≥ 3 s (`t`, ms).
  */
 export async function POST(request: Request) {
