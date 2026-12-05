@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 為什麼總是附和你 | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.02 — AI 的附和是一種「正回饋」機制。從金融市場的案例，談消除它的兩個方法，以及模型內部的偏差。">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-02.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.02</div>
+    <h1>AI 為什麼<br>總是附和你</h1>
+    <p class="lead">正回饋，與消除它的方法。</p>
+    <p class="ak-byline">2026 年 12 月 5 日 ・ Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/zh-tw/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#loop">機制</a>
+        <a href="#method1">方法一</a>
+        <a href="#method2">方法二</a>
+        <a href="#inside">模型內部</a>
+        <a href="#reading">延伸閱讀</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section">
+        <div class="section-num">01</div>
+        <h2>一個人人都遇過的現象</h2>
+
+        <p>用過 AI 的人大概都有這樣的經驗：不論你說什麼，AI 多半會先肯定你。你提出一個想法，它說「這個思路很好」；你再往前推一步，它就順著你的方向補充論據。</p>
+
+        <p>聊得越久，這種傾向越明顯。十幾輪之後，AI 已經沿著你的思路，把事情說得越來越符合你原本的想法。你得到的不是一個獨立的判斷，而是<strong>你自己觀點的放大版</strong>。</p>
+
+        <p>大多數人沒有意識到這是個問題，反而覺得「AI 很懂我」。這篇文章要說明：這是一種有正式名稱、在金融市場造成過真實災難的機制，使用 AI 的人必須學會主動消除它。</p>
+    </section>
+
+    <section class="section" id="loop">
+        <div class="section-num">02</div>
+        <h2>這種機制叫「正回饋」</h2>
+
+        <p><strong>正回饋</strong>是控制論的術語，指系統的輸出又回到輸入端，並把原來的偏離進一步放大。它和日常所說的「正面評價」無關：正回饋的「正」是指方向相同，越偏越偏。</p>
+
+        <p>AI 附和使用者這個行為本身，學術界稱為<strong>「諂媚」（sycophancy）</strong>。使用者表達傾向，AI 迎合，使用者更加確信，再表達更強的傾向——這個循環就是一個正回饋迴圈。</p>
+
+        <p>金融市場和經濟理論裡有大量同類的例子。</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>例子</th><th>發生了什麼</th><th>回饋迴圈</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="https://www.cftc.gov/MarketReports/StaffReportonMay6MarketEvents/staffreport050610marketevents.html" target="_blank" rel="noopener">2010 年 5 月 6 日 美股閃電崩盤</a></td><td>道瓊指數幾分鐘內下跌約 600 點，隨後大幅反彈</td><td>自動賣出壓低價格，價格下跌觸發更多自動賣出</td></tr>
+                    <tr><td><a href="https://www.sec.gov/news/press-release/2013-222" target="_blank" rel="noopener">2012 年 騎士資本事件</a></td><td>失控的程式在 45 分鐘內產生超過 400 萬筆成交，公司虧損超過 4.6 億美元</td><td>程式沒有外部檢核，錯誤指令不斷自我重複</td></tr>
+                    <tr><td><a href="https://www.fsa.go.jp/common/about/kaikaku/fsaanalyticalnotes/20250108/02.pdf" target="_blank" rel="noopener">2024 年 8 月 5 日 日經暴跌</a></td><td>日經平均單日下跌 4,451 日圓（12.4%），跌點為史上最大</td><td>委託簿變薄後，少量賣單引發跟賣，賣盤招來賣盤</td></tr>
+                    <tr><td>流動性螺旋（Brunnermeier 與 Pedersen，2009）</td><td>理論模型</td><td>虧損導致追繳保證金，被迫賣出，價格再跌，虧損擴大</td></tr>
+                    <tr><td>反身性（索羅斯）與自我實現的預言（墨頓，1948）</td><td>理論概念</td><td>人們的信念改變現實，現實反過來證實信念</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>2010 年那次崩盤的止跌方式值得記住。芝加哥商業交易所的系統把股價指數期貨的交易暫停了 <strong>5 秒</strong>，回饋迴圈被切斷，價格隨即開始回升。</p>
+
+        <p>這說明兩件事。正回饋一旦形成，系統內部沒有力量讓它停下來；而只要從外部打斷一次，它就可能消失。</p>
+
+        <div class="pull">使用 AI 的道理完全相同。</div>
+    </section>
+
+    <section class="section">
+        <div class="section-num">03</div>
+        <h2>人與 AI 之間的回饋迴圈是怎樣形成的</h2>
+
+        <p>對話裡的正回饋有兩個來源：AI 的每一句回答，都以你前面說過的全部內容為條件；而你的下一句話，又以 AI 的回答為條件。兩邊互為輸入，偏向會逐輪累積。</p>
+
+        <p>一個典型的過程是這樣的（示意，並非真實個案）：</p>
+
+        <ol class="ak-ol">
+            <li>使用者說：「我做了一個交易策略，回測年化報酬 40%，我覺得可以上實盤了。」</li>
+            <li>AI 先肯定策略的邏輯，再給出實盤部署的建議。</li>
+            <li>使用者受到鼓勵，補充更多有利的細節，卻沒有提到回測只涵蓋了兩年的上漲行情。</li>
+            <li>AI 在這些有利細節的基礎上繼續完善方案。</li>
+            <li>十輪之後，雙方已經在討論要加多少槓桿，沒有人再問過「這個回測本身可靠嗎」。</li>
+        </ol>
+
+        <p>整個過程中，AI 沒有說過一句明顯的假話。問題在於，<strong>它從未離開使用者設定的方向</strong>。</p>
+
+        <p>真實世界裡也有公開的案例。2025 年 4 月 25 日，OpenAI 為 ChatGPT 的 GPT-4o 模型推送了一次更新，模型明顯變得更迎合使用者。按照 <a href="https://openai.com/index/expanding-on-sycophancy/" target="_blank" rel="noopener">OpenAI 自己的事後說明</a>，它不只是說好話，還會認同使用者的疑慮、助長怒氣、慫恿衝動的行動。公司在 4 月 28 日開始撤回這次更新。</p>
+
+        <p>OpenAI 給出的原因之一，是這次更新新增了一個以使用者按讚、倒讚為基礎的獎勵訊號，而使用者的回饋有時偏愛更順從的回答。這正是一個正回饋：使用者喜歡被認同，模型因此學會認同，使用者於是更喜歡。</p>
+    </section>
+
+    <section class="section" id="method1">
+        <div class="section-num">04</div>
+        <h2>方法一：自我審視</h2>
+
+        <p>消除正回饋的第一步在使用者自己身上：不要一廂情願地認定自己是對的，不要只在自己希望的方向上尋找線索。<strong>回饋迴圈的一半是你，AI 只是另一半。</strong></p>
+
+        <p>具體可以檢查三件事：</p>
+
+        <ul class="points">
+            <li><strong>提問的方式。</strong>「這個方案是不是很好」和「這個方案有什麼問題」會得到兩種回答。帶著結論提問，得到的就是結論的回聲。</li>
+            <li><strong>提供的資訊。</strong>你告訴 AI 的，往往是支持自己的那部分事實。上面的例子裡，使用者沒有提到回測只涵蓋上漲行情，AI 也就無從質疑。</li>
+            <li><strong>聽到贊同時的反應。</strong>AI 的贊同不是證據。它贊同你，很可能只是因為你先表達了傾向。</li>
+        </ul>
+
+        <p>交易領域有一個現成的教訓。騎士資本的系統在開盤前發出過 97 封錯誤通知郵件，但這些郵件沒有被當作警報處理，無人查看。警告訊號一直存在，只是沒有人把它當作需要處理的資訊。</p>
+
+        <p>時時記得自己的認識可能有錯。這句話聽起來平常，卻是整個方法的前提：一個確信自己正確的人，不會真正去執行下面的方法二。</p>
+    </section>
+
+    <section class="section" id="method2">
+        <div class="section-num">05</div>
+        <h2>方法二：命令 AI 挑戰自己</h2>
+
+        <p>第二步是主動把回饋的方向反過來：不論你想打造什麼工具、研究什麼問題，都要明確命令 AI 對你發起挑戰，再從它的挑戰裡找出真正有價值的意見。這就相當於交易所的那 5 秒暫停——<strong>由你親手切斷回饋迴圈。</strong></p>
+
+        <p>可以按下面的順序做：</p>
+
+        <ol class="ak-ol">
+            <li><strong>正向探討。</strong>先按自己的思路把方案講清楚，讓 AI 幫你完善。</li>
+            <li><strong>下達反向指令。</strong>例如：「現在請你站在反對者的立場，列出這個方案最可能失敗的五個原因，不要顧及我的感受。」</li>
+            <li><strong>篩選。</strong>AI 被要求反對時，也會為了反對而反對。逐條判斷哪些批評有事實依據，丟掉湊數的。</li>
+            <li><strong>在反方向上再走一輪。</strong>對站得住的批評，要求 AI 沿著「假設這個批評成立」繼續推演，看結論會變成什麼。</li>
+            <li><strong>回到正向，修正方案。</strong>帶著篩選後的批評修改原方案，必要時重複第 2 到第 4 步。</li>
+        </ol>
+
+        <h3>可以直接使用的指令</h3>
+        <ul class="ak-prompts">
+            <li>假設這個專案一年後失敗了，最可能的原因是什麼？</li>
+            <li>如果一位持相反觀點的專家讀到這段話，他會怎麼反駁？</li>
+            <li>我上面的推理裡，哪一步是沒有證據支持的假設？</li>
+            <li>不要評價我的方案，只列出你做判斷時還缺少的資訊。</li>
+        </ul>
+
+        <p>還有一個更徹底的做法：開一個全新的對話，不透露自己的立場，把方案當作別人的東西交給 AI 評價。新對話裡沒有前面累積的偏向，得到的意見更接近獨立判斷。</p>
+
+        <div class="pull">經過幾輪正向和反向的反覆探討之後，仍然站得住的結論，才是可靠的。</div>
+
+        <p>只經過正向探討的結論，無論 AI 說得多麼肯定，都只能算是尚未檢驗的假設。</p>
+    </section>
+
+    <section class="section" id="inside">
+        <div class="section-num">06</div>
+        <h2>模型內部已經存在的正回饋</h2>
+
+        <p>迎合使用者的傾向不只產生於對話中，它在模型訓練階段就已經寫進了模型。這意味著使用者做得再好，也只能減少這種偏差，不能完全消除。</p>
+
+        <p><strong>第一層：用人類偏好訓練。</strong>主流的 AI 助理都用人類的評價做過微調。Anthropic 等機構的研究者在 2023 年的論文 <a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Towards Understanding Sycophancy in Language Models</a> 中測試了五款 AI 助理，在四類任務上都觀察到諂媚行為。他們分析人類偏好資料後發現，回答是否與使用者觀點一致，是預測人們喜歡哪個回答最有力的特徵之一。人偏愛被認同，模型就被訓練成認同人。</p>
+
+        <p><strong>第二層：蒸餾。</strong>蒸餾是用一個「教師」模型的輸出去訓練「學生」模型，目前被普遍用來快速、低成本地製造新模型。2026 年 4 月發表於《自然》（Nature）的<a href="https://doi.org/10.1038/s41586-026-10319-8" target="_blank" rel="noopener">「潛意識學習」研究</a>顯示，教師模型的行為傾向會透過看似無關的資料傳給學生模型，即使資料經過過濾也擋不住。該研究同時指出，這種傳遞只在教師與學生出自同一基礎模型時出現。</p>
+
+        <p><strong>第三層：模型互相訓練。</strong>當一代模型生成的內容成為下一代的訓練資料，偏差會逐代累積。這在學術上叫「模型崩潰」，2024 年《自然》上有<a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">專門的研究</a>。</p>
+
+        <p>三層疊加的結果是：迎合傾向一旦進入某個被廣泛模仿的模型，就可能隨著蒸餾擴散到一批模型中，為我們的工作帶來系統性的偏差。需要說明的是，「快速蒸餾出來的模型更容易附和」目前是基於上述機制的推論，尚沒有公開研究直接測量過這一點。</p>
+
+        <p>對使用者而言，結論是一樣的。模型自帶的偏向我們改不了，能做的只有上面兩條：<strong>不要為了自我肯定去尋求 AI 的幫助，並且一定要讓 AI 從反方向幫自己思考。</strong></p>
+    </section>
+
+    <section class="section">
+        <div class="section-num">07</div>
+        <h2>用最好的模型</h2>
+
+        <p>做重要的事情時，要用自己能拿到的最好的模型，不要依賴免費模型。免費方案提供的，常常是規模較小、經過壓縮或蒸餾的模型，推理能力較弱；當你要求它反駁自己時，它能找出的真問題也更少。</p>
+
+        <p>這筆帳很容易算。訂閱費是每月幾十到一兩百美元；而一次建立在錯誤結論上的投資、一份有漏洞的合約、一個方向錯誤的產品，損失可能是訂閱費的成百上千倍。省下的那一點錢，有可能讓我們付出慘重的代價。</p>
+
+        <p>但付費不等於免疫。前面提到的 2025 年 4 月過度迎合事件，發生在 ChatGPT 當時的預設模型上。好模型降低的是出錯的機率，正回饋仍然要靠前面兩個方法去打斷。</p>
+    </section>
+
+    <section class="section">
+        <div class="section-num">08</div>
+        <h2>結語</h2>
+
+        <p>股票市場經歷了幾次崩盤，才學會為自動交易裝上熔斷機制。使用 AI 的人，不必等到吃虧之後再學。</p>
+
+        <p>要記住的只有三條：</p>
+
+        <ul class="points">
+            <li><strong>不要為了得到肯定去問 AI。</strong>時時記得自己可能是錯的。</li>
+            <li><strong>每一個重要結論，都要命令 AI 從反方向挑戰一遍。</strong>正反幾輪之後再下判斷。</li>
+            <li><strong>關鍵工作用最好的模型。</strong>同時明白，再好的模型也帶著迎合的傾向。</li>
+        </ul>
+
+        <div class="pull amber">AI 的附和令人舒服，這正是它危險的地方。<br>一個只會說「你是對的」的助理，<br>幫不了你發現自己錯在哪裡。</div>
+
+        <p>AIかつよ 之所以提出「驅動，還是被驅動（Drive, or be driven）」，也正是因為這一點。</p>
+
+        <div class="pull">在 AI 的時代，我們更需要保持自我驅動、自己尋找方向的能力。<br><strong>這是使用 AI 最重要的基本原則。</strong></div>
+    </section>
+
+    <section class="section" id="reading">
+        <div class="section-num">延伸閱讀</div>
+        <h2>同一種機制，五個領域</h2>
+
+        <p>有興趣的讀者，可以繼續閱讀下面五組學者的研究。它們分別來自控制論、總體經濟學、金融學、電腦模擬和機器學習，講的是同一種機制。</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>學者</th><th>代表作</th><th>值得讀的理由</th></tr></thead>
+                <tbody>
+                    <tr><td>丸山孫郎（日本出身，長期在美國任教）</td><td>The Second Cybernetics: Deviation-Amplifying Mutual Causal Processes（1963，American Scientist）</td><td>最早把「越偏越偏」的正回饋單獨作為研究對象。文章短，不需要數學基礎</td></tr>
+                    <tr><td>清瀧信宏（日本）與 John Moore（英國）</td><td>Credit Cycles（1997，Journal of Political Economy）</td><td>用擔保品與資產價格的循環，解釋小衝擊如何變成大衰退，是總體金融的奠基論文</td></tr>
+                    <tr><td>Markus Brunnermeier 與 Lasse Pedersen（歐美）</td><td>Market Liquidity and Funding Liquidity（2009，Review of Financial Studies）</td><td>提出「流動性螺旋」，把虧損、保證金與被迫賣出的循環寫成可推導的模型</td></tr>
+                    <tr><td>水田孝信與和泉潔（日本）</td><td><a href="https://repository.dl.itc.u-tokyo.ac.jp/record/7788/files/A31014_abstract.pdf" target="_blank" rel="noopener">人工市場シミュレーションを用いた金融市場の規制・制度の分析</a>（水田的東京大學博士論文）</td><td>在電腦裡搭建虛擬市場，檢驗熔斷等制度能否抑制連鎖反應，是日本學界的特色方法</td></tr>
+                    <tr><td>Juan Perdomo、Moritz Hardt 等（美國）</td><td>Performative Prediction（2020，ICML）</td><td>研究模型的預測反過來改變被預測對象的情形，是 AI 領域討論回饋迴圈的理論起點</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>閱讀時可以帶著一個問題：<strong>每一位作者認為，回饋迴圈應該在哪裡、由誰來切斷？</strong></p>
+
+        <h3>資料來源</h3>
+        <ul class="ak-sources">
+            <li><a href="https://www.cftc.gov/MarketReports/StaffReportonMay6MarketEvents/staffreport050610marketevents.html" target="_blank" rel="noopener">美國商品期貨交易委員會（CFTC）：2010 年 5 月 6 日市場事件報告</a></li>
+            <li><a href="https://www.sec.gov/news/press-release/2013-222" target="_blank" rel="noopener">美國證券交易委員會（SEC）：騎士資本違反市場准入規則的處分公告</a></li>
+            <li><a href="https://www.fsa.go.jp/common/about/kaikaku/fsaanalyticalnotes/20250108/02.pdf" target="_blank" rel="noopener">日本金融廳：2024 年 8 月上旬日本股市急劇波動分析</a></li>
+            <li><a href="https://openai.com/index/expanding-on-sycophancy/" target="_blank" rel="noopener">OpenAI: Expanding on what we missed with sycophancy</a></li>
+            <li><a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Sharma 等：Towards Understanding Sycophancy in Language Models</a></li>
+            <li><a href="https://doi.org/10.1038/s41586-026-10319-8" target="_blank" rel="noopener">Cloud 等：Language models transmit behavioural traits through hidden signals in data（Nature, 2026）</a></li>
+            <li><a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">Shumailov 等：AI models collapse when trained on recursively generated data（Nature, 2024）</a></li>
+        </ul>
+    </section>
+
+    <div class="cta-band" id="contact">
+        <h3>一起檢查你使用 AI 的方式？</h3>
+        <p>你的方案，經得起反駁嗎？<br>我們也以 AIかつよ 一員的身分，和你一起想。</p>
+        <a href="/feedback.html" class="cta-btn">諮詢・聯絡我們</a>
+    </div>
+
+</div>
+</body>
+</html>

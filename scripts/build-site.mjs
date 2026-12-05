@@ -13,6 +13,8 @@
  * Japanese is locked: site/i18n/ja.lock.json holds a fingerprint of every reviewed Japanese string,
  * and the build stops if one changed without being re-locked (--lock, after the owner's review).
  *
+ * site/pages.json "static" lists hand-written pages (the AIかつよ articles) that must exist in all three languages.
+ *
  * Template syntax: {{key}} inserts a string from site/i18n/<lang>.json (raw HTML allowed),
  * {{>name}} inserts site/templates/_name.html, {{#if key}}…{{/if}} keeps the block only when the
  * language has that key, {{@htmlLang}} / {{@alternates}} are filled in by this script.
@@ -67,7 +69,14 @@ if (preview && lockProblems.length) {
 }
 
 // 2. The localized-page list must match navbar.js and middleware.ts
-const paths = config.pages.map((p) => p.path);
+const statics = config.static || [];
+const paths = config.pages.map((p) => p.path).concat(statics.map((p) => p.path));
+// Hand-written pages (AIかつよ articles) must exist in every language, so switching always has somewhere to go.
+for (const s of statics) {
+  for (const l of config.langs) {
+    if (!existsSync(join(PUBLIC, l.prefix, s.file))) problems.push(`${s.path}: no ${l.code} version (public${l.prefix}/${s.file})`);
+  }
+}
 const navbar = readFileSync(join(PUBLIC, 'navbar.js'), 'utf8');
 const mw = readFileSync(join(root, 'middleware.ts'), 'utf8');
 const listIn = (src, name) => {

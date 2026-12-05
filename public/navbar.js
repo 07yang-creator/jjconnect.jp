@@ -37,7 +37,7 @@
         { code: 'zh-tw', label: '繁體中文', short: '繁中', prefix: '/zh-tw' },
         { code: 'en', label: 'English', short: 'EN', prefix: '/en' },
     ];
-    const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html'];
+    const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-qa.html'];
     const LANG_COOKIE = 'jjc_lang';
 
     function currentLang() {
@@ -48,7 +48,6 @@
     }
     const LANG = currentLang();
 
-    /** The same page in another language (or that language's home when this page has no version there). */
     /** This page without its language prefix (/zh-tw/about.html → /about.html). */
     function basePath() {
         let p = window.location.pathname.replace(/\/index\.html$/, '/');
@@ -69,16 +68,24 @@
         return p === '/' ? target.prefix : target.prefix + p;
     }
 
+    /** Remember the choice; go to that version, or stay on this page (the original) when there is none yet. */
     function chooseLang(code) {
         document.cookie = LANG_COOKIE + '=' + code + ';path=/;max-age=31536000;samesite=lax';
-        window.location.href = pathInLang(code) + window.location.hash;
+        if (hasVersion(code)) { window.location.href = pathInLang(code) + window.location.hash; return false; }
+        return true;
     }
+    /** Shown in the chosen language when a page has no version in it yet. */
+    const FALLBACK = {
+        ja: 'このページには日本語版がまだないため、原文のまま表示しています。',
+        'zh-tw': '此頁面尚無繁體中文版，先以原文顯示。',
+        en: 'There is no English version of this page yet, so it stays in the original.',
+    };
 
     /** Navbar and footer wording per language. */
     const T = {
-        ja: { services: 'Services', signIn: 'ログイン', myPage: 'マイページ', admin: '管理', logout: 'ログアウト', about: 'About Us', help: 'ヘルプ', privacy: 'プライバシー', terms: '利用規約', lang: '言語', onlyLang: 'このページは日本語のみです', aiApps: 'AI活用' },
-        'zh-tw': { services: '服務', signIn: '登入', myPage: '我的頁面', admin: '管理', logout: '登出', about: '關於我們', help: '說明', privacy: '隱私權政策', terms: '使用條款', lang: '語言', onlyLang: '此頁面目前只有這個語言', aiApps: 'AI 活用' },
-        en: { services: 'Services', signIn: 'Sign in', myPage: 'My page', admin: 'Admin', logout: 'Sign out', about: 'About Us', help: 'Help & support', privacy: 'Privacy', terms: 'Terms', lang: 'Language', onlyLang: 'This page is available in this language only', aiApps: 'Putting AI to Work' },
+        ja: { services: 'Services', signIn: 'ログイン', myPage: 'マイページ', admin: '管理', logout: 'ログアウト', about: 'About Us', help: 'ヘルプ', privacy: 'プライバシー', terms: '利用規約', lang: '言語', aiApps: 'AI活用' },
+        'zh-tw': { services: '服務', signIn: '登入', myPage: '我的頁面', admin: '管理', logout: '登出', about: '關於我們', help: '說明', privacy: '隱私權政策', terms: '使用條款', lang: '語言', aiApps: 'AI 活用' },
+        en: { services: 'Services', signIn: 'Sign in', myPage: 'My page', admin: 'Admin', logout: 'Sign out', about: 'About Us', help: 'Help & support', privacy: 'Privacy', terms: 'Terms', lang: 'Language', aiApps: 'Putting AI to Work' },
     }[LANG];
     const HOME = (LANGS.find((L) => L.code === LANG) || LANGS[0]).prefix || '/';
     const ABOUT = pathInLangStatic(LANG, '/about.html');
@@ -96,12 +103,11 @@
     function langMenuHTML() {
         const cur = LANGS.find((L) => L.code === LANG) || LANGS[0];
         const items = LANGS.map((L) => {
-            const ok = hasVersion(L.code);
             return '<button type="button" class="jjc-lang-item' + (L.code === LANG ? ' is-current' : '') + '" data-lang="' + L.code + '"' +
-                (L.code === LANG ? ' aria-current="true"' : '') + (ok ? '' : ' disabled aria-disabled="true"') +
+                (L.code === LANG ? ' aria-current="true"' : '') +
                 ' lang="' + (L.code === 'zh-tw' ? 'zh-Hant-TW' : L.code) + '">' + L.label + '</button>';
         }).join('');
-        const note = LANGS.every((L) => hasVersion(L.code)) ? '' : '<p class="jjc-lang-note">' + T.onlyLang + '</p>';
+        const note = '<p class="jjc-lang-note" id="jjc-lang-note" hidden></p>';
         return '<div class="jjc-lang" id="jjc-lang">' +
             '<button type="button" class="jjc-lang-button" id="jjc-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + T.lang + ' / Language">' +
             GLOBE_SVG + '<span>' + cur.short + '</span></button>' +
@@ -134,7 +140,7 @@
                         <a href="${localHref('/services.html')}" class="jjc-nav-link jjc-nav-dropdown-toggle">${T.services}</a>
                         <div class="jjc-nav-dropdown-menu">${servicesDesktop}</div>
                     </div>
-                    <a href="/ai-katsuyo.html" class="jjc-nav-link">AIかつよ</a>
+                    <a href="${localHref('/ai-katsuyo.html')}" class="jjc-nav-link">AIかつよ</a>
                 </div>
 
                 <div class="jjc-navbar-user">
@@ -162,7 +168,7 @@
                 <div class="jjc-mobile-divider"></div>
                 <a href="${localHref('/services.html')}" class="jjc-mobile-link" style="font-weight: 600;">${T.services}</a>
                 <div class="jjc-mobile-services">${servicesMobile}</div>
-                <a href="/ai-katsuyo.html" class="jjc-mobile-link">AIかつよ</a>
+                <a href="${localHref('/ai-katsuyo.html')}" class="jjc-mobile-link">AIかつよ</a>
                 <div class="jjc-mobile-divider"></div>
                 ${isLoggedIn ? `
                     <a href="/account" class="jjc-mobile-link">${T.myPage}</a>
@@ -359,9 +365,11 @@
             });
             langBox.querySelectorAll('.jjc-lang-item').forEach((b) => {
                 b.addEventListener('click', () => {
-                    if (b.disabled) return;
                     if (b.dataset.lang === LANG) { langBox.classList.remove('active'); return; }
-                    chooseLang(b.dataset.lang);
+                    if (chooseLang(b.dataset.lang)) {
+                        const n = document.getElementById('jjc-lang-note');
+                        if (n) { n.textContent = FALLBACK[b.dataset.lang]; n.lang = b.lang; n.hidden = false; }
+                    }
                 });
             });
         }

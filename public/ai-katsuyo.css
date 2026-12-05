@@ -774,3 +774,4 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) {
     .ak-ol li, .points li { font-size: 1rem; }
 }
+html[lang^="zh"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif; }

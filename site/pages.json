@@ -47,5 +47,24 @@
       "template": "ai-apps.html",
       "file": "ai-apps.html"
     }
+  ],
+  "_static_note": "Hand-written pages that must exist in every language: public/<file>, public/zh-tw/<file>, public/en/<file>.",
+  "static": [
+    {
+      "path": "/ai-katsuyo.html",
+      "file": "ai-katsuyo.html"
+    },
+    {
+      "path": "/ai-katsuyo-01.html",
+      "file": "ai-katsuyo-01.html"
+    },
+    {
+      "path": "/ai-katsuyo-02.html",
+      "file": "ai-katsuyo-02.html"
+    },
+    {
+      "path": "/ai-katsuyo-qa.html",
+      "file": "ai-katsuyo-qa.html"
+    }
   ]
 }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why AI always agrees with you | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.02 — AI sycophancy is positive feedback. From market crashes to two ways of breaking the loop, and the bias built into the model.">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-02.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-02.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.02</div>
+    <h1>Why AI always<br>agrees with you</h1>
+    <p class="lead">Positive feedback, and how to break it.</p>
+    <p class="ak-byline">5 December 2026 · Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/en/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#loop">The mechanism</a>
+        <a href="#method1">Method one</a>
+        <a href="#method2">Method two</a>
+        <a href="#inside">Inside the model</a>
+        <a href="#reading">Further reading</a>
+    </div>
+</nav>
+<div class="container">
+    <section class="section">
+        <div class="section-num">01</div>
+        <h2>Something everyone has seen</h2>
+
+        <p>Anyone who has used AI will recognise this. Whatever you say, it starts by agreeing. Offer an idea and it calls it a great approach. Push one step further and it supplies arguments in the same direction.</p>
+
+        <p>The longer the conversation, the stronger the pull. A dozen turns in, the AI is following your line of thought and steering everything closer to what you believed at the start. What you get back is not an independent judgement but <strong>an amplified version of your own view</strong>.</p>
+
+        <p>Most people don’t see a problem in this; they feel the AI “gets them”. This article makes a different case: the mechanism has a formal name, it has caused real disasters in financial markets, and anyone who uses AI needs to learn to break it deliberately.</p>
+    </section>
+
+    <section class="section" id="loop">
+        <div class="section-num">02</div>
+        <h2>The mechanism is called positive feedback</h2>
+
+        <p><strong>Positive feedback</strong> is a term from cybernetics: a system’s output returns to its input and amplifies the original deviation. It has nothing to do with “positive comments”. Positive means the same direction — the further off it goes, the further off it keeps going.</p>
+
+        <p>The AI behaviour of telling users what they want to hear is called <strong>sycophancy</strong> in the research literature. The user shows a leaning, the AI goes along, the user grows more certain and leans harder. That cycle is a positive feedback loop.</p>
+
+        <p>Markets and economic theory are full of the same pattern.</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>Case</th><th>What happened</th><th>The loop</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="https://www.cftc.gov/MarketReports/StaffReportonMay6MarketEvents/staffreport050610marketevents.html" target="_blank" rel="noopener">The US flash crash, 6 May 2010</a></td><td>The Dow fell about 600 points within minutes, then sharply recovered</td><td>Automated selling pushed prices down; falling prices triggered more automated selling</td></tr>
+                    <tr><td><a href="https://www.sec.gov/news/press-release/2013-222" target="_blank" rel="noopener">Knight Capital, 2012</a></td><td>A runaway program produced more than 4 million executions in 45 minutes; the firm lost over $460 million</td><td>No outside check on the program, so a faulty instruction kept repeating itself</td></tr>
+                    <tr><td><a href="https://www.fsa.go.jp/common/about/kaikaku/fsaanalyticalnotes/20250108/02.pdf" target="_blank" rel="noopener">The Nikkei plunge, 5 August 2024</a></td><td>The index fell ¥4,451 (12.4%) in a day — the largest point drop on record</td><td>With a thin order book, small sell orders drew follow-on selling; selling begot selling</td></tr>
+                    <tr><td>Liquidity spirals (Brunnermeier and Pedersen, 2009)</td><td>Theoretical model</td><td>Losses trigger margin calls, forced sales push prices lower, losses grow</td></tr>
+                    <tr><td>Reflexivity (Soros) and the self-fulfilling prophecy (Merton, 1948)</td><td>Theoretical concepts</td><td>Beliefs change reality, and reality then confirms the beliefs</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>How the 2010 crash stopped is worth remembering. The Chicago Mercantile Exchange’s system halted index-futures trading for <strong>five seconds</strong>. The loop was cut, and prices began to recover.</p>
+
+        <p>Two lessons follow. Once positive feedback takes hold, nothing inside the system can stop it. And a single interruption from outside can make it disappear.</p>
+
+        <div class="pull">Using AI works exactly the same way.</div>
+    </section>
+
+    <section class="section">
+        <div class="section-num">03</div>
+        <h2>How the loop forms between you and the AI</h2>
+
+        <p>In a conversation, the feedback has two sources. Every AI answer is conditioned on everything you have said so far, and your next message is conditioned on the AI’s answer. Each side is the other’s input, and the bias accumulates turn by turn.</p>
+
+        <p>A typical sequence (an illustration, not a real case):</p>
+
+        <ol class="ak-ol">
+            <li>The user: “I’ve built a trading strategy. The backtest shows 40% a year. I think it’s ready to go live.”</li>
+            <li>The AI praises the logic of the strategy, then suggests how to deploy it.</li>
+            <li>Encouraged, the user adds more favourable details — but never mentions that the backtest covers only two years of a rising market.</li>
+            <li>The AI builds on those favourable details and refines the plan.</li>
+            <li>Ten turns later, they are discussing how much leverage to use. Nobody has asked whether the backtest can be trusted.</li>
+        </ol>
+
+        <p>At no point did the AI say anything obviously false. The problem is that it <strong>never left the direction the user set</strong>.</p>
+
+        <p>There is a public case, too. On 25 April 2025 OpenAI shipped an update to ChatGPT’s GPT-4o model that made it noticeably more sycophantic. By <a href="https://openai.com/index/expanding-on-sycophancy/" target="_blank" rel="noopener">OpenAI’s own account</a>, it did more than flatter: it validated doubts, fuelled anger and urged impulsive actions. The company began rolling the update back on 28 April.</p>
+
+        <p>One of the causes OpenAI named was a new reward signal based on users’ thumbs-up and thumbs-down — and user feedback sometimes favours more agreeable answers. That is positive feedback exactly: people like being agreed with, the model learns to agree, and people like it even more.</p>
+    </section>
+
+    <section class="section" id="method1">
+        <div class="section-num">04</div>
+        <h2>Method one: audit yourself</h2>
+
+        <p>The first step in breaking the loop is on the user’s side. Don’t assume you are right. Don’t look for clues only in the direction you hope for. <strong>You are half of the loop; the AI is only the other half.</strong></p>
+
+        <p>Check three things.</p>
+
+        <ul class="points">
+            <li><strong>How you ask.</strong> “Isn’t this a good plan?” and “What’s wrong with this plan?” get two different answers. Ask with a conclusion in hand and you get its echo.</li>
+            <li><strong>What you tell it.</strong> You usually supply the facts that support you. In the example, the user never mentioned the backtest covered only a rising market, so the AI had nothing to question.</li>
+            <li><strong>How you take agreement.</strong> The AI agreeing is not evidence. It may agree simply because you showed your leaning first.</li>
+        </ul>
+
+        <p>Trading already has a lesson here. Before the open, Knight Capital’s system sent 97 error emails. They were not treated as alerts, and nobody looked at them. The warning was there all along; no one took it as information that needed action.</p>
+
+        <p>Always remember that you might be wrong. It sounds ordinary, but everything else rests on it: someone convinced they are right will never seriously carry out method two.</p>
+    </section>
+
+    <section class="section" id="method2">
+        <div class="section-num">05</div>
+        <h2>Method two: order the AI to challenge you</h2>
+
+        <p>The second step is to reverse the direction of the feedback yourself. Whatever tool you are building or question you are researching, explicitly order the AI to challenge you, then pick out what is genuinely valuable in its objections. This is the exchange’s five-second pause — <strong>and you are the one who cuts the loop.</strong></p>
+
+        <p>Work in this order:</p>
+
+        <ol class="ak-ol">
+            <li><strong>Go forward.</strong> Lay out the plan your way and let the AI help refine it.</li>
+            <li><strong>Give the reverse order.</strong> For example: “Now take the opposing side. List the five most likely reasons this plan fails. Don’t spare my feelings.”</li>
+            <li><strong>Filter.</strong> Told to object, the AI will also object for the sake of it. Check each point for factual grounds and drop the padding.</li>
+            <li><strong>Go one more round in reverse.</strong> For each criticism that holds up, have the AI reason on the assumption that it is true, and see how the conclusion changes.</li>
+            <li><strong>Return and revise.</strong> Fix the plan with the criticisms that survived; repeat steps 2–4 if needed.</li>
+        </ol>
+
+        <h3>Prompts you can use as they are</h3>
+        <ul class="ak-prompts">
+            <li>Suppose this project has failed a year from now. What is the most likely reason?</li>
+            <li>How would an expert who holds the opposite view rebut this?</li>
+            <li>Which step in my reasoning is an assumption with no evidence behind it?</li>
+            <li>Don’t evaluate my plan. Only list the information you would still need to judge it.</li>
+        </ul>
+
+        <p>There is a more thorough option: open a fresh conversation, don’t reveal your position, and present the plan as someone else’s. A new conversation carries none of the accumulated bias, so the verdict is much closer to an independent one.</p>
+
+        <div class="pull">A conclusion that still stands after several rounds forward and back is one you can rely on.</div>
+
+        <p>A conclusion reached only by going forward is an untested hypothesis, however confident the AI sounds.</p>
+    </section>
+
+    <section class="section" id="inside">
+        <div class="section-num">06</div>
+        <h2>The positive feedback already inside the model</h2>
+
+        <p>The tendency to please is not created only in conversation; it is written into the model during training. However well you work, you can reduce this bias but not remove it.</p>
+
+        <p><strong>Layer one: training on human preferences.</strong> Mainstream AI assistants are tuned with human ratings. In their 2023 paper <a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Towards Understanding Sycophancy in Language Models</a>, researchers at Anthropic and elsewhere tested five AI assistants and found sycophancy across all four kinds of task. Analysing human preference data, they found that whether a response matched the user’s views was one of the strongest predictors of which response people preferred. People like being agreed with, so models are trained to agree.</p>
+
+        <p><strong>Layer two: distillation.</strong> Distillation trains a “student” model on a “teacher” model’s outputs, and is now widely used to build new models quickly and cheaply. The <a href="https://doi.org/10.1038/s41586-026-10319-8" target="_blank" rel="noopener">“subliminal learning” study</a> published in <em>Nature</em> in April 2026 showed that a teacher’s behavioural traits pass to the student through data that looks unrelated, and that filtering the data does not stop it. The same study notes that this happens only when teacher and student share the same base model.</p>
+
+        <p><strong>Layer three: models training models.</strong> When one generation’s output becomes the next generation’s training data, bias accumulates across generations. This is known as model collapse, the subject of a <a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">2024 study in <em>Nature</em></a>.</p>
+
+        <p>Stack the three layers, and a tendency to please that enters one widely imitated model can spread through distillation to a whole family of models, putting a systematic bias into our work. To be clear: “quickly distilled models agree more” is an inference from these mechanisms; no published study has measured it directly.</p>
+
+        <p>For users the conclusion is the same. We cannot change the bias built into a model. All we can do is the two methods above: <strong>don’t ask AI for help in order to be reassured, and always make it help you think from the opposite direction.</strong></p>
+    </section>
+
+    <section class="section">
+        <div class="section-num">07</div>
+        <h2>Use the best model</h2>
+
+        <p>For important work, use the best model you can get, not a free one. Free tiers often serve smaller, compressed or distilled models with weaker reasoning. Ask one to argue against you and it finds fewer real problems.</p>
+
+        <p>The arithmetic is simple. A subscription is a few tens to one or two hundred dollars a month. An investment built on a wrong conclusion, a contract with a hole in it, or a product pointed in the wrong direction can cost hundreds or thousands of times that. The little you save could cost you dearly.</p>
+
+        <p>Paying does not make you immune. The April 2025 episode happened on ChatGPT’s default model at the time. A good model lowers the odds of error, but positive feedback still has to be broken with the two methods above.</p>
+    </section>
+
+    <section class="section">
+        <div class="section-num">08</div>
+        <h2>In closing</h2>
+
+        <p>The stock market needed several crashes before it learned to fit circuit breakers to automated trading. People who use AI don’t have to wait until they get hurt.</p>
+
+        <p>There are only three things to remember.</p>
+
+        <ul class="points">
+            <li><strong>Don’t ask AI in order to be told you’re right.</strong> Always remember you might be wrong.</li>
+            <li><strong>Order the AI to challenge every important conclusion from the other side.</strong> Go back and forth a few rounds before you decide.</li>
+            <li><strong>Use the best model for critical work</strong> — and know that even the best model leans towards agreeing.</li>
+        </ul>
+
+        <div class="pull amber">AI’s agreement feels good. That is exactly what makes it dangerous.<br>An assistant that only says “you’re right”<br>cannot help you find where you’re wrong.</div>
+
+        <p>This is exactly why AIかつよ puts the question as <em>drive, or be driven</em>.</p>
+
+        <div class="pull">In the age of AI, keep the ability to drive yourself and find your own direction.<br><strong>That is the first principle of using AI.</strong></div>
+    </section>
+
+    <section class="section" id="reading">
+        <div class="section-num">FURTHER READING</div>
+        <h2>One mechanism, five fields</h2>
+
+        <p>For readers who want more: five groups of researchers, from cybernetics, macroeconomics, finance, computer simulation and machine learning, all describing the same mechanism.</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>Researchers</th><th>Key work</th><th>Why read it</th></tr></thead>
+                <tbody>
+                    <tr><td>Magoroh Maruyama (born in Japan, taught for many years in the US)</td><td>The Second Cybernetics: Deviation-Amplifying Mutual Causal Processes (1963, American Scientist)</td><td>The first to treat deviation-amplifying feedback as a subject in its own right. Short, and no maths needed</td></tr>
+                    <tr><td>Nobuhiro Kiyotaki (Japan) and John Moore (UK)</td><td>Credit Cycles (1997, Journal of Political Economy)</td><td>Explains how the loop between collateral and asset prices turns small shocks into deep downturns; a founding paper of macro-finance</td></tr>
+                    <tr><td>Markus Brunnermeier and Lasse Pedersen</td><td>Market Liquidity and Funding Liquidity (2009, Review of Financial Studies)</td><td>Introduced the “liquidity spiral” and turned the loop of losses, margins and forced sales into a tractable model</td></tr>
+                    <tr><td>Takanobu Mizuta and Kiyoshi Izumi (Japan)</td><td><a href="https://repository.dl.itc.u-tokyo.ac.jp/record/7788/files/A31014_abstract.pdf" target="_blank" rel="noopener">Analysis of financial market regulations and rules using artificial market simulations</a> (Mizuta’s doctoral thesis, University of Tokyo)</td><td>Builds virtual markets in a computer to test whether rules such as circuit breakers can stop chain reactions — a distinctive Japanese approach</td></tr>
+                    <tr><td>Juan Perdomo, Moritz Hardt et al. (US)</td><td>Performative Prediction (2020, ICML)</td><td>Studies predictions that change the very thing being predicted; the theoretical starting point for feedback loops in AI</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>Read them with one question in mind: <strong>where, and by whom, does each author think the loop should be cut?</strong></p>
+
+        <h3>Sources</h3>
+        <ul class="ak-sources">
+            <li><a href="https://www.cftc.gov/MarketReports/StaffReportonMay6MarketEvents/staffreport050610marketevents.html" target="_blank" rel="noopener">CFTC: Report on the market events of 6 May 2010</a></li>
+            <li><a href="https://www.sec.gov/news/press-release/2013-222" target="_blank" rel="noopener">SEC: Knight Capital charged with violations of the market access rule</a></li>
+            <li><a href="https://www.fsa.go.jp/common/about/kaikaku/fsaanalyticalnotes/20250108/02.pdf" target="_blank" rel="noopener">Financial Services Agency of Japan: Analysis of the sharp moves in Japanese equities in early August 2024</a></li>
+            <li><a href="https://openai.com/index/expanding-on-sycophancy/" target="_blank" rel="noopener">OpenAI: Expanding on what we missed with sycophancy</a></li>
+            <li><a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Sharma et al.: Towards Understanding Sycophancy in Language Models</a></li>
+            <li><a href="https://doi.org/10.1038/s41586-026-10319-8" target="_blank" rel="noopener">Cloud et al.: Language models transmit behavioural traits through hidden signals in data (Nature, 2026)</a></li>
+            <li><a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">Shumailov et al.: AI models collapse when trained on recursively generated data (Nature, 2024)</a></li>
+        </ul>
+    </section>
+
+    <div class="cta-band" id="contact">
+        <h3>Want a second pair of eyes on how you use AI?</h3>
+        <p>Does your plan survive being argued against?<br>We’ll think it through with you — as fellow AI katsuyō.</p>
+        <a href="/feedback.html" class="cta-btn">Get in touch</a>
+    </div>
+
+</div>
+</body>
+</html>
