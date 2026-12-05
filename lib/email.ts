@@ -1,22 +1,21 @@
 /**
- * Email sending via MailChannels API
- * Uses noreply@jjconnect.jp as sender (same as workers/auth-worker.js)
+ * Email sending via Resend (domain jjconnect.jp, verified in Resend; return path send.jjconnect.jp).
+ * Needs RESEND_API_KEY in the environment. Sender: RESEND_FROM_EMAIL or noreply@jjconnect.jp.
  */
 
+import { Resend } from 'resend';
 import { escapeHtml } from './escape-html';
 
-const REVIEW_ADMIN_EMAIL = process.env.REVIEW_ADMIN_EMAIL || 'yanogin@icloud.com';
-
-// Worker proxy config — MailChannels only works in CF Workers runtime,
-// so Next.js delegates email sending to the deployed Worker.
-const WORKER_BASE_URL = (process.env.WORKER_BASE_URL || 'https://www.jjconnect.jp').replace(/\/$/, '');
-const INTERNAL_API_SECRET = process.env.INTERNAL_API_SECRET || '';
+export const REVIEW_ADMIN_EMAIL = process.env.REVIEW_ADMIN_EMAIL || 'yanogin@icloud.com';
+export const DEFAULT_FROM_EMAIL = 'JJCONNECT <noreply@jjconnect.jp>';
 
 export interface SendEmailParams {
   to: string;
   subject: string;
   html: string;
   text: string;
+  /** Where replies go (e.g. the visitor who filled in the contact form). */
+  replyTo?: string;
 }
 
 export interface SendEmailResult {
@@ -24,39 +23,31 @@ export interface SendEmailResult {
   error?: string;
 }
 
-/**
- * Send a single email by proxying through the Cloudflare Worker.
- * The Worker uses MailChannels (CF Workers runtime only), so all
- * email requests from Next.js are forwarded here.
- */
 export async function sendEmail({
   to,
   subject,
   html,
   text,
+  replyTo,
 }: SendEmailParams): Promise<SendEmailResult> {
-  if (!INTERNAL_API_SECRET) {
-    console.warn('[email] INTERNAL_API_SECRET not set — email sending skipped');
-    return { success: false, error: 'INTERNAL_API_SECRET not configured' };
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.warn('[email] RESEND_API_KEY not set — email sending skipped');
+    return { success: false, error: 'RESEND_API_KEY not configured' };
   }
+  const from = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
 
   try {
-    const response = await fetch(`${WORKER_BASE_URL}/api/internal/send-email`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Internal-Secret': INTERNAL_API_SECRET,
-      },
-      body: JSON.stringify({ to, subject, html, text }),
+    const { error } = await new Resend(apiKey).emails.send({
+      from,
+      to,
+      subject,
+      html,
+      text,
+      ...(replyTo ? { replyTo } : {}),
     });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Worker email API error: ${response.status} - ${errorText}`);
-    }
-
-    const data = (await response.json()) as SendEmailResult;
-    return data;
+    if (error) throw new Error(`${error.name}: ${error.message}`);
+    return { success: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('[email] Send error:', message);
