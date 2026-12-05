@@ -754,3 +754,23 @@ html { scroll-behavior: smooth; }
     .ak-deco svg { width: 100px; height: 100px; }
     .ak-block h2 { font-size: 1.25rem; }
 }
+
+/* ---------- No.02 and later: article helpers ---------- */
+.ak-byline { margin-top: 1.25rem; font-size: 0.9375rem; opacity: 0.85; letter-spacing: 0.06em; }
+.section a:not(.app-link):not(.cta-btn) { color: #2B6CB0; text-decoration: underline; text-decoration-color: #BEE3F8; text-underline-offset: 3px; }
+.section a:not(.app-link):not(.cta-btn):hover { text-decoration-color: #2B6CB0; }
+.ak-table { overflow-x: auto; margin: 1.75rem 0 2rem; -webkit-overflow-scrolling: touch; }
+.ak-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.75; background: #fff; }
+.ak-table th { background: #EBF4FA; color: #215387; font-weight: 700; text-align: left; padding: 0.7rem 0.9rem; border-bottom: 2px solid #BEE3F8; white-space: nowrap; }
+.ak-table td { padding: 0.8rem 0.9rem; border-bottom: 1px solid #E2E8F0; color: #4A5568; vertical-align: top; }
+.ak-table td:first-child { color: #1A202C; font-weight: 600; }
+.ak-ol { margin: 1.25rem 0 2rem 1.5rem; }
+.ak-ol li { font-size: 1.0625rem; color: #4A5568; line-height: 1.9; margin-bottom: 0.9rem; padding-left: 0.25rem; }
+.ak-ol li strong { color: #1A202C; }
+.ak-prompts { list-style: none; margin: 1.25rem 0 2rem; }
+.ak-prompts li { background: #1A202C; color: #E2E8F0; border-radius: 6px; padding: 0.8rem 1.1rem; margin-bottom: 0.6rem; font-size: 0.975rem; line-height: 1.75; }
+.ak-sources { margin: 1rem 0 0 1.25rem; font-size: 0.9375rem; }
+.ak-sources li { margin-bottom: 0.5rem; color: #4A5568; }
+@media (max-width: 600px) {
+    .ak-ol li, .points li { font-size: 1rem; }
+}
