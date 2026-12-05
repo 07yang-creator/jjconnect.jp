@@ -30,10 +30,6 @@ export default async function LoginPage({
     'use server';
     await signIn('google', { redirectTo: next });
   }
-  async function withYahoo() {
-    'use server';
-    await signIn('yahoojp', { redirectTo: next });
-  }
   async function withFacebook() {
     'use server';
     await signIn('facebook', { redirectTo: next });
@@ -76,20 +72,6 @@ export default async function LoginPage({
               Google でログイン
             </button>
           </form>
-
-          {enabledSocial.yahoojp && (
-            <form action={withYahoo} className="mt-3">
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
-              >
-                <span aria-hidden="true" className="text-base font-black leading-none text-[#FF0033]">
-                  Y!
-                </span>
-                Yahoo! JAPAN ID でログイン
-              </button>
-            </form>
-          )}
 
           {enabledSocial.facebook && (
             <form action={withFacebook} className="mt-3">
@@ -136,6 +118,13 @@ export default async function LoginPage({
               New here? This also creates your account — no password needed.
             </p>
           </form>
+
+          <p className="mt-8 text-center text-xs text-gray-500">
+            ログインすると
+            <a href="/terms.html" className="underline">利用規約</a>と
+            <a href="/privacy.html" className="underline">プライバシーポリシー</a>
+            に同意したものとみなされます。
+          </p>
         </>
       )}
     </div>

@@ -140,6 +140,10 @@
                         <a href="/about.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">About Us</a>
                         <span style="opacity:0.5;margin:0 6px;">·</span>
                         <a href="/support" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Help &amp; support</a>
+                        <span style="opacity:0.5;margin:0 6px;">·</span>
+                        <a href="/privacy.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Privacy</a>
+                        <span style="opacity:0.5;margin:0 6px;">·</span>
+                        <a href="/terms.html" class="jjc-footer-support-link" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:0.88;">Terms</a>
                     </span>
                 </div>
                 
