@@ -4,12 +4,10 @@
   "page.home.description": "JJCONNECT — GET CONNECTED, GET BEYOND.",
   "page.about.title": "About JJCONNECT | JJCONNECT",
   "page.about.description": "About JJCONNECT — 私たちは何者？",
-
   "home.explore": "Explore",
   "home.presentBy": "Present by",
   "home.message": "つながれていい感じ！💕 もっと聞いてみたいことあったら、気軽にドロップしてね。😉✨<br><br>We’re connected, how nice! Hope you will be interested. Just drop a message for anything you may want to know more.",
   "home.drop": "Drop a Message",
-
   "journey.label": "Our journey",
   "journey.1.when": "Long ago",
   "journey.1.what": "We set out.",
@@ -18,7 +16,6 @@
   "journey.3.when": "Every day",
   "journey.3.what": "Once heavy — lighter every day.",
   "stats.insights": "Insights",
-
   "who.eyebrow": "じゃ…",
   "who.title": "JJCONNECTって？",
   "who.p1": "フィンテック分野のITプロダクトと、事業の成長を支える実践的なビジネスアドバイスを提供している、経験豊富なコンサルタントのチームです。",
@@ -27,15 +24,13 @@
   "who.p4": "事業が続き、伸びていくために必要なのは、健全な収益だけではありません。信頼できるパートナーとの確かな関係があってこそだと、私たちは考えています。どの取引にも、お金だけでは測れない意味があります。その意味が本当のつながりを生み、長く続く成長を支えてくれるのです。",
   "who.p5": "同じ思いをお持ちの方と、ぜひつながりたいと願っています。情熱も努力も、そしてその成果も、一緒に分かち合っていきましょう。",
   "who.sign": "株式会社JJCONNECT",
-
-  "who_en.eyebrow": "So…",
-  "who_en.title": "Who we are",
-  "who_en.p1": "We are experienced consultants offering IT services and advisory in Fintech and general commercial business development.",
-  "who_en.p2": "Particularly, we focus on relatively small but crucial process and decision making basing on extensive observation and comprehension to customers’ daily operation and long term mission. With fruitful dialogue and tailor-made tools—plugins, dashboards, and visualizations—we help our customers become better and stronger every day — yet huge change, small improvement is more than happy to us!",
-  "who_en.p3": "In 2021, we setup our Tokyo office, which enabled us to support our key customer more closely. Mean while, we keep associating with our familiar partners with various channels, such as joint site visiting and online events. This website is one of our latest efforts, will be exciting!",
-  "who_en.p4": "We believe that a business survive and thrive no only because of sound revenue, but also solid trust among welthworthy partners. Every deal has some meaning beyond money. Those meaning create real connections, which will secure our continuous surviving and thriving.",
-  "who_en.p5": "Sincerely, for you are believing the same, we hope you do connect with us. Let’s share our spirits, efforts, and fruits.",
-
+  "story.eyebrow": "ここまで…",
+  "story.title": "これまでの歩み",
+  "story.p1": "私たちのキャリアは、ITが何もないところから生まれ、いまAIの時代を迎えるまでの道のりと、ほぼそのまま重なっています。データの電子化やオフィスの電子化に始まり、初期のITアプリケーション開発、インターネット時代のさまざまなモデルやアルゴリズム、データ連携の仕組み、そしていまAIが主導する全面的なアップデートまで。この時代のすべての段階を、現場で経験してきました。",
+  "story.p2": "年商数百億円・数十億円規模の大企業から、数億円規模の企業、そして小さな会社まで、さまざまな企業のアドバイザーも務めてきました。自分たちでもいくつもの会社を立ち上げ、AIの時代に入ってからは、データベースとAIアプリケーションの事業にも挑戦しています。",
+  "story.p3": "そのなかで身にしみて感じてきたのは、ITが一世代進むたびに、企業の経営管理や収益のあげ方そのものが大きく変わるということです。かつて輝いていた企業が少しずつ後れを取っていく姿も、新しい企業が適切な経営の方法や考え方を持たないまま、早くに姿を消していく姿も見てきました。だからこそ、新しいIT技術が現れたとき、何より大切なのは、それを企業経営としっかり結びつけることだと考えています。そのためには、どの分野でも人は新しいものを取り入れ続けながら、これまでの経験も大切に受け継いでいる、ということを理解しなければなりません。そして、こうした変化のなかで、いつの時代も最も大切な要素であり続けるのは、人と人とのつながりだと私たちは信じています。",
+  "story.p4": "とりわけいま、AIが誰の手にも届くものになり、多くの企業が自社に合ったAI活用のかたちを模索しています。慎重になるあまり一歩を踏み出せない企業もあれば、勢いに任せて前のめりになっている企業もあります。私たちは、これからの未来は、いまこの技術をどれだけ賢く使えるかにかかっていると考えています。",
+  "story.p5": "東京オフィスの開設は、まったく新しいスタートです。いまと、これからの産業を前提に、企業の経営をあらためて組み立て直す。そのうえで、テクノロジーやAIと企業経営との深い結びつきを見つめ、より小さく、より元気な企業のお役に立てる場面を増やしていきたいと考えています。",
   "deliver.eyebrow": "それまま…",
   "deliver.title": "We deliver …",
   "deliver.raft.sub": "Data harvesting Robot for Fintech Pros",
@@ -45,13 +40,11 @@
   "deliver.katsuyo.sub": "Drive, or be driven",
   "deliver.katsuyo.text": "Our essays on putting AI to work: where it is heading, how we judge it, and where it creates the most value — starting with a one-question test of your own “katsuyo” level.",
   "deliver.katsuyo.link": "Read AIかつよ →",
-
   "contact.title": "Contact Us",
   "contact.lead": "Let’s find out how we connect to each other.",
   "contact.ask": "メールアドレスをお教えいただけますか",
   "contact.email": "Your Email Address",
   "contact.submit": "Subscribe",
-
   "logo.title": "Contribute Us",
   "logo.lead": "It will be our‘s great honor when you claim connection with us by present your company logo here.",
   "logo.ask": "会社のロゴをお送りいただけますか",
@@ -61,13 +54,11 @@
   "logo.file": "Upload Your Logo（2 枚まで）",
   "logo.submit": "Upload Your Logo",
   "logo.note": "* Logo appear under below laterly",
-
   "team.eyebrow": "We work together",
   "team.title": "Thanks for connected with us",
   "team.champion": "Champion",
   "team.duty": "Duty executive",
   "team.tag": "Connecting",
-
   "earn.l1": "Are you confused with endless technology advancing, or feel inspired more than ever before?",
   "earn.l2": "When big companies are seizing more opportunities, the path for smaller players seems to be more uncertain. Is it wise to stay put, or is it wise to take a leap?",
   "earn.l3": "We believe that the most important is always knowing ourselves. The harder it is, the more crucial it is.",

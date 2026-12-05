@@ -4,12 +4,10 @@
   "page.home.description": "JJCONNECT — GET CONNECTED, GET BEYOND.",
   "page.about.title": "About JJCONNECT | JJCONNECT",
   "page.about.description": "About JJCONNECT — who we are.",
-
   "home.explore": "Explore",
   "home.presentBy": "Presented by",
   "home.message": "We’re connected — how nice! If there’s anything you’d like to know more about, just drop us a message. 😉✨",
   "home.drop": "Drop a Message",
-
   "journey.label": "Our journey",
   "journey.1.when": "Long ago",
   "journey.1.what": "We set out.",
@@ -18,7 +16,6 @@
   "journey.3.when": "Every day",
   "journey.3.what": "Once heavy — lighter every day.",
   "stats.insights": "Insights",
-
   "who.eyebrow": "So…",
   "who.title": "Who is JJCONNECT?",
   "who.p1": "We are a team of experienced consultants offering IT products for the fintech field and practical business advice that supports growth.",
@@ -27,7 +24,13 @@
   "who.p4": "A business lasts and grows not on healthy revenue alone, but on solid relationships with partners it can trust. Every deal carries a meaning that money cannot measure. That meaning creates real connections, and those connections sustain long-term growth.",
   "who.p5": "If you share these beliefs, we would love to connect with you. Let’s share our passion, our efforts, and what they bring.",
   "who.sign": "JJCONNECT Co., Ltd.",
-
+  "story.eyebrow": "So far…",
+  "story.title": "Where we come from",
+  "story.p1": "Our careers have followed IT almost from its very beginning to today’s age of AI. From the first digitization of records and offices, through early application development and the models, algorithms and data interfaces of the internet era, to the sweeping, AI-led renewal happening now — we have lived through every stage of it.",
+  "story.p2": "We have advised companies of every size: from groups with annual revenues in the tens or hundreds of billions of yen, to companies in the hundreds of millions, to small businesses. We have also founded several companies of our own, and in the AI era we have launched new ventures in databases and AI applications.",
+  "story.p3": "Along the way we have learned, deeply, that every generation of IT transforms how companies are managed and how they make money. We have watched once-remarkable companies slowly fall behind, and seen young companies fade too early for lack of sound management methods and thinking. So we believe that when a new technology arrives, the most important task is to connect it to how the business is actually run. Doing that well means understanding that in every field, people keep taking up the new while holding on to what experience has taught them. Through all of this change, we believe the connections between people will always be the most important element.",
+  "story.p4": "Especially now, with AI within everyone’s reach, many companies are searching for the way of using it that suits them. Some hold back, full of doubt and caution; others rush ahead, carried away by excitement. We believe our future will be shaped by how wisely we put it to use today.",
+  "story.p5": "Our Tokyo office is a fresh start: rebuilding how a company is run around the industries of today and tomorrow. We focus on understanding the deep links between technology, AI and business management — and on doing more for smaller, more dynamic companies.",
   "deliver.eyebrow": "And so…",
   "deliver.title": "We deliver …",
   "deliver.raft.sub": "A data-harvesting robot for fintech professionals",
@@ -37,13 +40,11 @@
   "deliver.katsuyo.sub": "Drive, or be driven",
   "deliver.katsuyo.text": "Our essays on putting AI to work: where it is heading, how we judge it, and where it creates the most value — starting with a one-question test of your own “katsuyo” level.",
   "deliver.katsuyo.link": "Read AIかつよ →",
-
   "contact.title": "Contact Us",
   "contact.lead": "Let’s find out how we connect to each other.",
   "contact.ask": "Could you leave us your email address?",
   "contact.email": "Your email address",
   "contact.submit": "Subscribe",
-
   "logo.title": "Show Your Logo",
   "logo.lead": "It would be a great honor if you claimed your connection with us by showing your company logo here.",
   "logo.ask": "Could you send us your company logo?",
@@ -53,13 +54,11 @@
   "logo.file": "Upload your logo (up to 2 images)",
   "logo.submit": "Upload Your Logo",
   "logo.note": "* Logos will appear below later",
-
   "team.eyebrow": "We work together",
   "team.title": "Thanks for connecting with us",
   "team.champion": "Champion",
   "team.duty": "Duty executive",
   "team.tag": "Connecting",
-
   "earn.l1": "Does the endless march of technology leave you confused — or more inspired than ever?",
   "earn.l2": "As big companies seize more and more opportunities, the path for smaller players looks less certain. Is it wiser to stay put, or to take a leap?",
   "earn.l3": "We believe the most important thing is always to know ourselves. The harder it is, the more it matters.",
