@@ -39,8 +39,59 @@
 
 /* 1 · 私たちは何者？ */
 .ja-who { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-.ja-who-figure img { border-radius: 5px; filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.2)); }
-.ja-who-caption { text-align: center; color: var(--a-ink); margin: 1.5rem 0 0; font-size: 0.9375rem; }
+/* Journey: the three colours of the JJCONNECT logo (purple → pink → orange), top to bottom */
+.ja-journey {
+  --j1: #7B5BA6;
+  --j2: #D9627A;
+  --j3: #F0A860;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 2.25rem;
+  position: relative;
+}
+.ja-journey::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--j1), var(--j2), var(--j3));
+}
+.ja-journey li { position: relative; padding: 0.9rem 0 1.6rem; }
+.ja-journey li:last-child { padding-bottom: 0.4rem; }
+.ja-journey li::before {
+  content: '';
+  position: absolute;
+  left: -2.25rem;
+  top: 1.05rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--dot, var(--j1));
+  box-sizing: border-box;
+}
+.ja-journey li:nth-child(2) { --dot: var(--j2); }
+.ja-journey li:nth-child(3) { --dot: var(--j3); }
+.ja-journey-when {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dot, var(--j1));
+}
+.ja-journey li:nth-child(3) .ja-journey-when { color: #D98A3A; }
+.ja-journey-what {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--a-ink-2);
+}
 .ja-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
 .ja-stat-num { color: var(--a-blue); font-size: 3rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
 .ja-stat-label { color: var(--a-ink); font-size: 1.25rem; margin-top: 1rem; }
