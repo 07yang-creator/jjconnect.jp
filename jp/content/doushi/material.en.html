@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japanese Verbs: Conjugation, Passive, Intransitive / Transitive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2EF;--card:#FBFCFA;--ink:#1C2A30;--sub:#5B6B70;--rule:#CFD8D3;
+  --ai:#27466F;--ai-soft:#DCE5F0;--shu:#C23B2A;--shu-soft:#F6DED9;--midori:#2C7652;--midori-soft:#D9ECE1;--murasaki:#6B5CA0;--cha:#8A6A3A;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C;--murasaki:#B3A6E6;--cha:#D9B077}}
+:root[data-theme="dark"]{--paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C;--murasaki:#B3A6E6;--cha:#D9B077}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+[lang=ja],.ja{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:26px 16px 64px;display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:start}
+.hero{grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:4px}
+h1{margin:0;font-size:30px;letter-spacing:.02em}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;max-width:62ch}
+.hero .lk{margin-top:12px;font-size:13px}
+.hero a{color:var(--ai)}
+nav{position:sticky;top:12px;font-size:13px}
+nav .nt{font-size:12px;color:var(--sub);letter-spacing:.14em;margin:14px 0 8px;padding-left:9px;border-top:1px solid var(--rule);padding-top:12px}
+nav .nt:first-child{margin-top:0;border-top:0;padding-top:0}
+.partbar{grid-column:1/-1;font-size:13px;letter-spacing:.2em;color:var(--sub);margin:18px 0 -8px}
+nav a{display:block;padding:5px 9px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:2px solid transparent}
+nav a:hover{background:var(--ai-soft)}
+nav a.on{border-left-color:var(--ai);background:var(--ai-soft);color:var(--ai);font-weight:500}
+nav a .c{color:var(--sub);font-size:11px;margin-right:6px}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;margin-bottom:22px;scroll-margin-top:80px}
+.cat{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--card);background:var(--ai);padding:2px 9px;border-radius:999px;vertical-align:middle}
+h2{margin:10px 0 6px;font-size:23px;line-height:1.35}
+.lead{margin:0 0 16px;color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:14px}
+th{text-align:left;background:var(--ai-soft);color:var(--ai);padding:7px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif}
+.ex{display:grid;gap:10px}
+.e{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 12px;border-radius:8px;align-items:start}
+.e.o{background:var(--midori-soft)}.e.x{background:var(--shu-soft)}
+.e .m{font-size:17px;font-weight:700;line-height:1.3;text-align:center}
+.e.o .m{color:var(--midori)}.e.x .m{color:var(--shu)}
+.e .s{font-size:17px;line-height:1.55}
+.e .n{font-size:13px;color:var(--sub);margin-top:3px}
+.tip{margin-top:16px;padding:11px 14px;border-left:3px solid var(--ai);background:var(--ai-soft);border-radius:0 6px 6px 0;font-size:14px}
+.tip b{color:var(--ai)}
+/* 活用表・自他表 */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--card)}
+.filters input{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);min-width:220px}
+.filters input:focus{outline:2px solid var(--ai);outline-offset:1px}
+.cnt{font-size:12px;color:var(--sub);margin-left:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{white-space:nowrap;margin-bottom:6px;width:auto;min-width:100%}
+.tw td,.tw th{font-size:11.5px;padding:3px 4px;line-height:1.4}
+.tw th small.dan{font-weight:400;font-size:9.5px;color:var(--sub)}
+.tw thead th.grp{border-bottom:1px solid var(--rule)}
+.tw thead th[rowspan="2"]{vertical-align:top} /* ない・受身・使役・辞書形・命令・可能・意志 与第二行的 連用形 对齐在同一行 */
+.tw td small.rd{display:block;font-size:10px;line-height:1.2;color:var(--sub);font-weight:400}
+.tw td.note{overflow-wrap:anywhere}
+.rm{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--ai);margin-left:6px;letter-spacing:.01em}.rm b,.rmb{color:var(--shu);font-weight:700}
+.tw td.ja{font-family:"Zen Kaku Gothic New",sans-serif}
+.tw td:first-child{font-weight:400;font-family:inherit}
+.tw td.hw{font-weight:700}
+.vgnav{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px;font-size:12px}
+.vgnav a{color:var(--ai);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+.vgnav a:hover{background:var(--ai-soft)}
+h3.vg{margin:18px 0 6px;font-size:16px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px}
+h3.vg small{font-size:12px;color:var(--sub);font-weight:400}
+h3.vg:first-child{margin-top:4px}
+.yomi{display:block;font-weight:400;font-size:11px;color:var(--sub);white-space:normal}
+.yomi.imi{font-family:"Noto Sans SC",sans-serif;color:var(--ai)}
+.k{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:999px;border:1px solid var(--rule);color:var(--sub);white-space:nowrap}
+.k.g5{border-color:var(--ai);color:var(--ai)}
+.jt{display:block;width:max-content;font-size:10px;line-height:1.5;padding:0 4px;border-radius:3px;margin:2px 0 0 2px;font-weight:700}.jt.ji{background:var(--midori-soft);color:var(--midori)}.jt.ta{background:var(--ai-soft);color:var(--ai)}
+.jtp{display:block;color:var(--ink);font-size:11.5px}.k.g1{border-color:var(--midori);color:var(--midori)}.k.gs{border-color:var(--shu);color:var(--shu)}
+.ty{display:inline-block;width:1.7em;text-align:center;border-radius:4px;font-size:12px;font-weight:700;color:var(--card)}
+.ty.t1{background:var(--midori)}.ty.t2{background:var(--ai)}.ty.t3{background:#6B5CA0}.ty.t4{background:var(--shu)}
+.legend{font-size:12px;color:var(--sub);margin:-6px 0 12px}
+/* 着色＝与辞書形不同的部分：仮定 緑・可能 青・受身 朱・使役 紫・其他 茶 */
+.f{font-weight:700}.f.hk{color:var(--cha)}.f.kt{color:var(--midori)}.f.kn{color:var(--ai)}.f.uk{color:var(--shu)}.f.sk,.f.su{color:var(--murasaki)}
+.legend .f{margin:0 1px}
+ol.lead.memo{margin:0 0 10px;padding-left:1.4em;color:var(--ink);font-size:14px}ol.lead.memo li{margin:3px 0;line-height:1.55}ol.lead.memo b{color:var(--ai)}
+ol.legend.lg{padding-left:1.4em;margin:0 0 12px}ol.legend.lg li{margin:3px 0;line-height:1.55}ol.legend.lg b{color:var(--ink)}
+.tw th{text-align:center}
+/* 段与段之间的竖线；五段块与一段块之间的横线 */
+.tw td.gs,.tw th.gs{border-left:2px solid var(--rule)}.tw td.gs,.tw th.gs{border-left:2px solid color-mix(in srgb,var(--sub) 45%,transparent)}
+.tw tr.cb>td{border-top:2px solid var(--rule)}.tw tr.cb>td{border-top:2px solid color-mix(in srgb,var(--sub) 45%,transparent)}.tw thead tr.sub th{font-weight:400;font-size:10px;color:var(--sub);background:transparent;border-bottom:1px solid var(--rule);white-space:normal;line-height:1.3;padding:2px 5px}.legend a{color:var(--ai)}
+/* 活用表：五段行浅色底，一段・特殊无底色 */
+.tw tr.g5>td{background:var(--ai-soft)}.tw tr.g5>td{background:color-mix(in srgb,var(--ai-soft) 55%,var(--card))}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px;border:1px solid var(--rule);background:var(--ai-soft);background:color-mix(in srgb,var(--ai-soft) 55%,var(--card))}
+.legend .ty{margin-right:2px}
+td.note{white-space:normal;min-width:8em;max-width:13em;color:var(--sub);font-size:11.5px;line-height:1.35}
+mark{background:var(--ai-soft);color:inherit;padding:0 2px;border-radius:2px}
+footer{grid-column:1/-1;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ai)}
+.top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;display:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top.show{display:block}
+@media (max-width:900px){
+  .partbar{margin:10px 0 0}
+  .wrap{grid-template-columns:1fr;gap:16px;padding:20px 14px 56px}
+  nav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  nav .nt{display:none}
+  nav a{white-space:nowrap;border:1px solid var(--rule);border-left:1px solid var(--rule);border-radius:999px;padding:6px 13px}
+  nav a.on{border-color:var(--ai)}
+  nav a .c{display:none}
+  h1{font-size:24px}h2{font-size:20px}section{padding:18px 15px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  td:not(:first-child){white-space:normal;min-width:11em}
+  .tw table{display:table}
+  .filters input{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Japanese Verbs　活用・受身形・自他動詞</h1>
+    <p>Built from two charts: the 50 verbs of a verb conjugation chart (plus 43 common verbs, 93 in all, in 7 groups by meaning) and the 46 pairs of a list of intransitive / transitive verbs by category and frequency. Part 1 covers conjugation in six steps — the shape of a verb → what each row (段) means → godan vs. ichidan → conjugation rules → the continuative (連用) → irregular verbs and negatives — ending with a searchable conjugation table. Part 2 covers the four uses of the passive and how to tell it from the respectful and potential forms. Part 3 covers intransitive / transitive pairs, ている／てある, and "viewpoint and responsibility".</p>
+    <p class="lk">Practice: <a href="/v/doushi/quiz.html" target="_top">Japanese verbs: 280 questions (活用 80・受身形 120・自他 80)</a>　|　<a href="/v/doushi/quiz2.html" target="_top">動詞 実務: 100 questions (連用形, requests, negative / irregular, tense, conditionals)</a>　|　<a href="/v/300/fukushu.html" target="_top">文型・語彙 復習ノート</a>　|　<a href="/v/doushi/godan.html" target="_top">五段動詞一覧 (by frequency, searchable)</a>　|　<a href="/v/onbin/material.html" target="_top">音便（て形・た形の変化）</a>　|　<a href="/v/doushi/drill1.html" target="_top">活用ドリル①</a>　|　<a href="/v/doushi/drill2.html" target="_top">ドリル②</a>　|　<a href="/v/doushi/drill3.html" target="_top">頻度順ドリル (the 100 most common godan verbs)</a>　|　<a href="/v/setsuzoku/material.html" target="_top">Connective expressions</a></p>
+  </div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <footer><span id="fcount"></span><span>株式会社JJconnect</span></footer>
+</div>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+<script>
+// Conjugation table: the 50 verbs of the "verb conjugation chart" (出典=1) + 43 common verbs (出典=0), in 7 groups. For ichidan verbs the potential is the standard form (the ら-dropped form is in 備考). 終止形・連体形 = dictionary form, so they are omitted.
+// English edition: 意味 holds the English gloss; the English slot is left empty so the gloss is not shown twice.
+// [辞書形, 読み, 類, 未然形, 連用形, 仮定形, 命令形, 使役形, 受身形, 可能形, 備考, グループ, 出典, 意味, English]
+const VERBS=[
+["行く", "いく", "五段", "行か", "行き", "行け", "行け", "行かせる", "行かれる", "行ける", "て形は 行って", "移動", 1, "go", ""],
+["来る", "くる", "特殊", "来（こ）", "来（き）", "来れ（くれ）", "来い（こい）", "来させる（こさせる）", "来られる（こられる）", "来られる（こられる）", "ら抜き：来れる", "移動", 1, "come", ""],
+["帰る", "かえる", "五段", "帰ら", "帰り", "帰れ", "帰れ", "帰らせる", "帰られる", "帰れる", "る前 e 段でも五段", "移動", 1, "go home", ""],
+["出る", "でる", "一段", "出", "出", "出れ", "出ろ", "出させる", "出られる", "出られる", "ら抜き：出れる", "移動", 1, "go out", ""],
+["入る", "はいる", "五段", "入ら", "入り", "入れ", "入れ", "入らせる", "入られる", "入れる", "る前 i 段でも五段；他動詞 入れる（いれる）と区別", "移動", 1, "enter", ""],
+["出かける", "でかける", "一段", "出かけ", "出かけ", "出かけれ", "出かけろ", "出かけさせる", "出かけられる", "出かけられる", "", "移動", 0, "go out", ""],
+["乗る", "のる", "五段", "乗ら", "乗り", "乗れ", "乗れ", "乗らせる", "乗られる", "乗れる", "", "移動", 1, "ride", ""],
+["降りる", "おりる", "一段", "降り", "降り", "降りれ", "降りろ", "降りさせる", "降りられる", "降りられる", "他動詞は 降ろす（五段）", "移動", 1, "get off", ""],
+["着く", "つく", "五段", "着か", "着き", "着け", "着け", "着かせる", "着かれる", "着ける", "着る（きる・一段）と区別", "移動", 0, "arrive", ""],
+["歩く", "あるく", "五段", "歩か", "歩き", "歩け", "歩け", "歩かせる", "歩かれる", "歩ける", "", "移動", 0, "walk", ""],
+["走る", "はしる", "五段", "走ら", "走り", "走れ", "走れ", "走らせる", "走られる", "走れる", "る前 i 段でも五段", "移動", 1, "run", ""],
+["急ぐ", "いそぐ", "五段", "急が", "急ぎ", "急げ", "急げ", "急がせる", "急がれる", "急げる", "", "移動", 0, "hurry", ""],
+["泳ぐ", "およぐ", "五段", "泳が", "泳ぎ", "泳げ", "泳げ", "泳がせる", "泳がれる", "泳げる", "", "移動", 1, "swim", ""],
+["飛ぶ", "とぶ", "五段", "飛ば", "飛び", "飛べ", "飛べ", "飛ばせる", "飛ばれる", "飛べる", "", "移動", 1, "fly", ""],
+["通う", "かよう", "五段", "通わ", "通い", "通え", "通え", "通わせる", "通われる", "通える", "", "移動", 0, "commute", ""],
+["渡る", "わたる", "五段", "渡ら", "渡り", "渡れ", "渡れ", "渡らせる", "渡られる", "渡れる", "", "移動", 0, "cross", ""],
+["戻る", "もどる", "五段", "戻ら", "戻り", "戻れ", "戻れ", "戻らせる", "戻られる", "戻れる", "", "移動", 0, "return", ""],
+["食べる", "たべる", "一段", "食べ", "食べ", "食べれ", "食べろ", "食べさせる", "食べられる", "食べられる", "ら抜き：食べれる", "日常", 1, "eat", ""],
+["飲む", "のむ", "五段", "飲ま", "飲み", "飲め", "飲め", "飲ませる", "飲まれる", "飲める", "", "日常", 1, "drink", ""],
+["寝る", "ねる", "一段", "寝", "寝", "寝れ", "寝ろ", "寝させる", "寝られる", "寝られる", "ら抜き：寝れる", "日常", 1, "sleep", ""],
+["起きる", "おきる", "一段", "起き", "起き", "起きれ", "起きろ", "起きさせる", "起きられる", "起きられる", "ら抜き：起きれる", "日常", 1, "get up", ""],
+["着る", "きる", "一段", "着", "着", "着れ", "着ろ", "着させる", "着られる", "着られる", "切る（五段）と区別", "日常", 1, "wear", ""],
+["洗う", "あらう", "五段", "洗わ", "洗い", "洗え", "洗え", "洗わせる", "洗われる", "洗える", "", "日常", 0, "wash", ""],
+["使う", "つかう", "五段", "使わ", "使い", "使え", "使え", "使わせる", "使われる", "使える", "", "日常", 1, "use", ""],
+["持つ", "もつ", "五段", "持た", "持ち", "持て", "持て", "持たせる", "持たれる", "持てる", "", "日常", 1, "hold", ""],
+["置く", "おく", "五段", "置か", "置き", "置け", "置け", "置かせる", "置かれる", "置ける", "", "日常", 1, "put", ""],
+["取る", "とる", "五段", "取ら", "取り", "取れ", "取れ", "取らせる", "取られる", "取れる", "", "日常", 0, "take", ""],
+["立つ", "たつ", "五段", "立た", "立ち", "立て", "立て", "立たせる", "立たれる", "立てる", "他動詞の 立てる と同形", "日常", 1, "stand", ""],
+["座る", "すわる", "五段", "座ら", "座り", "座れ", "座れ", "座らせる", "座られる", "座れる", "", "日常", 0, "sit", ""],
+["開ける", "あける", "一段", "開け", "開け", "開けれ", "開けろ", "開けさせる", "開けられる", "開けられる", "", "日常", 1, "open", ""],
+["閉める", "しめる", "一段", "閉め", "閉め", "閉めれ", "閉めろ", "閉めさせる", "閉められる", "閉められる", "", "日常", 1, "close", ""],
+["待つ", "まつ", "五段", "待た", "待ち", "待て", "待て", "待たせる", "待たれる", "待てる", "", "日常", 1, "wait", ""],
+["切る", "きる", "五段", "切ら", "切り", "切れ", "切れ", "切らせる", "切られる", "切れる", "る前 i 段でも五段；着る（一段）と区別", "日常", 1, "cut", ""],
+["作る", "つくる", "五段", "作ら", "作り", "作れ", "作れ", "作らせる", "作られる", "作れる", "", "日常", 0, "make", ""],
+["消す", "けす", "五段", "消さ", "消し", "消せ", "消せ", "消させる", "消される", "消せる", "", "日常", 1, "turn off", ""],
+["直す", "なおす", "五段", "直さ", "直し", "直せ", "直せ", "直させる", "直される", "直せる", "", "日常", 1, "fix", ""],
+["払う", "はらう", "五段", "払わ", "払い", "払え", "払え", "払わせる", "払われる", "払える", "", "日常", 0, "pay", ""],
+["探す", "さがす", "五段", "探さ", "探し", "探せ", "探せ", "探させる", "探される", "探せる", "", "日常", 0, "look for", ""],
+["遊ぶ", "あそぶ", "五段", "遊ば", "遊び", "遊べ", "遊べ", "遊ばせる", "遊ばれる", "遊べる", "", "日常", 1, "play", ""],
+["歌う", "うたう", "五段", "歌わ", "歌い", "歌え", "歌え", "歌わせる", "歌われる", "歌える", "", "日常", 1, "sing", ""],
+["働く", "はたらく", "五段", "働か", "働き", "働け", "働け", "働かせる", "働かれる", "働ける", "", "日常", 0, "work", ""],
+["休む", "やすむ", "五段", "休ま", "休み", "休め", "休め", "休ませる", "休まれる", "休める", "", "日常", 0, "rest", ""],
+["触れる", "ふれる", "一段", "触れ", "触れ", "触れれ", "触れろ", "触れさせる", "触れられる", "触れられる", "触る（さわる・五段）と区別", "日常", 1, "touch", ""],
+["話す", "はなす", "五段", "話さ", "話し", "話せ", "話せ", "話させる", "話される", "話せる", "", "伝達", 1, "speak", ""],
+["聞く", "きく", "五段", "聞か", "聞き", "聞け", "聞け", "聞かせる", "聞かれる", "聞ける", "", "伝達", 1, "listen, ask", ""],
+["言う", "いう", "五段", "言わ", "言い", "言え", "言え", "言わせる", "言われる", "言える", "言われる は受身・尊敬の両方", "伝達", 0, "say", ""],
+["読む", "よむ", "五段", "読ま", "読み", "読め", "読め", "読ませる", "読まれる", "読める", "", "伝達", 1, "read", ""],
+["書く", "かく", "五段", "書か", "書き", "書け", "書け", "書かせる", "書かれる", "書ける", "", "伝達", 1, "write", ""],
+["教える", "おしえる", "一段", "教え", "教え", "教えれ", "教えろ", "教えさせる", "教えられる", "教えられる", "", "伝達", 1, "teach", ""],
+["会う", "あう", "五段", "会わ", "会い", "会え", "会え", "会わせる", "会われる", "会える", "", "伝達", 1, "meet", ""],
+["呼ぶ", "よぶ", "五段", "呼ば", "呼び", "呼べ", "呼べ", "呼ばせる", "呼ばれる", "呼べる", "", "伝達", 0, "call", ""],
+["送る", "おくる", "五段", "送ら", "送り", "送れ", "送れ", "送らせる", "送られる", "送れる", "", "伝達", 0, "send", ""],
+["答える", "こたえる", "一段", "答え", "答え", "答えれ", "答えろ", "答えさせる", "答えられる", "答えられる", "", "伝達", 0, "answer", ""],
+["頼む", "たのむ", "五段", "頼ま", "頼み", "頼め", "頼め", "頼ませる", "頼まれる", "頼める", "", "伝達", 0, "ask (a favor)", ""],
+["伝える", "つたえる", "一段", "伝え", "伝え", "伝えれ", "伝えろ", "伝えさせる", "伝えられる", "伝えられる", "", "伝達", 0, "convey", ""],
+["返す", "かえす", "五段", "返さ", "返し", "返せ", "返せ", "返させる", "返される", "返せる", "", "伝達", 0, "return (give back)", ""],
+["見る", "みる", "一段", "見", "見", "見れ", "見ろ", "見させる", "見られる", "見られる", "ら抜き：見れる", "思考", 1, "see", ""],
+["考える", "かんがえる", "一段", "考え", "考え", "考えれ", "考えろ", "考えさせる", "考えられる", "考えられる", "「と考えられる」は自発・可能", "思考", 1, "think", ""],
+["知る", "しる", "五段", "知ら", "知り", "知れ", "知れ", "知らせる", "知られる", "知れる", "る前 i 段でも五段；知らせる＝通知", "思考", 1, "know", ""],
+["分かる", "わかる", "五段", "分から", "分かり", "分かれ", "分かれ", "分からせる", "分かられる", "（分かれる）", "可能形はほぼ使わない", "思考", 1, "understand", ""],
+["忘れる", "わすれる", "一段", "忘れ", "忘れ", "忘れれ", "忘れろ", "忘れさせる", "忘れられる", "忘れられる", "", "思考", 1, "forget", ""],
+["思う", "おもう", "五段", "思わ", "思い", "思え", "思え", "思わせる", "思われる", "思える", "思われる は自発にも", "思考", 0, "think, feel", ""],
+["覚える", "おぼえる", "一段", "覚え", "覚え", "覚えれ", "覚えろ", "覚えさせる", "覚えられる", "覚えられる", "", "思考", 0, "memorize", ""],
+["決める", "きめる", "一段", "決め", "決め", "決めれ", "決めろ", "決めさせる", "決められる", "決められる", "", "思考", 0, "decide", ""],
+["調べる", "しらべる", "一段", "調べ", "調べ", "調べれ", "調べろ", "調べさせる", "調べられる", "調べられる", "", "思考", 0, "check, look up", ""],
+["信じる", "しんじる", "一段", "信じ", "信じ", "信じれ", "信じろ", "信じさせる", "信じられる", "信じられる", "", "思考", 0, "believe", ""],
+["買う", "かう", "五段", "買わ", "買い", "買え", "買え", "買わせる", "買われる", "買える", "う→わ", "授受・売買", 1, "buy", ""],
+["売る", "うる", "五段", "売ら", "売り", "売れ", "売れ", "売らせる", "売られる", "売れる", "自動詞の 売れる（sell well）と同形", "授受・売買", 1, "sell", ""],
+["貸す", "かす", "五段", "貸さ", "貸し", "貸せ", "貸せ", "貸させる", "貸される", "貸せる", "", "授受・売買", 1, "lend", ""],
+["借りる", "かりる", "一段", "借り", "借り", "借りれ", "借りろ", "借りさせる", "借りられる", "借りられる", "", "授受・売買", 1, "borrow", ""],
+["上げる", "あげる", "一段", "上げ", "上げ", "上げれ", "上げろ", "上げさせる", "上げられる", "上げられる", "", "授受・売買", 1, "raise, give", ""],
+["下げる", "さげる", "一段", "下げ", "下げ", "下げれ", "下げろ", "下げさせる", "下げられる", "下げられる", "", "授受・売買", 1, "lower", ""],
+["もらう", "もらう", "五段", "もらわ", "もらい", "もらえ", "もらえ", "もらわせる", "もらわれる", "もらえる", "", "授受・売買", 0, "receive", ""],
+["くれる", "くれる", "一段", "くれ", "くれ", "くれれ", "くれ", "—", "—", "—", "命令形は「くれ」；使役・受身・可能は使わない", "授受・売買", 0, "give (to me)", ""],
+["受ける", "うける", "一段", "受け", "受け", "受けれ", "受けろ", "受けさせる", "受けられる", "受けられる", "", "授受・売買", 0, "receive, take", ""],
+["選ぶ", "えらぶ", "五段", "選ば", "選び", "選べ", "選べ", "選ばせる", "選ばれる", "選べる", "", "授受・売買", 0, "choose", ""],
+["始める", "はじめる", "一段", "始め", "始め", "始めれ", "始めろ", "始めさせる", "始められる", "始められる", "", "変化", 1, "begin (tr.)", ""],
+["始まる", "はじまる", "五段", "始まら", "始まり", "始まれ", "始まれ", "始まらせる", "始まられる", "始まれる", "自動詞", "変化", 0, "begin (intr.)", ""],
+["終わる", "おわる", "五段", "終わら", "終わり", "終われ", "終われ", "終わらせる", "終わられる", "終われる", "る前 a 段→五段；終われる は可能形", "変化", 1, "end", ""],
+["変わる", "かわる", "五段", "変わら", "変わり", "変われ", "変われ", "変わらせる", "変わられる", "変われる", "自動詞", "変化", 0, "change (intr.)", ""],
+["変える", "かえる", "一段", "変え", "変え", "変えれ", "変えろ", "変えさせる", "変えられる", "変えられる", "帰る（五段）と同音", "変化", 0, "change (tr.)", ""],
+["増える", "ふえる", "一段", "増え", "増え", "増えれ", "増えろ", "増えさせる", "増えられる", "増えられる", "", "変化", 0, "increase (intr.)", ""],
+["減る", "へる", "五段", "減ら", "減り", "減れ", "減れ", "減らせる", "減られる", "減れる", "る前 e 段でも五段", "変化", 0, "decrease", ""],
+["続ける", "つづける", "一段", "続け", "続け", "続けれ", "続けろ", "続けさせる", "続けられる", "続けられる", "", "変化", 0, "continue (tr.)", ""],
+["止める", "とめる", "一段", "止め", "止め", "止めれ", "止めろ", "止めさせる", "止められる", "止められる", "", "変化", 0, "stop (tr.)", ""],
+["止まる", "とまる", "五段", "止まら", "止まり", "止まれ", "止まれ", "止まらせる", "止まられる", "止まれる", "自動詞", "変化", 0, "stop (intr.)", ""],
+["落ちる", "おちる", "一段", "落ち", "落ち", "落ちれ", "落ちろ", "落ちさせる", "落ちられる", "落ちられる", "", "変化", 0, "fall", ""],
+["落とす", "おとす", "五段", "落とさ", "落とし", "落とせ", "落とせ", "落とさせる", "落とされる", "落とせる", "", "変化", 0, "drop", ""],
+["死ぬ", "しぬ", "五段", "死な", "死に", "死ね", "死ね", "死なせる", "死なれる", "死ねる", "唯一の「ぬ」動詞", "変化", 0, "die", ""],
+["ある", "ある", "五段", "あら", "あり", "あれ", "あれ", "—", "—", "—", "否定は特殊形「ない」；使役・受身・可能は使わない", "存在・特殊", 1, "be, there is (things)", ""],
+["いる", "いる", "一段", "い", "い", "いれ", "いろ", "いさせる", "いられる", "いられる", "", "存在・特殊", 1, "be, there is (people)", ""],
+["する", "する", "特殊", "し", "し", "すれ", "しろ／せよ", "させる", "される", "できる", "可能形は できる", "存在・特殊", 1, "do", ""],
+["〜する（勉強する・連絡する）", "〜する", "特殊", "〜し", "〜し", "〜すれ", "〜しろ", "〜させる", "〜される", "〜できる", "名詞＋する はすべて同じ活用", "存在・特殊", 0, "study, contact…", ""]
+];
+
+// Intransitive / transitive verbs: the words of the "Intransitive / transitive verbs by category and frequency" list, 46 pairs.
+// 型: 対 = a lexical pair　使 = no transitive verb, the causative stands in　受 = no intransitive verb, the passive stands in　類 = similar meaning, different usage
+// [自動詞, 読み, 他動詞, 読み, 分類, 頻度, 型, 備考]
+const PAIRS=[
+["降る","ふる","降らす","ふらす","Nature","High","対","雨が降る／雨を降らす (降らせる is also used)"],
+["降りる","おりる","降ろす","おろす","Action","High","対","-iru／-osu：荷物を降ろす・人を降ろす"],
+["燃える","もえる","燃やす","もやす","Nature","High","対","-eru／-asu"],
+["積もる","つもる","積む","つむ","Nature","High","対","-oru／-u"],
+["揺れる","ゆれる","揺らす","ゆらす","Nature","High","対","-reru／-rasu"],
+["晴れる","はれる","晴らす","はらす","Nature","Mid","対","晴らす is only used in 気を晴らす・疑いを晴らす; the weather has no transitive verb"],
+["曇る","くもる","曇らせる","くもらせる","Nature","Mid","使","顔を曇らせる"],
+["固まる","かたまる","固める","かためる","Nature","Mid","対","-aru／-eru"],
+["輝く","かがやく","輝かせる","かがやかせる","Nature","Mid","使","目を輝かせる"],
+["溢れる","あふれる","溢す","こぼす","Nature","Mid","対","溢す is also written 零す"],
+["蒸れる","むれる","蒸す","むす","Nature","Low","対","-reru／-su"],
+["凍える","こごえる","凍えさせる","こごえさせる","Nature","Low","使","凍える = a person freezing; water freezing is a different pair: 凍る／凍らせる"],
+["蒸発する","じょうはつする","蒸発させる","じょうはつさせる","Nature","Low","使","する動詞は使役で他動詞化"],
+["澄む","すむ","澄ます","すます","Nature","Low","対","-mu／-masu（耳を澄ます）"],
+["崩れる","くずれる","崩す","くずす","Nature","Low","対","-reru／-su"],
+["乾く","かわく","乾かす","かわかす","Nature","Low","対","-u／-asu"],
+["喜ぶ","よろこぶ","喜ばせる","よろこばせる","Emotion","High","使",""],
+["怒る","おこる","怒らせる","おこらせる","Emotion","High","使","being scolded = 怒られる"],
+["笑う","わらう","笑わせる","わらわせる","Emotion","High","使","being laughed at = 笑われる"],
+["泣く","なく","泣かせる","なかせる","Emotion","High","使","泣かれる＝迷惑の受身"],
+["驚く","おどろく","驚かす","おどろかす","Emotion","High","対","the causative 驚かせる also works"],
+["安心する","あんしんする","安心させる","あんしんさせる","Emotion","High","使",""],
+["疲れる","つかれる","疲れさせる","つかれさせる","Emotion","High","使",""],
+["悲しむ","かなしむ","悲しませる","かなしませる","Emotion","Mid","使",""],
+["怖がる","こわがる","怖がらせる","こわがらせる","Emotion","Mid","使","怖がる is used for a third person"],
+["落ち込む","おちこむ","落ち込ませる","おちこませる","Emotion","Mid","使",""],
+["飽きる","あきる","飽きさせる","あきさせる","Emotion","Mid","使","一段"],
+["焦る","あせる","焦らせる","あせらせる","Emotion","Mid","使",""],
+["癒される","いやされる","癒す","いやす","Emotion","Mid","受","no intransitive verb; the passive expresses \"be soothed\""],
+["悩む","なやむ","悩ませる","なやませる","Emotion","Mid","使",""],
+["興奮する","こうふんする","興奮させる","こうふんさせる","Emotion","Mid","使",""],
+["走る","はしる","走らせる","はしらせる","Action","High","使",""],
+["座る","すわる","座らせる","すわらせる","Action","High","使",""],
+["寝る","ねる","寝かせる","ねかせる","Action","High","使","寝かす also works"],
+["起きる","おきる","起こす","おこす","Action","High","対","-iru／-osu"],
+["隠れる","かくれる","隠す","かくす","Action","High","対","-reru／-su"],
+["回る","まわる","回す","まわす","Action","High","対","-ru／-su"],
+["泳ぐ","およぐ","泳がせる","およがせる","Action","Mid","使",""],
+["跳ぶ","とぶ","跳ばす","とばす","Action","Mid","対","usually written 飛ばす"],
+["投げられる","なげられる","投げる","なげる","Action","Mid","受","投げる is transitive (ボールを投げる); no intransitive verb, so the passive is used"],
+["逃げる","にげる","逃がす","にがす","Action","Mid","対","-eru／-asu; 逃す（のがす）is a different word"],
+["ぶつかる","ぶつかる","ぶつける","ぶつける","Action","Mid","対","-aru／-eru"],
+["握られる","にぎられる","握る","にぎる","Action","Mid","受","握る is transitive (手を握る); no intransitive verb, so the passive is used"],
+["触れる","ふれる","触る","さわる","Action","Mid","類","both take 「に」; 触れる = a light or unintended touch, 触る = touching on purpose with the hand"],
+["引っ張られる","ひっぱられる","引っ張る","ひっぱる","Action","Mid","受","引っ張る is transitive (袖を引っ張る); no intransitive verb, so the passive is used"],
+["押される","おされる","押す","おす","Action","Mid","受","押す is transitive (ボタンを押す); no intransitive verb, so the passive is used"]
+];
+
+// Lessons: comparison table → ○× examples → one-line tip. p:1 conjugation　p:2 passive　p:3 intransitive/transitive
+const SEC=[
+// ========== Part 1: conjugation ==========
+{p:1,id:"kouzou",cat:"① 構造",t:"動詞の形 ── 漢字＋仮名",lead:"Start by looking at what a verb looks like. Almost every verb is kanji + okurigana, most often one kanji plus one kana. The okurigana is the part that changes, so it also tells you how the word conjugates.",
+ tb:[["Shape","Examples","Notes"],
+  ["One kanji + one kana (most common)","書く・読む・待つ・乗る","Only the last kana changes"],
+  ["One kanji + two kana","食べる・起きる・教える・帰る","When the kana before る is written out, it is usually ichidan — but words like 帰る・入る are godan (see 見分け方)"],
+  ["Two-kanji word + する／kana","確認する・連絡する・引っ越す・打ち合わせる","Sino-Japanese noun + する is the largest group; all conjugate like する"],
+  ["All kana (native words)","する・いる・ある・なる・できる・くれる・あげる・もらう・やる","Few but extremely common; no okurigana to go by, so the class must be memorized"],
+  ["Customarily written in kana","〜ている・〜ておく・〜てみる・〜てしまう・いらっしゃる・おっしゃる・いただく","Auxiliary verbs and honorific verbs: always kana in official documents and emails"],
+  ["Katakana + る","サボる・ググる・メモる","New coinages; always godan"]],
+ ex:[[1,"資料を確認しておきます。","確認する (Sino-Japanese + する) + ておく (auxiliary verb, written in kana)."],
+  [0,"資料を確認して置きます。","Auxiliary verbs are not written in kanji."],
+  [1,"部長がいらっしゃいます。","Honorific verbs are written in kana; godan, but the ます-form is irregular."],
+  [0,"出来るだけ早くお送りします。","できる・できるだけ are customarily written in kana."]],
+ tip:"Kanji + okurigana is the norm; all-kana words (する・いる・ある・できる…) and auxiliary verbs are the exceptions to learn separately."},
+{p:1,id:"dan-imi",cat:"② 段の意味",t:"段の意味 ── 五つの段がそれぞれ何を表すか",lead:"Japanese distinguishes meanings by the vowel of the final kana. The usage is old; Edo-period scholars organized it into the present system, which modern Japanese still follows. Each of the five rows (段) of the kana chart — あ・い・う・え・お — has a fixed set of jobs.",
+ tb:[["段","What attaches","Meaning","書く"],
+  ["あ段","ない／れる／せる","Negative, passive, causative (all things that have not happened yet)","書かない・書かれる・書かせる"],
+  ["い段","ます／て・た (+ sound change, see ⑤)／お〜する","連用 (continuative): links to what follows, politeness, keigo","書きます・書いて・お書きします"],
+  ["う段","No change of row, attaches directly: つもり・前に・べき・はず・ことができる・な (prohibition)・と・なら・だろう・らしい・ようだ","Dictionary form: just the action itself; none of these suffixes needs a row change","書く・書くつもり・書くな・書くだろう"],
+  ["え段","ば／(nothing)／る","Conditional, imperative (命令形), potential","書けば・書け・書ける"],
+  ["お段","う","Volition / invitation (I'll… / let's…); this row only formed after the Edo period — classical Japanese had four rows","書こう"]],
+ ex:[[1,"書かない・書きます・書く・書けば・書こう","One verb, a different job on each of the five rows."],
+  [1,"今日中に出せと言われた。","The imperative is the bluntest level of request and mostly appears in quotations; to customers use お〜ください."],
+  [1,"来週中に送ろうと思います。","お段 + う = volition, not a tense."],
+  [0,"書くない・書きば","Wrong row: the negative is on あ段, the conditional on え段."]],
+ tip:"あ = ない・れる・せる, い = ます・て, う = dictionary form, え = ば・imperative・potential, お = う."},
+{p:1,id:"godan-ichidan",cat:"③ 五段と一段",t:"五段と一段の違い ── the end of the stem",lead:"What textbooks don't tell you: godan comes from pronunciation. Written in romaji, many verbs hide a consonant after the kanji: 書く is kak + u, and the stem kak ends in a consonant. A suffix starting with a consonant can't follow a consonant directly, so a vowel is inserted, and the meaning decides which vowel — which is why the verb seems to jump across five rows. Ichidan stems end in a vowel (tabe-), suffixes attach directly, and the stem never changes.",
+ tb:[["","五段 書く","一段 食べる"],
+  ["Stem","kak- (ends in a consonant)","tabe- (ends in a vowel)"],
+  ["ない","kak-anai 書かない","tabe-nai 食べない"],
+  ["ます","kak-imasu 書きます","tabe-masu 食べます"],
+  ["辞書形","kak-u 書く","tabe-ru 食べる"],
+  ["ば","kak-eba 書けば","tabe-reba 食べれば"],
+  ["意志","kak-oo 書こう","tabe-yoo 食べよう"],
+  ["What to memorize","Once the class is known every form follows; these are not irregular verbs","Drop る and add the suffix; the stem never changes"]],
+ ex:[[1,"飲む nom-u → 飲まない・飲みます・飲めば・飲もう","The stem nom stays put; the suffixes are the same as for 書く."],
+  [1,"戻る modor-u → 戻らない　／　降りる ori-ru → 降りない","Both end in 「〜る」, but the negative exposes the stem: if the r belongs to the stem it is godan; if the whole ru is suffix it is ichidan."],
+  [0,"書くない・食べらない","The suffixes are attached as if the verb were of the other class."]],
+ tip:"Godan = consonant stem, ichidan = vowel stem. What you memorize is not godan itself but the twenty or thirty godan verbs that look ichidan, plus する・来る."},
+{p:1,id:"mikiwake",cat:"③ 五段と一段",t:"五段 / 一段 / 特殊 の見分け方",lead:"Go in order: first the final kana, then the row of the kana before る, then the okurigana and the number of morae in the kanji reading; only row ⑤ really has to be memorized. The class itself has no logic — it is the historical fact of whether the stem ends in a consonant or a vowel — but okurigana are written according to the conjugating ending, so the spelling gives the class away.",
+ tb:[["Check","Rule","Examples"],
+  ["① Does not end in る","Godan","書く・話す・待つ・飲む・買う"],
+  ["② Kana before る is on the a・u・o row","Godan","乗る・売る・分かる・終わる・ある"],
+  ["③ An i・e kana before る is written in the okurigana","Ichidan (exception: 混じる・交じる are godan)","食べる・起きる・教える・考える・覚える・忘れる・受ける・集める・できる・くれる"],
+  ["④ Kanji + る, kanji read with 2+ morae","Godan","帰る・入る（はいる）・走る・限る・戻る・返る・喋る・滑る・焦る・握る・参る"],
+  ["⑤ Kanji + る, kanji read with 1 mora","Memorize: 9 ichidan, the rest godan","一段：見る・着る・出る・寝る・居る・似る・煮る・得る・経る　｜　五段：切る・知る・要る・減る・蹴る・散る・照る・練る・入る（いる）"],
+  ["⑥ All-kana words (no okurigana to go by)","Memorize: ichidan いる・くれる・あげる・できる; godan ある・なる・やる・もらう・しゃべる・いらっしゃる・おっしゃる・なさる・くださる","The four honorific verbs have irregular ます-forms: いらっしゃいます・おっしゃいます・なさいます・くださいます"],
+  ["New coinages, katakana verbs","Always godan","ググる・サボる・バズる"],
+  ["Irregular","する・来る","Memorize every form"]],
+ ex:[[1,"帰らない・帰ります・帰れば","帰る is godan: 未然形「帰ら」."],
+  [0,"帰ない・帰ます","帰る is not ichidan; you can't drop る and add ない・ます."],
+  [1,"入らない・入ります","入る（はいる）is godan."],
+  [1,"起きない・起きます・起きれば","起きる is ichidan: drop る and you have the stem."],
+  [1,"ケーキを切って、服を着て","切る・着る sound the same and are both one-mora kanji + る: 切る is on the godan list → 切って; 着る is ichidan → 着て."]],
+ tip:"Not る → godan; a/u/o → godan; i/e in the okurigana → ichidan; 2-mora kanji + る → godan; 1-mora kanji + る: memorize nine ichidan, the rest godan."},
+{p:1,id:"keimei",cat:"表",t:"形の名前の整理 ── 活用表を読む前に",lead:"Two sets of names coexist: the six conjugation forms of school grammar (未然・連用・終止・連体・仮定・命令) and the textbook names ます形・て形・ない形… — they describe the same things. The conjugation table lists only the eight forms you can use directly; the rest are either alternative names or \"half words\" (bases that only appear before a particular suffix) and don't deserve a column of their own. Match up the names before reading the table.",
+ tb:[["Name in textbooks / on this site","Name in school grammar","What it is","In the table? How to remember"],
+  ["辞書形（基本形・原形）","終止形・連体形（書く）","Non-past affirmative; same form at sentence end and before a noun","Yes (う段)"],
+  ["ない形（否定形）","未然形＋ない（書か＋ない）","The 未然形 書か is a half word that only appears before ない・れる・せる","The ない column; no separate 未然形 column — remember あ段 + ない"],
+  ["受身形・使役形・使役受身","未然形＋れる／せる／される","Newly formed ichidan verbs, each with a full set of forms","受身 and 使役 columns; 使役受身 = 使役 + られる, no column of its own"],
+  ["ます形（丁寧形）","連用形＋ます（書き＋ます）","The 連用形 書き can stand alone: 中止法 (suspended form), nominalization, お〜する","Yes: the 連用 and ます columns"],
+  ["て形・た形（過去形）","連用形＋て／た, with a sound change in godan (書いて)","A contraction of the 連用形; only five rules","No separate column; see ⑤ て形の音便"],
+  ["ば形（条件形・仮定形）","仮定形＋ば（書け＋ば）","The 仮定形 書け is a half word that only takes ば","No column; remember え段 + ば (ichidan れば)"],
+  ["命令形","命令形（書け）","The bluntest level of request; in practice seen in quotations and signs","Yes (stands for え段)"],
+  ["可能形（可能動詞）","え段＋る（書ける）","A newly formed ichidan verb; for ichidan verbs the potential has the same form as the passive","Yes"],
+  ["意志形（意向形・う形）","お段＋う（書こう）","Volition / invitation, not a future tense","Yes (お段)"],
+  ["ている・ておく・てしまう etc.","て形＋補助動詞","Not a conjugation but a sentence pattern","Not in the table; see 連用形の用法"]],
+ ex:[[1,"書かない・書かれる・書かせる","The three forms share the base 書か, so the table lists only the results, not 書か."],
+  [1,"書けば／書け／書ける","Conditional, imperative and potential all share the え段 base 書け and are told apart by what follows: ば, nothing, or る. The table lists 書け (imperative) and 書ける (potential); add ば yourself."],
+  [0,"仮定形＝書けば, 命令形＝書け, so the 仮定形 is the 命令形","The 仮定形 書け is just the shape before ば; the imperative 書け is a word you can say on its own. Same form, different identity."],
+  [1,"書いて・書いた・書いている・書いておく","One て-form base, with た and a whole series of patterns hanging off it; not in the table — the sound-change section covers it."]],
+ tip:"Only four things to remember: godan or ichidan; which row (あ・い・え・お) a godan form uses; the five て-form sound changes; する・来る. Every other name is an alias for one of the table's columns."},
+{p:1,id:"katsuyo-kisoku",cat:"④ 変形規則",t:"活用の作り方 ── 全規則（仮名＋ローマ字）",lead:"The rules themselves are simple: for godan, see which row the ending moves to, then add the suffix; for ichidan, drop る and add it directly. Each cell shows kana on the left and romaji on the right, so you can see the suffixes are the same set. Only two things get confused: in godan the original ending moves away when the row changes, and the ichidan potential has the same form as the passive.",
+ tb:[["Form","五段 書く（kak-）","一段 食べる（tabe-）","Meaning of the suffix"],
+  ["う段：辞書形","書く kak-｛u｝","食べる tabe-｛ru｝","Non-past (present / future)"],
+  ["あ段＋ない","書｛か｝ない kak-｛anai｝","食べ｛ない｝ tabe-｛nai｝","Negative"],
+  ["あ段＋ず（文語否定）","書｛か｝ず kak-｛azu｝","食べ｛ず｝ tabe-｛zu｝","Negative (written): 〜ずに＝〜ないで、〜ざるを得ない; する→せず"],
+  ["あ段＋れる：受身","書｛かれる｝ kak-｛areru｝","食べ｛られる｝ tabe-｛rareru｝","Passive (be …ed)"],
+  ["あ段＋せる：使役","書｛かせる｝ kak-｛aseru｝","食べ｛させる｝ tabe-｛saseru｝","Causative (make / let)"],
+  ["あ段＋される：使役受身","書｛かされる｝ kak-｛asareru｝","食べ｛させられる｝ tabe-｛saserareru｝","Be made to"],
+  ["い段＋ます","書｛き｝ます kak-｛imasu｝","食べ｛ます｝ tabe-｛masu｝","Polite"],
+  ["い段＋て・た","書｛いて｝ kak-ite→ka｛ite｝ (sound change)","食べ｛て｝ tabe-｛te｝","Linking / past (た)"],
+  ["え段：命令","書｛け｝ kak-｛e｝","食べ｛ろ｝ tabe-｛ro｝","Imperative"],
+  ["え段＋ば","書｛けば｝ kak-｛eba｝","食べ｛れば｝ tabe-｛reba｝","Conditional"],
+  ["え段＋る：可能","書｛ける｝ kak-｛eru｝","食べ｛られる｝ tabe-｛rareru｝","Can"],
+  ["お段＋う：意志","書｛こう｝ kak-｛oo｝","食べ｛よう｝ tabe-｛yoo｝","I'll… / let's…"]],
+ ex:[[1,"飲む nom-u → 飲まない nom-anai・飲みます nom-imasu・飲めば nom-eba・飲もう nom-oo・飲んで nom-ite→nonde","The stem nom never changes; the suffixes are exactly those of 書く."],
+  [1,"戻る modor-u → 戻らない　／　降りる ori-ru → 降りない","Both end in 「〜る」, but the negative exposes the stem: the r of 戻る belongs to the stem (godan); the whole ru of 降りる is suffix (ichidan)."],
+  [0,"書くない・食べらない・買あない","Wrong suffix: godan takes -anai (書かない), ichidan -nai (食べない); the stem of 買う is kaw-, hence 買わない."]],
+ tip:"Godan: change the row, then add; ichidan: drop る, then add. The only exceptions: ある→ない, くれる→くれ, 行く→行って."},
+{p:1,id:"dan-taiou",cat:"④ 変形規則",wide:true,t:"五段の段の対応 ── 語尾別",lead:"A godan verb swaps its final kana for another row of the same column, and each row has fixed jobs: あ段 = ない・passive・causative, い段 = ます・て, え段 = ば・imperative・potential, お段 = volition. With this table you can write any form of any godan verb.",
+ tb:[["語尾（例）","あ段：ない・れる・せる","い段：ます","え段：ば・命令・可能","お段：意志","て形・た形"],
+  ["う（買う）","｛わ｝：買｛わ｝ない","｛い｝：買｛い｝ます","｛え｝：買｛え｝ば・買｛え｝・買｛え｝る","｛お｝：買｛お｝う","｛って｝：買｛って｝・買｛った｝"],
+  ["く（書く）","｛か｝：書｛か｝ない","｛き｝：書｛き｝ます","｛け｝：書｛け｝ば・書｛け｝・書｛け｝る","｛こ｝：書｛こ｝う","｛いて｝：書｛いて｝・書｛いた｝（行く→行｛って｝）"],
+  ["ぐ（泳ぐ）","｛が｝：泳｛が｝ない","｛ぎ｝：泳｛ぎ｝ます","｛げ｝：泳｛げ｝ば・泳｛げ｝・泳｛げ｝る","｛ご｝：泳｛ご｝う","｛いで｝：泳｛いで｝・泳｛いだ｝"],
+  ["す（話す）","｛さ｝：話｛さ｝ない","｛し｝：話｛し｝ます","｛せ｝：話｛せ｝ば・話｛せ｝・話｛せ｝る","｛そ｝：話｛そ｝う","｛して｝：話｛して｝・話｛した｝"],
+  ["つ（待つ）","｛た｝：待｛た｝ない","｛ち｝：待｛ち｝ます","｛て｝：待｛て｝ば・待｛て｝・待｛て｝る","｛と｝：待｛と｝う","｛って｝：待｛って｝・待｛った｝"],
+  ["ぬ（死ぬ）","｛な｝：死｛な｝ない","｛に｝：死｛に｝ます","｛ね｝：死｛ね｝ば・死｛ね｝・死｛ね｝る","｛の｝：死｛の｝う","｛んで｝：死｛んで｝・死｛んだ｝"],
+  ["ぶ（飛ぶ）","｛ば｝：飛｛ば｝ない","｛び｝：飛｛び｝ます","｛べ｝：飛｛べ｝ば・飛｛べ｝・飛｛べ｝る","｛ぼ｝：飛｛ぼ｝う","｛んで｝：飛｛んで｝・飛｛んだ｝"],
+  ["む（読む）","｛ま｝：読｛ま｝ない","｛み｝：読｛み｝ます","｛め｝：読｛め｝ば・読｛め｝・読｛め｝る","｛も｝：読｛も｝う","｛んで｝：読｛んで｝・読｛んだ｝"],
+  ["る（乗る）","｛ら｝：乗｛ら｝ない","｛り｝：乗｛り｝ます","｛れ｝：乗｛れ｝ば・乗｛れ｝・乗｛れ｝る","｛ろ｝：乗｛ろ｝う","｛って｝：乗｛って｝・乗｛った｝"]],
+ ex:[[1,"話す → 話さない・話します・話せば・話そう・話して","さ・し・せ・そ; verbs ending in す have no sound change in the て-form."],
+  [1,"待つ → 待たない・待ちます・待てば・待とう・待って","た・ち・て・と; つ→って."],
+  [0,"待つない・待つます・待つば","Conjugating means replacing the final kana, not adding to the dictionary form."],
+  [1,"泳ぐ → 泳がない・泳ぎます・泳げば・泳ごう・泳いで","が・ぎ・げ・ご; ぐ→いで (voiced)."]],
+ tip:"Swap the final kana for あ・い・え・お of the same column, then add the suffix; the て-form follows the sound-change rules."},
+{p:1,id:"shieki-kanou",cat:"④ 変形規則",t:"使役形 / 可能形 / ら抜き言葉",lead:"Godan and ichidan form these differently; the ichidan potential has the same form as the passive, and ら-dropping is colloquial.",
+ tb:[["類","使役","可能（標準）","Colloquial"],
+  ["五段","あ段＋せる（書｛かせる｝）","え段＋る（書｛ける｝）","—"],
+  ["一段","Stem + させる（食べ｛させる｝）","Stem + られる（食べ｛られる｝）＝ same form as the passive","ら抜き：食べ｛れる｝"],
+  ["する","｛させる｝","｛できる｝","—"],
+  ["来る","来｛させる｝","来｛られる｝","ら抜き：来｛れる｝"]],
+ ex:[[1,"朝早く起きられますか。","Standard potential."],
+  [1,"朝早く起きれますか。（会話）","ら-dropping: common in speech and keeps it apart from the passive, but avoid it in documents and polite style."],
+  [0,"書かさせていただきます。","さ-insertion: the godan causative is 「書かせる」; the さ is extra."],
+  [1,"このボタンは押させないでください。","Negative of the causative."]],
+ tip:"Godan: あ段 + せる / え段 + る; ichidan: させる / られる; ら-dropping is fine in speech, not in documents."},
+{p:1,id:"meirei",cat:"④ 変形規則",t:"命令形の使いどころ ── 祈使の階段",lead:"The imperative (書け・食べろ・しろ・来い) is the bluntest level of request and is almost never used to customers or superiors. Japanese expresses requests on a ladder from blunt to polite; the imperative only shows up in quotations, signs, slogans and emergencies.",
+ tb:[["Level","Form","Examples","Who to whom"],
+  ["Bluntest","命令形","書け・早くしろ・来い","Quotations (出せと言われた), signs (止まれ・押せ), slogans (頑張れ), emergencies"],
+  ["Blunt","連用形＋なさい","書きなさい・食べなさい","Parent to child, teacher to student, exam instructions"],
+  ["Casual","て形","書いて・ちょっと待って","Between friends or colleagues"],
+  ["Ordinary polite","て形＋ください／お＋連用形＋ください","書いてください・お待ちください","General customer use"],
+  ["Polite request","〜ていただけますか・〜いただけますでしょうか","ご確認いただけますか・ご返信いただけますでしょうか・お送りいただけますでしょうか","To customers and superiors"],
+  ["Prohibition","辞書形＋な → ないで → ないでください → ご遠慮ください","入るな・入らないで・入らないでください・ご遠慮ください","From blunt to polite; な follows the dictionary form, not the imperative"]],
+ ex:[[1,"部長に、今日中に出せと言われた。","The imperative's most common place: quoting someone else."],
+  [1,"頑張れ！／止まれ／非常口を開けろ","Slogans, signs, emergency instructions."],
+  [0,"資料を書け。(to a customer)","Never use the imperative to a customer: ご記入ください／ご記入いただけますでしょうか."],
+  [1,"ご記入のうえ、ご返送ください。","A request to a customer: お／ご + 連用形／Sino-Japanese word + ください."],
+  [0,"資料を送ってちょうだい。（メール）","ちょうだい is family / intimate speech, not used in emails."]],
+ tip:"The imperative is the bluntest request, used only in quotations, signs and slogans; to customers request with お〜ください／〜いただけますか, and prohibit with ご遠慮ください."},
+{p:1,id:"jouken",cat:"④ 変形規則",t:"条件の四つ ── と・ば・たら・なら",lead:"ば is only one of four conditionals. Look at the main clause first: if it is a request, command or intention and the condition is an action, use たら; for a stated inevitable result, と; for advice based on what the other person said, なら. The set phrase in customer emails is 〜ましたら.",
+ tb:[["Form","Attaches to","Meaning","Examples"],
+  ["〜と","辞書形／ない形＋と","Whenever… / as soon as…, an inevitable result; the main clause can't be intention, request or command","ボタンを押すと、開く／春になると、桜が咲く"],
+  ["〜ば","え段＋ば／一段 れば／い形容詞 ければ／noun・な-adjective なら","Logical condition, rather formal; if the condition is an action, the main clause can't be a request","ご確認いただければ幸いです／よろしければ"],
+  ["〜たら","た形＋ら","Once something has happened; the freest main clause, used in speech and emails","書類が届いたら、ご連絡ください／届きましたら"],
+  ["〜なら","辞書形／noun＋なら","Taking what the other person said as given; the main clause is often advice","来週なら空いています／大阪に行くなら、新幹線が便利です"],
+  ["Counterfactual","ていれば／たら + past + のに","If (back then) …, would have …","早く出ていれば、間に合ったのに"]],
+ ex:[[1,"書類が届きましたら、ご連絡いたします。","To customers: 〜ましたら."],
+  [0,"書類が届けば、ご連絡ください。","Condition is an action and the main clause a request, so ば doesn't work → 届いたら／届きましたら."],
+  [1,"よろしければ、ご連絡ください。","The condition is a state (adjective), so ば can take a request."],
+  [0,"春になると、花見に行こう。","と can't take an intention in the main clause → 春になったら."],
+  [1,"ご不明な点がございましたら、お知らせください。","The set phrase for conditions to customers."]],
+ tip:"と = inevitable, ば = logical, たら = after, なら = premise; for a request use たら; to customers use 〜ましたら."},
+{p:1,id:"jisei",cat:"④ 変形規則",t:"時制 ── 非過去と過去、全部の形に重なる",lead:"Japanese has only two tenses: non-past (shared by present and future) and past. た is not one option alongside the other forms but a switch added at the very end of any form; the future is shown with time words, an ongoing action with ている.",
+ tb:[["Form","Non-past (present / future)","Past"],
+  ["肯定","書く／書きます","書いた／書きました"],
+  ["否定","書かない／書きません","書かなかった／書きませんでした"],
+  ["可能","書ける","書けた"],
+  ["受身","書かれる","書かれた"],
+  ["使役","書かせる","書かせた"],
+  ["使役受身の否定","書かせられない","書かせられなかった"],
+  ["Progressive / state","書いている","書いていた"],
+  ["い形容詞","高い","高かった（×高いでした）"],
+  ["な形容詞・noun","便利だ／静かだ／雨だ","便利だった／静かではなかった／雨だった"]],
+ ex:[[1,"明日、資料を送ります。","The future uses the non-past; there is no future tense."],
+  [1,"今、資料を書いています。","For an action in progress use ている, not the dictionary form."],
+  [1,"昨日は忙しくて、書けなかった。","Potential → negative → past; た comes last."],
+  [0,"値段が高いでした。","The past of an い-adjective is 高かった (polite: 高かったです)."],
+  [1,"来週中に送ろうと思います。","The volitional is intention, not a future tense."]],
+ tip:"Two tenses; た goes at the end of any form; future = non-past, in progress = ている."},
+{p:1,id:"renyou",cat:"⑤ 連用",t:"連用形の用法 ── one interface, twenty connections",lead:"連用形 = the い段 of godan verbs (書き・話し・待ち・買い・飲み), ichidan minus る (食べ・見), する→し, 来る→来（き）. It is the verb's interface to the outside: every item below is 連用形 + something attached directly, with no further row change; only て・た contract in godan verbs (sound change).",
+ tb:[["Use","Form","Examples"],
+  ["Polite","〜ます・ません・ました・ましょう","書きます・食べません・しました・来ましょう（きましょう）"],
+  ["Desire","〜たい","行きたい・食べたい・確認したい"],
+  ["Appearance (looks about to…)","〜そうだ","降りそうだ・落ちそうだ・間に合いそうだ"],
+  ["Ease / degree","〜やすい・〜にくい・〜すぎる","分かりやすい・読みにくい・働きすぎる"],
+  ["Simultaneous","〜ながら・〜つつ (written)","歩きながら・考えつつ"],
+  ["Purpose","〜に行く／来る","買いに行く・相談しに来る"],
+  ["Soft command","〜なさい","書きなさい・食べなさい・しなさい"],
+  ["Method / tendency","〜方・〜がち・〜っぱなし","使い方・やり方・遅れがち・開けっぱなし"],
+  ["複合動詞","〜始める・終わる・続ける・直す・合う・込む…","書き直す・話し合う・申し込む・引き受ける・持ち帰る"],
+  ["Nominalization","The 連用形 itself is a noun","支払い・申し込み・取り扱い・打ち合わせ・見積もり・休み・考え"],
+  ["中止法","〜し、〜 (written-style linking)","資料を作成し、送付した／内容を確認し、ご連絡いたします"],
+  ["敬語","お＋連用形＋になる／ください／する／いただく","お書きになる・お待ちください・お送りします・お読みいただく"],
+  ["実務の定型","〜次第・〜かねる・〜得る","届き次第ご連絡します・対応しかねます・あり得る"],
+  ["て・た","連用形＋て (godan needs the sound change)","書いて・飲んで・食べて・して・来て（きて）"]],
+ ex:[[1,"資料を確認し、修正のうえ再送いたします。","中止法: written style uses 確認し; 確認して is for speech."],
+  [1,"ご入金を確認でき次第、鍵をお渡しします。","〜次第 = as soon as; お渡しします = お + 連用形 + します (humble)."],
+  [1,"ご要望にはお応えしかねます。","〜かねる = be unable to; the standard way to refuse a customer, softer than できません."],
+  [0,"お見になりますか。／お来ください。","One-mora verbs (見る・着る・寝る・来る) don't go into お〜になる; use the special forms: ご覧になりますか・お越しください."],
+  [0,"確認してのうえ、ご連絡します。","中止法 doesn't take て: 確認のうえ／確認し、ご連絡します."]],
+ tip:"連用形 + something: just attach it; only て・た need the sound change. The business trio: 中止法 〜し、, お + 連用形 + します, 〜次第."},
+{p:1,id:"onbin-te",cat:"⑤ 連用",t:"て形の音便 ── 連用形＋て が縮む",lead:"The other change on the continuative side comes from pronunciation: when a godan 連用形 takes て・た, the い段 kana and て run together and contract into one of three sound changes — い・っ・ん. Ichidan verbs, verbs ending in す, する and 来る don't change. The full table and drills are in the 音便 topic.",
+ tb:[["語尾","て形","た形","Examples"],
+  ["く・ぐ","いて・いで","いた・いだ","書いて・泳いで (exception 行く→行って)"],
+  ["う・つ・る","って","った","買って・待って・乗って"],
+  ["む・ぶ・ぬ","んで","んだ","読んで・飛んで・死んで"],
+  ["す","して","した","話して"],
+  ["一段","て","た","食べて・見て"],
+  ["する・来る","して・来て","した・来た","確認して・来て（きて）"]],
+ ex:[[1,"本を読んで、感想を書いた。","読む: み→ん, て→で."],
+  [0,"本を読みて、感想を書きた。","ます-stem + て without the sound change."],
+  [1,"資料を確認し、ご連絡します。","中止法 doesn't use the て-form; the 連用形 ends the clause directly, which is more formal."]],
+ tip:"く→いて, ぐ→いで, う・つ・る→って, む・ぶ・ぬ→んで, す→して; ichidan just adds て."},
+{p:1,id:"tokushu",cat:"⑥ 特殊",t:"特殊な動詞と否定の形",lead:"Only two verbs are truly irregular: する and 来る. Their stems change, so learn the whole row. ある・いる are a pair of existence verbs, each with one quirk. The negative comes in three sets; choose by situation.",
+ tb:[["Item","Forms","Notes"],
+  ["する","しない・します・して・すれば・しろ／せよ・しよう・できる・される・させる・させられる","All 〜する verbs (確認する・連絡する) follow it; classical negative せず"],
+  ["来る","来ない（こ）・来ます（き）・来て（き）・来れば（く）・来い（こ）・来よう（こ）・来られる（こ）・来させる（こ）","The kanji stays; the reading こ・き・く changes with the form"],
+  ["ある","あります・あって・あれば; the negative is ない, never あらない","Existence (things); godan, no passive or causative"],
+  ["いる","います・いて・いれば・いない","Existence (people, animals); ichidan; the いる of 〜ている is this verb"],
+  ["否定① ない","書かない・食べない・しない","Standard (Kanto-based); used in speech and writing"],
+  ["否定② ぬ・ん","書かぬ・分からん・行かん・ません","The classical ぬ survives in Kansai colloquial ん and in ません"],
+  ["否定③ ず","書かず・せず・〜ずに・〜ざるを得ない","Classical; used for linking in writing: 確認せずに"]],
+ ex:[[1,"ご入金が確認できましたら、ご連絡します。","The potential of する is できる."],
+  [1,"申し訳ございません。","ございます (polite form of ある) + ません."],
+  [1,"確認せずに送ってしまった。","〜ずに = 〜ないで, written style."],
+  [0,"あらない・来ない（くない）","The negative of ある is ない; 来ない is read こない."]],
+ tip:"Learn する・来る row by row; ある→ない; three negatives: ない (standard), ん (Kansai, ません), ず (classical)."},
+{p:1,id:"keigo",cat:"⑥ 特殊",t:"敬語動詞 ── replacement words",lead:"Ordinary verbs follow rules for keigo: respectful お + 連用形 + になる, humble お + 連用形 + する (ご for Sino-Japanese words). But the dozen most common verbs have dedicated replacement words — exactly the batch of one-mora verbs that the rules can't handle. Respectful forms are for the other person's actions, humble forms for your own; the direction must not be reversed.",
+ tb:[["Plain","尊敬 (the other person does it)","謙譲 (you do it)"],
+  ["言う","おっしゃる","申す・申し上げる"],
+  ["行く・来る","いらっしゃる・お越しになる","伺う・参る"],
+  ["いる","いらっしゃる","おる"],
+  ["する","なさる","いたす"],
+  ["見る","ご覧になる","拝見する"],
+  ["聞く","お聞きになる","伺う・拝聴する"],
+  ["食べる・飲む","召し上がる","いただく"],
+  ["知る","ご存じだ","存じる・存じ上げる"],
+  ["思う","お思いになる","存じる"],
+  ["会う","お会いになる","お目にかかる"],
+  ["もらう","お受け取りになる","いただく・頂戴する"],
+  ["あげる","—","差し上げる"],
+  ["読む","お読みになる","拝読する"],
+  ["持つ・送る (regular examples)","お持ちになる・お送りになる","お持ちする・お送りする"]],
+ ex:[[1,"社長がおっしゃいました。","The other person's action: respectful."],
+  [0,"社長が申しました。","申す is humble; using it for the company president reverses the direction."],
+  [1,"資料を拝見しました。","Your own action: humble."],
+  [0,"お客様が資料を拝見しました。","For a customer looking, use ご覧になりました."],
+  [0,"社長がいらっしゃられる。","Double keigo: いらっしゃる is already respectful; don't add られる."],
+  [1,"明日、御社に伺います。","Humble of 行く: 伺う (参る is more neutral)."]],
+ tip:"Other person acts → respectful, you act → humble; learn the replacements for these seven first: 言う・行く・来る・いる・する・見る・食べる."},
+// ========== Part 2: passive ==========
+{p:2,id:"ukemi-form",hk:"uk",cat:"作り方",t:"受身形の作り方",lead:"Godan: あ段 + れる; ichidan: られる; する→される; 来る→来られる.",
+ tb:[["類","How to form","Examples"],
+  ["五段","未然形（あ段）＋｛れる｝","書｛かれる｝・読｛まれる｝・話｛される｝・待｛たれる｝・買｛われる｝"],
+  ["一段","Stem + ｛られる｝","見｛られる｝・食べ｛られる｝・教え｛られる｝"],
+  ["する","｛される｝","注意｛される｝・利用｛される｝"],
+  ["来る","来｛られる｝（こられる）","客に来｛られる｝"]],
+ ex:[[1,"妹に日記を見られた。","Ichidan 見る→見られる."],
+  [0,"妹に日記を見れた。","「見れた」 is the ら-dropped potential; it can't express the passive."],
+  [1,"私は先輩に名前を聞かれた。","Godan 聞く→聞かれる."],
+  [0,"私は先輩に名前を聞けた。","「聞けた」 is the potential (was able to ask)."]],
+ tip:"For godan verbs ending in う the 未然形 is わ (買われる・使われる); the ichidan passive equals the potential — tell them apart by particles and context."},
+{p:2,id:"ukemi-chokusetsu",cat:"受身①",t:"直接受身 ── XはYに〜される",lead:"Move the object of the active sentence to the subject and mark the doer with 「に」; verbs of creation use 「によって」, and verbs with a direction of transfer can use 「から」.",
+ tb:[["Active","Passive","Particle for the doer"],
+  ["先生が私を注意した","私は先生に注意された","に"],
+  ["夏目漱石がこの小説を書いた","この小説は夏目漱石によって書かれた","によって (creation, invention, written style)"],
+  ["先輩が私に仕事を教えた","私は先輩に／から仕事を教えられた","に・から (教える・貸す・話す etc.)"]],
+ ex:[[1,"私は部長に理由を聞かれた。","Direct passive."],
+  [1,"この建物は有名な建築家によって建てられた。","Creation → によって."],
+  [0,"この建物は有名な建築家に建てられた。","Not ungrammatical, but for written style and creation によって is more natural."],
+  [1,"友人から本を貸された。","Verbs like 貸す can use から."]],
+ tip:"Usually 「に」; for writing, inventing and building 「によって」; directional verbs like teach, lend and tell can use 「から」."},
+{p:2,id:"ukemi-mochinushi",cat:"受身②",t:"持ち主の受身 ── 自分のものを〜される",lead:"When something of yours or a part of your body is affected, the person who suffers is the subject and the thing takes 「を」. Where English says \"my wallet was stolen\", Japanese doesn't make the wallet the subject.",
+ tb:[["Japanese","How you'd think of it","Notes"],
+  ["（私は）弟に自転車を使われた","My bike was used by my brother","The person affected is the subject, the thing takes を"],
+  ["知らない人に頭を触られた","My head was touched","Body parts also take を"],
+  ["同僚にデータを消された","My data was deleted","Carries a sense of harm"]],
+ ex:[[1,"満員電車で後ろの人に背中を押された。","Body parts take を."],
+  [0,"満員電車で私の背中が後ろの人に押された。","Not strictly wrong, but it loses the sense that \"I was the one affected\"; Japanese doesn't put it this way."],
+  [1,"妹にケーキを食べられた。","The thing takes を."],
+  [1,"先生に作文を直された。","My own essay was corrected."]],
+ tip:"When something of yours is affected: you are the subject, the thing takes を, the doer takes に."},
+{p:2,id:"ukemi-meiwaku",cat:"受身③",t:"迷惑の受身（間接受身）── 自動詞も受身になる",lead:"Unique to Japanese: even intransitive verbs with no object can form a passive, meaning \"someone did something and I was affected / inconvenienced\".",
+ tb:[["自動詞","受身","Meaning"],
+  ["雨が降る","雨に降られる","Got caught in the rain (bad luck)"],
+  ["友達が来る","友達に来られる","A friend came over (at a bad time)"],
+  ["赤ちゃんが泣く","赤ちゃんに泣かれる","The baby cried (and wore me out)"],
+  ["部長が先に帰る","部長に先に帰られる","The manager left first (and left me stuck)"],
+  ["犬が逃げる","犬に逃げられる","The dog ran away (my bad luck)"]],
+ ex:[[1,"帰り道で雨に降られた。","A typical 迷惑の受身."],
+  [0,"帰り道で雨が降られた。","The doer must take に."],
+  [1,"忙しいときに客に来られて、仕事ができなかった。","Passive of the intransitive verb 来る."],
+  [0,"誕生日に友達に来られて、うれしかった。","迷惑の受身 implies inconvenience; not for happy events (→来てくれて)."]],
+ tip:"Intransitive + passive = inconvenience; for happy events use 「てくれる」."},
+{p:2,id:"ukemi-hijou",cat:"受身④",t:"非情の受身 ── 物が主語の中立叙述",lead:"The subject is a thing or event, with no sense of harm; used in explanations, reports and papers.",
+ tb:[["Example","Use","Notes"],
+  ["この本は多くの人に読まれている","Stating a fact","Neutral"],
+  ["この手紙は百年前に書かれた","Origin","The doer can be omitted"],
+  ["机の上に書類が置かれていた","State","＝置いてあった"],
+  ["会議は月曜日に開かれる","Event","Common in news and notices"]],
+ ex:[[1,"この商品は全国で売られている。","Passive: is sold."],
+  [0,"この商品は全国で売れている。（受身のつもりで）","「売れる」 is intransitive = sells well; a different meaning."],
+  [1,"書類は机の上に置かれていた。","Passive state."],
+  [1,"書類は机の上に置いてあった。","Transitive verb + てある also works."]],
+ tip:"Thing as subject, no emotion → 非情の受身; don't confuse it with intransitive verbs (売れる・開く)."},
+{p:2,id:"ukemi-sonkei",hk:"uk",cat:"Contrast ①",t:"受身と尊敬は同じ形 ── 助詞で見分ける",lead:"「帰られる・来られる・話される」 are both passive and respectful. Look at the particles: 「が」 + the subject doing the action itself = respectful; 「に」 marking the doer = passive.",
+ tb:[["Form","尊敬","受身"],
+  ["帰｛られた｝","部長が帰られた (the manager went home)","部長に先に帰られた (the manager left first and left me stuck)"],
+  ["来｛られた｝","社長が来られた (the president came)","社長に来られた (the president came, inconveniently for me)"],
+  ["話｛された｝","先生が話された (the teacher spoke)","先生に話された (the teacher told on me)"],
+  ["貸｛された｝","先生が本を貸された (the teacher lent a book)","先生に本を貸された (I was lent a book by the teacher)"]],
+ ex:[[1,"部長はもう帰られました。","Respectful: subject + が + their own action."],
+  [1,"部長に先に帰られて、報告できなかった。","Passive: 部長に."],
+  [0,"私は部長が呼ばれた。","The subject is 私 and the doer is 部長, so it should be 「部長に呼ばれた」."],
+  [1,"先生はもう来られましたか。","Respectful."]],
+ tip:"が + they act = respectful; に + I'm affected = passive. If the subject is 「私」, it can't be respectful."},
+{p:2,id:"ukemi-kanou",cat:"Contrast ②",t:"受身 / 可能 / 自発 ── 一段動詞の「られる」",lead:"For ichidan verbs and 「来る」, られる can be passive, potential or respectful, and sometimes spontaneous (自発, happening naturally). In godan verbs the passive (書かれる) and potential (書ける) have different forms.",
+ tb:[["Meaning","Examples","How to tell"],
+  ["受身","魚が猫に食べ｛られた｝","Doer + に"],
+  ["可能","この魚は生で食べ｛られる｝","No doer; \"can\""],
+  ["尊敬","先生は魚を食べ｛られた｝","The subject is someone you respect"],
+  ["自発","気温の変化が原因だと考え｛られる｝","「と考えられる」 = it can be considered that"]],
+ ex:[[1,"心配で夜も寝られない。","Negative potential."],
+  [1,"この窓からは富士山が見られる。","Potential; 「見える」 is an intransitive verb with a similar meaning."],
+  [1,"彼の名前は広く知られている。","Passive state."],
+  [0,"この魚は猫に食べれる。（受身のつもりで）","ら-dropped forms can't express the passive."]],
+ tip:"Ichidan: られる has four uses; godan: passive あ段 + れる / potential え段 + る, so they never mix."},
+{p:2,id:"shieki-ukemi",cat:"使役受身",t:"使役受身 ── 〜させられる (be made to do)",lead:"Causative + られる = be made to do something (unwillingly). Godan verbs (except those ending in す) often contract it to 「〜される」.",
+ tb:[["類","使役受身","Contracted form"],
+  ["五段","書｛かせられる｝・飲｛ませられる｝・待｛たせられる｝","書｛かされる｝・飲｛まされる｝・待｛たされる｝"],
+  ["五段 す","話｛させられる｝","✕話さされる (can't contract)"],
+  ["一段","食べ｛させられる｝・見｛させられる｝","No contraction"],
+  ["する／来る","｛させられる｝／来｛させられる｝","No contraction"]],
+ ex:[[1,"子どものころ、母に野菜を食べさせられた。","Was made to eat."],
+  [1,"先輩に無理やりお酒を飲まされた。","Contracted form."],
+  [0,"先生に意見を話さされた。","す-verbs can't contract → 話させられた."],
+  [1,"会議で一時間も待たされた。","Was made to wait (sense of harm)."]],
+ tip:"させられる = be made to do; godan can contract to される, but not verbs ending in 「す」."},
+// ========== Part 3: intransitive / transitive ==========
+{p:3,id:"jita-kihon",cat:"基本",t:"自動詞 と 他動詞 ── が／を と 三つの対応",lead:"Intransitive: the subject changes by itself, marked with 「が」; transitive: someone acts on an object, marked with 「を」. The \"corresponding transitive verb\" comes from one of three sources.",
+ tb:[["Examples","Type of correspondence","Notes"],
+  ["燃える／燃やす・隠れる／隠す・起きる／起こす","対: one word each","A true intransitive / transitive pair"],
+  ["喜ぶ／喜ばせる・走る／走らせる・座る／座らせる","使: no transitive verb → causative","情感・動作の多くはこれ"],
+  ["癒される／癒す・押される／押す","受: no intransitive verb → passive","The passive expresses the change of state"]],
+ ex:[[1,"火が燃えている。／ごみを燃やす。","Intransitive = が, transitive = を."],
+  [0,"ごみが燃やしている。","A transitive verb needs を."],
+  [1,"子どもを喜ばせる。","喜ぶ has no transitive verb; use the causative."],
+  [1,"温泉で癒された。","癒す has no intransitive verb; use the passive."]],
+ tip:"First ask \"is someone doing it?\": yes → transitive with を; no → intransitive with が; no counterpart → fill in with the causative or passive."},
+{p:3,id:"jita-kata",cat:"形",t:"形の対応パターン",lead:"These words fall into a few patterns by their endings; learning the pattern is faster than memorizing them one by one.",
+ tb:[["型","自動詞","他動詞"],
+  ["-aru／-eru","固まる・ぶつかる","固める・ぶつける"],
+  ["-reru／-su","隠れる・崩れる・蒸れる","隠す・崩す・蒸す"],
+  ["-u／-asu","乾く・驚く","乾かす・驚かす"],
+  ["-eru／-asu","燃える・逃げる","燃やす・逃がす"],
+  ["-iru／-osu","起きる・降りる","起こす・降ろす"],
+  ["-mu／-masu","澄む","澄ます"],
+  ["-oru／-u","積もる","積む"],
+  ["-ru／-su","回る・揺れる","回す・揺らす"]],
+ ex:[[1,"雪が積もる。／荷物を積む。","-oru／-u."],
+  [1,"髪が乾く。／髪を乾かす。","-u／-asu. 読み：かわく."],
+  [0,"山を崩れた。","An intransitive verb can't take を → 山を崩した／山が崩れた."],
+  [1,"鍵が隠れている。／鍵を隠す。","-reru／-su."]],
+ tip:"Ending in す: basically transitive; ending in ある・れる: basically intransitive."},
+{p:3,id:"teiru-tearu",cat:"状態",t:"ている / てある ── 状態の言い方",lead:"Intransitive + ている = current state; transitive + てある = someone did it and the result remains; transitive + ている = in progress.",
+ tb:[["Form","Examples","Implication"],
+  ["自動詞＋ている","雪が積もっている・猫が隠れている","A state; doesn't say who did it"],
+  ["他動詞＋てある","荷物が積んである・鍵が隠してある","Someone has done it (preparation, result)"],
+  ["他動詞＋ている","荷物を積んでいる・鍵を隠している","Action in progress"],
+  ["✕自動詞＋てある","✕雪が積もってある","てある only follows transitive verbs"]],
+ ex:[[1,"洗濯物が乾いている。","Intransitive + ている."],
+  [0,"洗濯物が乾いてある。","An intransitive verb can't take てある."],
+  [1,"窓が開けてある。","Someone has opened it (transitive + てある; the object can take が)."],
+  [1,"母が野菜を蒸している。","Transitive + ている = is steaming them now."]],
+ tip:"ている shows the state, てある shows \"who prepared it\", and てある goes only with transitive verbs."},
+{p:3,id:"shiten-sekinin",cat:"視点",t:"視点と責任 ── 自動詞でぼかす、他動詞で認める",lead:"For the same event, an intransitive verb only says \"it changed\"; a transitive verb names who did it. In business this is a device for adjusting responsibility (axis ③ of the four axes).",
+ tb:[["Blurred (自動詞)","Named (他動詞)","Situation"],
+  ["書類の山が崩れた","私が書類の山を崩した","Reporting an accident"],
+  ["データが消えた","私がデータを消した","Admitting a mistake"],
+  ["資料が見つからない","資料を見つけられない","The first is neutral; the second implies a lack of ability"],
+  ["火が消えた","消防士が火を消した","Use the transitive verb when there is a doer"]],
+ ex:[[1,"申し訳ありません、私がデータを消してしまいました。","When apologizing, admit it with the transitive verb."],
+  [0,"データが消えてしまいまして。（自分が消したのに）","The intransitive verb blurs the responsibility; the other side will press you on it."],
+  [1,"地震で棚が崩れた。","Natural cause → intransitive."],
+  [1,"犬を逃がしてしまった。","I didn't watch it → transitive."]],
+ tip:"Apologize with the transitive (I did it), explain with the intransitive (it changed)."},
+{p:3,id:"kanjou",cat:"Emotion",t:"Emotion verbs: 自動詞, 使役, 受身",lead:"Emotion verbs like 喜ぶ・怒る・笑う・泣く・驚く have no transitive verb: \"make someone…\" uses the causative, \"be …ed by someone\" the passive.",
+ tb:[["Oneself (自動詞)","Make someone (使役)","Be …ed by someone (受身)"],
+  ["みんなが喜んだ","子どもを喜ばせる","—"],
+  ["先生が怒った","先生を怒らせる","先生に怒られる"],
+  ["みんなが笑った","私を笑わせる","みんなに笑われる"],
+  ["私は驚いた","子どもを驚かす／驚かせる","—"],
+  ["彼女は悲しんだ","彼女を悲しませる","—"]],
+ ex:[[1,"遅刻して先生に怒られた。","Getting scolded = passive."],
+  [1,"遅刻して先生を怒らせてしまった。","Making someone angry = causative."],
+  [0,"遅刻して先生が怒られた。（自分が叱られた意味で）","Wrong subject: 先生 is the one who got angry, so it should be 怒った; 「怒られた」 means I was scolded."],
+  [1,"彼の冗談はいつも私を笑わせる。","Makes me laugh."]],
+ tip:"Emotion verbs: oneself → plain form; make someone → させる; be …ed by someone → られる."}
+];
+// 自他対の索引（由 tools/gen_jita_index.cjs 从 jita/map.html 的 124 对＋data.js PAIRS 的 対 行生成，勿手改）：辞書形 → [自|他, 相手]
+const JITA={"上がる":["自","上げる"],"上げる":["他","上がる"],"下がる":["自","下げる"],"下げる":["他","下がる"],"始まる":["自","始める"],"始める":["他","始まる"],"決まる":["自","決める"],"決める":["他","決まる"],"変わる":["自","変える"],"変える":["他","変わる"],"集まる":["自","集める"],"集める":["他","集まる"],"止まる":["自","止める"],"止める":["他","止まる"],"閉まる":["自","閉める"],"閉める":["他","閉まる"],"曲がる":["自","曲げる"],"曲げる":["他","曲がる"],"掛かる":["自","掛ける"],"掛ける":["他","掛かる"],"助かる":["自","助ける"],"助ける":["他","助かる"],"伝わる":["自","伝える"],"伝える":["他","伝わる"],"加わる":["自","加える"],"加える":["他","加わる"],"見つかる":["自","見つける"],"見つける":["他","見つかる"],"儲かる":["自","儲ける"],"儲ける":["他","儲かる"],"受かる":["自","受ける"],"受ける":["他","受かる"],"当たる":["自","当てる"],"当てる":["他","当たる"],"重なる":["自","重ねる"],"重ねる":["他","重なる"],"混ざる":["自","混ぜる"],"混ぜる":["他","混ざる"],"埋まる":["自","埋める"],"埋める":["他","埋まる"],"温まる":["自","温める"],"温める":["他","温まる"],"固まる":["自","固める"],"固める":["他","固まる"],"広がる":["自","広げる"],"広げる":["他","広がる"],"繋がる":["自","繋げる"],"繋げる":["他","繋がる"],"戻る":["自","戻す"],"戻す":["他","戻る"],"直る":["自","直す"],"直す":["他","直る"],"治る":["自","治す"],"治す":["他","治る"],"回る":["自","回す"],"回す":["他","回る"],"残る":["自","残す"],"残す":["他","残る"],"返る":["自","返す"],"返す":["他","返る"],"帰る":["自","帰す"],"帰す":["他","帰る"],"通る":["自","通す"],"通す":["他","通る"],"移る":["自","移す"],"移す":["他","移る"],"渡る":["自","渡す"],"渡す":["他","渡る"],"起こる":["自","起こす"],"起こす":["他","起こる"],"写る":["自","写す"],"写す":["他","写る"],"映る":["自","映す"],"映す":["他","映る"],"下る":["自","下す"],"下す":["他","下る"],"動く":["自","動かす"],"動かす":["他","動く"],"乾く":["自","乾かす"],"乾かす":["他","乾く"],"沸く":["自","沸かす"],"沸かす":["他","沸く"],"驚く":["自","驚かす"],"驚かす":["他","驚く"],"飛ぶ":["自","飛ばす"],"飛ばす":["他","飛ぶ"],"減る":["自","減らす"],"減らす":["他","減る"],"散る":["自","散らす"],"散らす":["他","散る"],"鳴る":["自","鳴らす"],"鳴らす":["他","鳴る"],"照る":["自","照らす"],"照らす":["他","照る"],"済む":["自","済ます"],"済ます":["他","済む"],"冷える":["自","冷やす"],"冷やす":["他","冷える"],"増える":["自","増やす"],"増やす":["他","増える"],"燃える":["自","燃やす"],"燃やす":["他","燃える"],"生える":["自","生やす"],"生やす":["他","生える"],"伸びる":["自","伸ばす"],"伸ばす":["他","伸びる"],"生きる":["自","生かす"],"生かす":["他","生きる"],"濡れる":["自","濡らす"],"濡らす":["他","濡れる"],"焦げる":["自","焦がす"],"焦がす":["他","焦げる"],"流れる":["自","流す"],"流す":["他","流れる"],"溶ける":["自","溶かす"],"溶かす":["他","溶ける"],"逃げる":["自","逃がす"],"逃がす":["他","逃げる"],"負ける":["自","負かす"],"負かす":["他","負ける"],"冷める":["自","冷ます"],"冷ます":["他","冷める"],"覚める":["自","覚ます"],"覚ます":["他","覚める"],"慣れる":["自","慣らす"],"慣らす":["他","慣れる"],"遅れる":["自","遅らす"],"遅らす":["他","遅れる"],"寝る":["自","寝かす"],"寝かす":["他","寝る"],"出る":["自","出す"],"出す":["他","出る"],"消える":["自","消す"],"消す":["他","消える"],"隠れる":["自","隠す"],"隠す":["他","隠れる"],"汚れる":["自","汚す"],"汚す":["他","汚れる"],"倒れる":["自","倒す"],"倒す":["他","倒れる"],"壊れる":["自","壊す"],"壊す":["他","壊れる"],"離れる":["自","離す"],"離す":["他","離れる"],"外れる":["自","外す"],"外す":["他","外れる"],"崩れる":["自","崩す"],"崩す":["他","崩れる"],"落ちる":["自","落とす"],"落とす":["他","落ちる"],"起きる":["自","起こす"],"降りる":["自","降ろす"],"降ろす":["他","降りる"],"下りる":["自","下ろす"],"下ろす":["他","下りる"],"滅びる":["自","滅ぼす"],"滅ぼす":["他","滅びる"],"過ぎる":["自","過ごす"],"過ごす":["他","過ぎる"],"開く":["自","開ける"],"開ける":["他","開く"],"空く":["自","空ける"],"空ける":["他","空く"],"付く":["自","付ける"],"付ける":["他","付く"],"続く":["自","続ける"],"続ける":["他","続く"],"届く":["自","届ける"],"届ける":["他","届く"],"向く":["自","向ける"],"向ける":["他","向く"],"近づく":["自","近づける"],"近づける":["他","近づく"],"片付く":["自","片付ける"],"片付ける":["他","片付く"],"立つ":["自","立てる"],"立てる":["他","立つ"],"建つ":["自","建てる"],"建てる":["他","建つ"],"育つ":["自","育てる"],"育てる":["他","育つ"],"進む":["自","進める"],"進める":["他","進む"],"沈む":["自","沈める"],"沈める":["他","沈む"],"縮む":["自","縮める"],"縮める":["他","縮む"],"緩む":["自","緩める"],"緩める":["他","緩む"],"痛む":["自","痛める"],"痛める":["他","痛む"],"並ぶ":["自","並べる"],"並べる":["他","並ぶ"],"浮かぶ":["自","浮かべる"],"浮かべる":["他","浮かぶ"],"揃う":["自","揃える"],"揃える":["他","揃う"],"入る":["自","入れる"],"入れる":["他","入る"],"割れる":["自","割る"],"割る":["他","割れる"],"切れる":["自","切る"],"切る":["他","切れる"],"折れる":["自","折る"],"折る":["他","折れる"],"破れる":["自","破る"],"破る":["他","破れる"],"取れる":["自","取る"],"取る":["他","取れる"],"売れる":["自","売る"],"売る":["他","売れる"],"焼ける":["自","焼く"],"焼く":["他","焼ける"],"炊ける":["自","炊く"],"炊く":["他","炊ける"],"抜ける":["自","抜く"],"抜く":["他","抜ける"],"解ける":["自","解く"],"解く":["他","解ける"],"砕ける":["自","砕く"],"砕く":["他","砕ける"],"裂ける":["自","裂く"],"裂く":["他","裂ける"],"欠ける":["自","欠く"],"欠く":["他","欠ける"],"剥ける":["自","剥く"],"剥く":["他","剥ける"],"剥げる":["自","剥ぐ"],"剥ぐ":["他","剥げる"],"擦れる":["自","擦る"],"擦る":["他","擦れる"],"千切れる":["自","千切る"],"千切る":["他","千切れる"],"捲れる":["自","捲る"],"捲る":["他","捲れる"],"破ける":["自","破く"],"破く":["他","破ける"],"乗る":["自","乗せる"],"乗せる":["他","乗る"],"載る":["自","載せる"],"載せる":["他","載る"],"寄る":["自","寄せる"],"寄せる":["他","寄る"],"合う":["自","合わせる"],"合わせる":["他","合う"],"似る":["自","似せる"],"似せる":["他","似る"],"降る":["自","降らす"],"降らす":["他","降る"],"積もる":["自","積む"],"積む":["他","積もる"],"揺れる":["自","揺らす"],"揺らす":["他","揺れる"],"晴れる":["自","晴らす"],"晴らす":["他","晴れる"],"溢れる":["自","溢す"],"溢す":["他","溢れる"],"蒸れる":["自","蒸す"],"蒸す":["他","蒸れる"],"澄む":["自","澄ます"],"澄ます":["他","澄む"],"跳ぶ":["自","跳ばす"],"跳ばす":["他","跳ぶ"],"ぶつかる":["自","ぶつける"],"ぶつける":["他","ぶつかる"]};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const PARTS={1:"Part 1　活用 (conjugation)",2:"Part 2　受身形 (passive)",3:"Part 3　自動詞・他動詞 (intransitive / transitive)"};
+const link=(id,cat,t)=>`<a href="#${id}"><span class="c">${esc(cat)}</span>${esc(t)}</a>`;
+const secLink=s=>link(s.id,s.cat,s.t.split("──")[0].split("（")[0].trim());
+
+/* ---------- 讲解 ---------- */
+/* 表格・例句里的 ｛…｝ ＝ 与辞書形不同的部分，按列头或行头的形着色（仮定 kt・可能 kn・受身 uk・使役 sk・使役受身 su），
+   没有形的用 s.hk（节的默认色）或 hk（茶色） */
+const FKEY=x=>{const s=String(x).replace(/^[あいうえお]段[^：]*：/,"");return /^使役受身/.test(s)?"su":/^受身/.test(s)?"uk":/^使役/.test(s)?"sk":/^可能/.test(s)?"kn":/^仮定/.test(s)?"kt":null};
+const mk=(s,key)=>esc(s).replace(/｛(.+?)｝/g,`<span class="f ${key}">$1</span>`);
+function section(s){const hd=s.tb[0],dk=s.hk||"hk";return `
+<section id="${s.id}">
+  <span class="cat">${esc(s.cat)}</span>
+  <h2><span class="ja" lang="ja">${esc(s.t)}</span></h2>
+  <p class="lead">${esc(s.lead)}</p>
+  ${s.wide?'<div class="tw">':""}<table><thead><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${s.tb.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td${j===0?' class="ja" lang="ja"':""}>${mk(c,FKEY(hd[j])||FKEY(r[0])||dk)}</td>`).join("")}</tr>`).join("")}</tbody></table>${s.wide?"</div>":""}
+  <div class="ex">${s.ex.map(([ok,ja,zh])=>`<div class="e ${ok?"o":"x"}"><div class="m">${ok?"○":"×"}</div><div><div class="s ja" lang="ja">${mk(ja,dk)}</div><div class="n">${esc(zh)}</div></div></div>`).join("")}</div>
+  <div class="tip"><b>Remember　</b>${esc(s.tip)}</div>
+</section>`}
+
+/* ---------- 活用表 ---------- */
+/* 読み → ローマ字，辞書形旁边标出词干末尾：五段 ka<b>k</b>-u（辅音结尾），一段 tab<b>e</b>-ru（元音结尾） */
+const RK={あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo"};
+function romaji(h){let o="";for(let i=0;i<h.length;i++){const c=h[i],d=h[i+1];if(c==="っ"){const nx=RK[h.slice(i+1,i+3)]||RK[d]||"";o+=nx[0]||"";continue}if(d&&RK[c+d]){o+=RK[c+d];i++;continue}o+=RK[c]||c}return o}
+const STEM_C={う:"w",く:"k",ぐ:"g",す:"s",つ:"t",ぬ:"n",ぶ:"b",む:"m",る:"r"};
+function romStem(yomi,cls){const y=yomi.replace(/（.*/,"");if(cls==="五段"){const c=STEM_C[y.slice(-1)];return c?romaji(y.slice(0,-1))+"<b>"+c+"</b>-u":""}if(cls==="一段"){const b=romaji(y.slice(0,-1));return b?b.slice(0,-1)+"<b>"+b.slice(-1)+"</b>-ru":""}return ""}
+
+const KCLS={"五段":"g5","一段":"g1","特殊":"gs"},KORD={"五段":0,"一段":1,"特殊":2}; // within a group: 五段 → 一段 → 特殊; 五段 rows shaded
+const VGROUPS=[...new Set(VERBS.map(r=>r[11]))];
+/* 活用表按段排：辞書形（う段）｜あ段：ない・受身・使役｜い段：ます｜え段：命令・可能｜お段：意志。
+   未然形・連用形不单列（它们不是能独立使用的词），ない形・ます形・意志形由数据里的未然形／連用形推出；每格与辞書形不同的部分着色 */
+const OROW={か:"こ",が:"ご",さ:"そ",た:"と",な:"の",ば:"ぼ",ま:"も",ら:"ろ",わ:"お"};
+const suf=(s,x)=>!s||s==="—"?"—":s.includes("（")?s.replace(/^(.*?)（(.*?)）$/,`$1${x}（$2${x}）`):s+x;
+function derive(r){const k=r[0],nai=k==="ある"?"ない":suf(r[3],"ない"),masu=suf(r[4],"ます");let ishi;
+  if(k==="ある")ishi="—";else if(k==="来る")ishi="来よう（こよう）";else if(r[2]!=="五段")ishi=r[4]+"よう";
+  else{const m=r[3],l=m[m.length-1];ishi=OROW[l]?m.slice(0,-1)+OROW[l]+"う":"—"}
+  const te=teForm(r),tf=x=>x.endsWith("て")?x.slice(0,-1)+"た":x.endsWith("で")?x.slice(0,-1)+"だ":x,ta=te==="—"?te:te.replace(/^(.*?)（(.*?)）$/,(m,a,b)=>tf(a)+"（"+tf(b)+"）").replace(/^([^（]*)$/,(m,a)=>tf(a));
+  return{nai,masu,ishi,te,ta}}
+// て形＝連用形＋て，五段按連用形末尾的假名走音便（行く 例外）；一段・特殊直接＋て
+function teForm(r){const ren=r[4];if(!ren||ren==="—")return "—";const conv=s=>{if(r[2]!=="五段")return s+"て";const last=s.slice(-1),b=s.slice(0,-1);if(r[0]==="行く")return b+"って";return last==="き"?b+"いて":last==="ぎ"?b+"いで":last==="し"?s+"て":"ちいり".includes(last)?b+"って":"にびみ".includes(last)?b+"んで":s+"て"};const m=ren.match(/^(.*?)（(.*?)）$/);return m?`${conv(m[1])}（${conv(m[2])}）`:conv(ren)}
+// 严格按 あ・い・う・え・お 排：辞書形（う段）放在 い段 和 え段 之间
+// 第三个元素 true＝该列是一个段的第一列，画分隔线
+// ます形不单列：連用形＋ます 是標準的連用用法
+const VC1=[[(r,d)=>d.nai,"hk",1],[r=>r[8],"uk"],[r=>r[7],"sk"],[(r,d)=>d.masu,"hk",1],[(r,d)=>d.te,"hk"],[(r,d)=>d.ta,"hk"]],VC2=[[r=>r[6],"hk",1],[r=>r[9],r=>r[9]===r[8]?"uk":"kn"],[(r,d)=>d.ishi,"hk",1]]; // same colour when potential and passive coincide (一段・来る), so they read as one form
+const vcell=(base,r,d)=>([g,c,gs])=>`<td class="ja${gs?" gs":""}" lang="ja">${fcell(base,g(r,d),typeof c==="function"?c(r):c)}</td>`;
+const VHEAD=`<thead><tr><th rowspan="3">類</th><th colspan="3" class="gs">あ段</th><th colspan="3" class="gs">い段</th><th class="gs">う段</th><th colspan="2" class="gs">え段</th><th class="gs">お段</th><th rowspan="3" class="gs">備考</th></tr>
+<tr><th rowspan="2" class="gs">ない</th><th rowspan="2">受身</th><th rowspan="2">使役</th><th colspan="3" class="gs grp">連用形</th><th rowspan="2" class="gs">辞書形</th><th rowspan="2" class="gs">命令</th><th rowspan="2">可能</th><th rowspan="2" class="gs">意志</th></tr>
+<tr><th class="gs">ます形</th><th>て形<small class="dan">（で）</small></th><th>た形<small class="dan">（だ）</small></th></tr></thead>`;
+const VLEGEND=`<ol class="legend lg">
+<li><b>Columns follow the rows (段)</b>: あ段 = ない・受身・使役, い段 = 連用形 (ます形・て形・た形), う段 = 辞書形, え段 = 命令・可能, お段 = 意志. Ichidan verbs have no rows: always drop る and add the suffix.</li>
+<li><b>"Half words" without a column</b>: 未然形 (= ない形 minus ない), 仮定形 (= え段 + ば: 書けば・食べれば), and the 連用形 itself (= ます形 minus ます). They are all bases and can be read off the matching column. The three finished forms of the 連用形 — ます形・て形・た形 — sit under い段; the godan て形 goes through a sound change (行き→行って), and た形 = て→た. There is no "で-form / だ-form": the suffix itself is て／た, and only becomes で／だ when the い・ん of the ぐ・む・ぶ・ぬ sound changes voices it — if the て形 has で, the た形 has だ (泳いで→泳いだ, 読んで→読んだ). 使役受身 = 使役 + られる (書かせられる, contracted in colloquial godan to 書かされる) has no column either; た形 + ら・り gives たら・たり.</li>
+<li><b>The 連用形 also takes</b>: たい・ながら・やすい／にくい・そうだ・すぎる・に行く・なさい・方; 中止法 〜し、; keigo お + 連用形 + する／ください; and works as a noun by itself (支払い・申し込み). See 「連用形の用法」.</li>
+<li><b>Colour</b> = the part that differs from the 辞書形: <span class="f kn">可能形</span>・<span class="f uk">受身形</span>・<span class="f sk">使役形</span>・<span class="f hk">other</span>. When the potential and passive have the same form they share a colour: 食べ<span class="f uk">られる</span>／食べ<span class="f uk">られる</span> (particles and context decide the meaning).</li>
+<li><b>Romaji</b> (right of the reading) marks the end of the stem: godan ka<b class="rmb">k</b>-u ends in a consonant, ichidan tab<b class="rmb">e</b>-ru in a vowel; the suffix attaches after the hyphen.</li>
+<li><i class="sw"></i><b>Shaded rows</b> = godan (change rows); unshaded = ichidan (drop る) and irregular; godan come first in each group. <span class="jt ji">自</span><span class="jt ta">他</span> next to 類 = the verb has an intransitive / transitive partner, shown after ⇄ in 備考 (from the <a href="/v/jita/map.html" target="_top">自他動詞マップ</a> and the 自他 table below).</li>
+</ol>`;
+function fcell(base,s,cls){if(!s||s==="—")return hl(s||"");let i=0;while(i<s.length&&i<base.length&&s[i]===base[i])i++;return (hl(s.slice(0,i))+(i<s.length?`<span class="f ${cls}">${hl(s.slice(i))}</span>`:"")).replace(/（([^）]+)）/g,'<small class="rd">$1</small>')} // readings in brackets go on their own small line so irregular verbs don't widen the column
+function verbsSection(){return `
+<section id="katsuyo-hyo">
+  <span class="cat">活用表</span>
+  <h2><span class="ja" lang="ja">五段十形 ── 動詞活用表（${VERBS.length} 語・${VGROUPS.length} 組）</span></h2>
+  <ol class="lead memo">
+    <li><b>First decide the class</b>: godan or ichidan (not る → godan; a・u・o + る → godan; i・e in the okurigana → ichidan; one-mora kanji + る: memorize the nine ichidan).</li>
+    <li><b>五段</b> = change the row of the ending, then add the suffix: あ段 + ない・れる・せる, い段 + ます・て, え段 = imperative / + ば / + る (potential), お段 + う (volitional).</li>
+    <li><b>一段</b> = drop る and attach directly: ない・ます・て・れば・ろ・よう・られる (potential = passive)・させる.</li>
+    <li><b>て形</b>: godan verbs go through a sound change: く→いて, ぐ→いで, う・つ・る→って, む・ぶ・ぬ→んで, す→して; 行く→行って. た形 = て→た, で→だ.</li>
+    <li><b>特殊</b>: only する・来る; four exceptions: ある→ない, くれる→くれ, 行く→行って, 問う→問うて.</li>
+  </ol>
+  <p class="lead">${VGROUPS.length} groups by meaning; columns follow the rows あ・い・う・え・お. How to read the table: the six notes below the filters.</p>
+  <div class="filters"><div class="chips" id="vf">${["All","五段","一段","特殊"].map(k=>`<button data-k="${k}" aria-pressed="${k==="All"}">${k}</button>`).join("")}</div>
+  <input id="vq" type="search" placeholder="Search: dictionary form, reading, conjugated form (e.g. られる)" aria-label="Search the conjugation table"><span class="cnt" id="vcnt"></span></div>
+  ${VLEGEND}
+  <div class="vgnav" id="vgnav">${VGROUPS.map((g,i)=>`<a href="#vg-${i}">${esc(g)}</a>`).join("")}</div>
+  <div id="vt"></div>
+</section>`}
+let vk="All",vq="";
+function hl(s){if(!vq)return esc(s);const i=s.indexOf(vq);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+vq.length))+"</mark>"+esc(s.slice(i+vq.length))}
+const vrow=(r,cb)=>{const base=r[0].split("（")[0],d=derive(r);return `<tr class="${KCLS[r[2]]}${cb?" cb":""}">
+    <td><span class="k ${KCLS[r[2]]}">${r[2]}</span>${JITA[base]?`<span class="jt ${JITA[base][0]==="自"?"ji":"ta"}" title="${JITA[base][0]==="自"?"Intransitive; transitive partner:":"Transitive; intransitive partner:"} ${esc(JITA[base][1])}">${JITA[base][0]}</span>`:""}</td>
+    ${VC1.map(vcell(base,r,d)).join("")}
+    <td class="ja hw gs" lang="ja">${hl(r[0].split("（")[0])}${r[0].includes("（")?`<span class="yomi">${hl(r[0].slice(r[0].indexOf("（")+1,-1))}</span>`:""}<span class="yomi">${hl(r[1])}${(rm=>rm?`<i class="rm">${rm}</i>`:"")(romStem(r[1],r[2]))}</span>${r[13]?`<span class="yomi imi">${hl(r[13])}${r[14]?" · "+hl(r[14]):""}</span>`:""}</td>
+    ${VC2.map(vcell(base,r,d)).join("")}
+    <td class="note gs">${JITA[base]?`<span class="jtp">⇄ ${esc(JITA[base][1])}</span>`:""}${hl(r[10])}</td></tr>`};
+function renderVerbs(){
+  const rows=VERBS.filter(r=>(vk==="All"||r[2]===vk)&&(!vq||[...r.slice(0,11),r[13]||"",(r[14]||"").toLowerCase(),...Object.values(derive(r))].some(c=>c.includes(vq.toLowerCase()))));
+  document.getElementById("vt").innerHTML=VGROUPS.map((g,i)=>{let rs=rows.filter(r=>r[11]===g);if(!rs.length)return "";
+    rs=rs.map((r,k)=>[r,k]).sort((a,b)=>(KORD[a[0][2]]-KORD[b[0][2]])||(a[1]-b[1])).map(x=>x[0]);
+    return `<h3 class="vg" id="vg-${i}"><span class="ja" lang="ja">${esc(g)}</span><small>${rs.length} 語</small></h3><div class="tw"><table>${VHEAD}<tbody>${rs.map((r,i)=>vrow(r,i>0&&rs[i-1][2]!==r[2])).join("")}</tbody></table></div>`}).join("")
+    ||`<p style="color:var(--sub)">No matching verbs</p>`;
+  document.getElementById("vcnt").textContent=`${rows.length} / ${VERBS.length}`;
+  unifyCols();
+}
+/* 七张组表共用一套列宽：按各列内容的最大需要定前 10 列，備考吃掉剩余 */
+function unifyCols(){const ts=[...document.querySelectorAll("#vt table")];if(!ts.length)return;const N=12,w=Array(N).fill(0);
+  ts.forEach(t=>{t.style.tableLayout="auto";t.style.width="max-content";t.querySelectorAll("colgroup").forEach(c=>c.remove());t.querySelector("thead").style.display="none"}); // measure without the header so its third-row notes can wrap
+  ts.forEach(t=>{const tr=t.querySelector("tbody tr");if(tr)[...tr.children].forEach((td,i)=>{w[i]=Math.max(w[i],td.getBoundingClientRect().width)})});
+  w[7]=Math.min(w[7],110); // cap the 辞書形 column (8th): the gloss line may wrap so it doesn't squeeze 備考
+  ts.forEach(t=>{t.querySelector("thead").style.display="";const cg=document.createElement("colgroup");for(let i=0;i<N;i++){const c=document.createElement("col");if(i<N-1)c.style.width=Math.ceil(w[i])+"px";cg.appendChild(c)}t.insertBefore(cg,t.firstChild);t.style.tableLayout="fixed";
+    const need=w.slice(0,N-1).reduce((x,y)=>x+y,0)+120,box=t.parentElement.clientWidth;t.style.width=need>box?Math.ceil(need)+"px":"100%"})} // 備考 at least 120px; scroll sideways on narrow windows rather than wrap 備考 per character
+
+/* ---------- 自他表 ---------- */
+const TY={"対":["t1","lexical pair"],"使":["t2","causative stands in"],"受":["t3","passive stands in"],"類":["t4","similar, used differently"]};
+function pairsSection(){return `
+<section id="jita-hyo">
+  <span class="cat">自他表</span>
+  <h2><span class="ja" lang="ja">自動詞・他動詞 対応表（46 組）</span></h2>
+  <p class="lead">Listed in three categories — nature, emotion, action — and by frequency. 「型」 tells you what the right column is: a true transitive verb, the causative used when there is no transitive verb, the passive used when there is no intransitive verb, or a pair with similar meaning but different usage.</p>
+  <div class="filters"><div class="chips" id="pf">${["All","Nature","Emotion","Action"].map(k=>`<button data-k="${k}" aria-pressed="${k==="All"}">${k}</button>`).join("")}</div>
+  <div class="chips" id="pt">${["All","対","使","受","類"].map(k=>`<button data-k="${k}" aria-pressed="${k==="All"}">${k==="All"?"All types":k}</button>`).join("")}</div><span class="cnt" id="pcnt"></span></div>
+  <div class="legend">${Object.entries(TY).map(([k,[c,n]])=>`<span class="ty ${c}">${k}</span>${n}　`).join("")}</div>
+  <div class="tw"><table id="pt-table"><thead><tr><th>自動詞</th><th>他動詞 (right column)</th><th>分類</th><th>頻度</th><th>型</th><th>備考</th></tr></thead><tbody></tbody></table></div>
+</section>`}
+let pk="All",pty="All";
+function renderPairs(){
+  const rows=PAIRS.filter(r=>(pk==="All"||r[4]===pk)&&(pty==="All"||r[6]===pty));
+  document.querySelector("#pt-table tbody").innerHTML=rows.map(r=>`<tr>
+    <td class="ja" lang="ja">${esc(r[0])}<span class="yomi">${esc(r[1])}</span></td>
+    <td class="ja" lang="ja">${esc(r[2])}<span class="yomi">${esc(r[3])}</span></td>
+    <td>${esc(r[4])}</td><td>${esc(r[5])}</td>
+    <td><span class="ty ${TY[r[6]][0]}">${r[6]}</span></td>
+    <td class="note">${esc(r[7])}</td></tr>`).join("");
+  document.getElementById("pcnt").textContent=`${rows.length} / ${PAIRS.length}`;
+}
+
+/* ---------- 组装 ---------- */
+const navParts=[[1,[]],[2,[]],[3,[link("jita-hyo","表","自他対応表（46組）")]]];
+SEC.forEach(s=>{navParts.find(p=>p[0]===s.p)[1].push(secLink(s));if(s.id==="keimei")navParts[0][1].push(link("katsuyo-hyo","表",`五段十形 活用表（${VERBS.length}語）`))}); // the conjugation table follows 「形の名前の整理」, before the conjugation rules
+document.getElementById("nav").innerHTML=navParts.map(([p,ls])=>`<p class="nt">${PARTS[p]}</p>`+ls.join("")).join("");
+let html="",lastP=0;
+SEC.forEach(s=>{
+  if(s.p!==lastP){html+=`<div class="partbar">${PARTS[s.p]}</div>`;if(s.p===3)html+=pairsSection();lastP=s.p}
+  html+=section(s);if(s.id==="keimei")html+=verbsSection();
+});
+document.getElementById("main").innerHTML=html;
+document.getElementById("fcount").textContent=`Conjugation table: ${VERBS.length} verbs (${VGROUPS.length} groups) · 自他: ${PAIRS.length} pairs · Lessons: ${SEC.length}`;
+renderVerbs();renderPairs();
+document.getElementById("vf").onclick=e=>{const b=e.target.closest("button");if(!b)return;vk=b.dataset.k;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderVerbs()};
+document.getElementById("vq").oninput=e=>{vq=e.target.value.trim();renderVerbs()};
+document.getElementById("pf").onclick=e=>{const b=e.target.closest("button");if(!b)return;pk=b.dataset.k;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderPairs()};
+document.getElementById("pt").onclick=e=>{const b=e.target.closest("button");if(!b)return;pty=b.dataset.k;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderPairs()};
+/* 站内搜索的深链接 ?q= ：预填活用表检索 */
+try{const q=new URLSearchParams(location.search).get("q");if(q){const el=document.getElementById("vq");el.value=q;vq=q.trim();renderVerbs();if(VERBS.some(r=>r.slice(0,11).some(c=>c.includes(vq))))document.getElementById("katsuyo-hyo").scrollIntoView()}}catch(e){}
+
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-70px 0px -70% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>600));
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>

@@ -12,15 +12,16 @@
 <style>body{overflow:hidden}body.md{overflow:auto}</style>
 </head>
 <body data-nofoot="1">
-<div class="vbar" id="vbar"><span class="path">加载中…</span></div>
+<div class="vbar" id="vbar"><span class="path" data-i18n>加载中…</span></div>
 <div id="stage"></div>
 
+<script src="/assets/i18n.js"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/nav.js"></script>
 <script src="/assets/wizard.js"></script>
 <script>
 (async function () {
-  const { esc } = JP;
+  const { esc, t: tr } = JP;
   const m = location.pathname.match(/^\/v\/([^/]+)\/([^/]+)/);
   const slug = decodeURIComponent(m?.[1] || ''), file = decodeURIComponent(m?.[2] || '');
   // forwarded from a search result: q = what to find, plus the page's own jump (n=42)
@@ -29,31 +30,31 @@
   const extra = [...params.entries()].filter(([k]) => k !== 'q' && /^[a-z][a-z0-9_]{0,15}$/i.test(k));
   const bar = document.getElementById('vbar'), stage = document.getElementById('stage');
   let data;
-  try { data = await JP.load(); } catch (e) { bar.innerHTML = `<span class="path">加载失败：${esc(e.message)}</span>`; return; }
+  try { data = await JP.load(); } catch (e) { bar.innerHTML = `<span class="path">${tr('加载失败：{e}', { e: esc(e.message) })}</span>`; return; }
   const t = data.topics.find((x) => x.slug === slug);
   const it = t?.items.find((i) => i.file === file);
-  if (!it) { bar.innerHTML = `<span class="path">未找到内容 · <a href="/">返回首页</a></span>`; return; }
-  document.title = `${it.title} | ${t.title} | 日语学习`;
+  if (!it) { bar.innerHTML = `<span class="path">${tr('未找到内容')} · <a href="/">${tr('返回首页')}</a></span>`; return; }
+  document.title = `${it.title} | ${t.title} | ${tr('日语学习')}`;
 
   const idx = t.items.indexOf(it);
   const sib = (d) => t.items[idx + d];
   const keep = (f) => `/v/${esc(t.slug)}/${esc(f)}${q ? '?q=' + encodeURIComponent(q) : ''}`;
   bar.innerHTML = `
-    <span class="path"><a href="/t/${esc(t.slug)}">${esc(t.title)}</a> › <b>${esc(it.title)}</b> <span class="chip ${it.type}">${it.type === 'test' ? '测试' : '资料'}</span></span>
-    ${q ? `<span class="chip new" title="来自搜索">找：${esc(q)}</span><a class="btn sm" href="/s?q=${encodeURIComponent(q)}">返回结果</a>` : ''}
+    <span class="path"><a href="/t/${esc(t.slug)}">${esc(t.title)}</a> › <b>${esc(it.title)}</b> <span class="chip ${it.type}">${it.type === 'test' ? tr('测试') : tr('资料')}</span></span>
+    ${q ? `<span class="chip new" title="${tr('来自搜索')}">${tr('找：{q}', { q: esc(q) })}</span><a class="btn sm" href="/s?q=${encodeURIComponent(q)}">${tr('返回结果')}</a>` : ''}
     ${sib(-1) ? `<a class="btn sm" href="${keep(sib(-1).file)}" title="${esc(sib(-1).title)}">‹</a>` : ''}
     ${sib(1) ? `<a class="btn sm" href="${keep(sib(1).file)}" title="${esc(sib(1).title)}">›</a>` : ''}
-    <a class="btn sm" href="${esc(it.url)}" target="_blank" rel="noopener">新窗口打开 ↗</a>`;
+    <a class="btn sm" href="${esc(it.url)}" target="_blank" rel="noopener">${tr('新窗口打开 ↗')}</a>`;
 
   if (it.kind === 'md') {
     document.body.classList.add('md');
-    const art = document.createElement('article'); art.className = 'vmd'; art.textContent = '加载中…'; stage.append(art);
+    const art = document.createElement('article'); art.className = 'vmd'; art.textContent = tr('加载中…'); stage.append(art);
     try {
       const [txt] = await Promise.all([fetch(it.url).then((r) => r.text()), import('https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js').then((mod) => { window.marked = mod.marked; })]);
       art.innerHTML = window.marked.parse(txt);
       art.querySelectorAll('script').forEach((s) => s.remove());
       if (q) highlight(art, q);
-    } catch (e) { art.textContent = '无法渲染：' + e.message; }
+    } catch (e) { art.textContent = tr('无法渲染：{e}', { e: e.message }); }
   } else {
     // the content page reads ?q= (and its own jump, e.g. n=42) and finds it itself
     const qs = new URLSearchParams(extra);
@@ -79,7 +80,7 @@
         if (n) return true;
         if (++tries >= 3) {
           const chip = bar.querySelector('.chip.new');
-          if (chip) { chip.textContent = `找：${q}（本页请手动查找）`; chip.title = '该页面由脚本渲染，无法自动定位'; }
+          if (chip) { chip.textContent = tr('找：{q}（本页请手动查找）', { q }); chip.title = tr('该页面由脚本渲染，无法自动定位'); }
           return true;
         }
         return false;

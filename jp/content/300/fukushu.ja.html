@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本語 文型・語彙 復習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2EF;--card:#FBFCFA;--ink:#1C2A30;--sub:#5B6B70;--rule:#CFD8D3;
+  --ai:#27466F;--ai-soft:#DCE5F0;--shu:#C23B2A;--shu-soft:#F6DED9;--midori:#2C7652;--midori-soft:#D9ECE1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C}}
+:root[data-theme="dark"]{--paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:15px;line-height:1.65}
+[lang=ja],.ja{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 64px;display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start}
+.hero{grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:4px}
+h1{margin:0;font-size:30px;letter-spacing:.02em}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;max-width:62ch}
+.hero .lk{margin-top:12px;font-size:13px}
+.hero a{color:var(--ai)}
+nav{position:sticky;top:12px;font-size:13px}
+nav .nt{font-size:12px;color:var(--sub);letter-spacing:.14em;margin:14px 0 8px;padding-left:9px;border-top:1px solid var(--rule);padding-top:12px}
+nav .nt:first-child{margin-top:0;border-top:0;padding-top:0}
+.partbar{grid-column:1/-1;font-size:13px;letter-spacing:.2em;color:var(--sub);margin:18px 0 -8px}
+nav a{display:block;padding:5px 9px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:2px solid transparent}
+nav a:hover{background:var(--ai-soft)}
+nav a.on{border-left-color:var(--ai);background:var(--ai-soft);color:var(--ai);font-weight:500}
+nav a .c{color:var(--sub);font-size:11px;margin-right:6px}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;margin-bottom:22px;scroll-margin-top:80px}
+.cat{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--card);background:var(--ai);padding:2px 9px;border-radius:999px;vertical-align:middle}
+h2{margin:10px 0 6px;font-size:23px;line-height:1.35}
+.lead{margin:0 0 16px;color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:14px}
+th{text-align:left;background:var(--ai-soft);color:var(--ai);padding:7px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif}
+.ex{display:grid;gap:10px}
+.e{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 12px;border-radius:8px;align-items:start}
+.e.o{background:var(--midori-soft)}.e.x{background:var(--shu-soft)}
+.e .m{font-size:17px;font-weight:700;line-height:1.3;text-align:center}
+.e.o .m{color:var(--midori)}.e.x .m{color:var(--shu)}
+.e .s{font-size:17px;line-height:1.55}
+.e .n{font-size:13px;color:var(--sub);margin-top:3px}.e .n.tr{margin-top:1px}[lang="zh-CN"]{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.gl{font-size:13px;color:var(--sub)}
+.tip{margin-top:16px;padding:11px 14px;border-left:3px solid var(--ai);background:var(--ai-soft);border-radius:0 6px 6px 0;font-size:14px}
+.tip b{color:var(--ai)}
+footer{grid-column:1/-1;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ai)}
+.top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;display:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top.show{display:block}
+@media (max-width:900px){
+  nav .nt{display:none!important}
+  .partbar{margin:10px 0 0}
+  .wrap{grid-template-columns:1fr;gap:16px;padding:20px 14px 56px}
+  nav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  nav .nt{display:none}
+  nav a{white-space:nowrap;border:1px solid var(--rule);border-left:1px solid var(--rule);border-radius:999px;padding:6px 13px}
+  nav a.on{border-color:var(--ai)}
+  nav a .c{display:none}
+  h1{font-size:24px}h2{font-size:20px}section{padding:18px 15px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  td:not(:first-child){white-space:normal;min-width:11em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>日本語 文型・語彙　復習ノート</h1>
+    <p>これまでに質問した表現をすべて分類・整理しました。第一部は接続・連結の働きを持つ文型 23 組、第二部は一般語彙 18 組です。各組は「比較表 → ○ × 例文 → ひと言で覚えるコツ」の構成で、×例文の多くは文法的には正しいものの、場面や論理が合わない言い方です。</p>
+    <p class="lk">練習問題：<a href="/v/300/jp-setsuzoku-quiz2.html" target="_top">日本語の接続表現 400問（オンラインテスト・第 3 セットが本ページの内容）</a>　|　<a href="/v/t260924-h8rz/benseki.html" target="_top">接続表現 紛らわしい表現の使い分け</a></p>
+  </div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <footer><span>第一部 文型 23 組・第二部 語彙 18 組・対照例文 120</span><span>株式会社JJconnect</span></footer>
+</div>
+<button class="top" id="top" aria-label="ページの先頭へ">↑</button>
+<script>
+const SEC=[
+// ========== 第一部 文型編 ==========
+{p:1,id:"gachi",cat:"傾向",t:"がち / 気味 / っぽい / だらけ",lead:"どれも「ある傾向を帯びる」ことを表すが、程度と接続が違う。",
+ tb:[["表現","接続","ニュアンス"],
+  ["～がち","ます形語幹・名詞","頻度が高い。マイナス寄り（休みがち、曇りがち）"],
+  ["～気味","ます形語幹・名詞","少しその感じがある（風邪気味、太り気味）"],
+  ["～っぽい","名詞・ます形語幹","性質として似ている、～しやすい（子どもっぽい、忘れっぽい）"],
+  ["～だらけ","名詞","～でいっぱい（間違いだらけ、泥だらけ）"]],
+ ex:[[1,"彼は最近休みがちだ。","","他最近经常请假。","He's often been absent lately."],
+   [1,"少し風邪気味なので、早めに失礼します。","風邪の引き始め。","有点感冒的样子，我先告辞了。","I think I'm coming down with a cold, so I'll leave early."],
+   [0,"少し風邪がちなので、早めに失礼します。","「がち」は長期的な傾向で、今の状態には使えない。","我经常感冒，先告辞了。","I tend to catch colds, so I'll leave early."],
+   [1,"この書類は間違いだらけだ。","","这份文件满是错误。","This document is full of mistakes."]],
+ tip:"長期の傾向は「がち」、今の兆しは「気味」、何かでいっぱいなら「だらけ」。"},
+
+{p:1,id:"hokanai",cat:"必然",t:"ほかない / しかない / ざるを得ない",lead:"どれも「こうするしかない」を表す。違いは文体と、不本意さを含むかどうか。",
+ tb:[["表現","文体","ニュアンス"],
+  ["～しかない","話し言葉・書き言葉の両方","最もよく使う「～するしかない」"],
+  ["～ほか(は)ない","書き言葉","同上。やや改まる"],
+  ["～よりほかない","書き言葉","ほかに方法がないことを強調"],
+  ["～ざるを得ない","硬い書き言葉","やむを得ず～する。はっきりした不本意さを含む"]],
+ ex:[[1,"条件が合わない以上、お断りするほかない。","書き言葉の「断るしかない」。","既然条件不符，只能拒绝。","Since the terms don't match, we have no choice but to decline."],
+   [1,"状況から見て、計画の見直しを認めざるを得ない。","不本意だが認めなければならない。","从情况来看，不得不承认计划需要重新审视。","Given the situation, we have to admit the plan needs revising."],
+   [1,"お断りせざるを得ません。","ビジネスメールでの改まった断り。","我们不得不拒绝。","We are compelled to decline."]],
+ tip:"顧客への断り状では「せざるを得ません」を使うと、「できません」より外部条件によるやむを得ない判断に聞こえる。"},
+
+{p:1,id:"okage",cat:"因果",t:"おかげで / せいで / ため / ばかりに",lead:"原因表現のプラス・マイナスの分担。使い間違えると責任転嫁や皮肉になる。",
+ tb:[["表現","評価","場面"],
+  ["おかげで","プラス","感謝（先生のおかげで合格できました）"],
+  ["せいで","マイナス","非難（渋滞のせいで遅れた）"],
+  ["ため(に)","中立","書き言葉、通知、報告"],
+  ["ばかりに","マイナス","小さなことで大きく失う＋後悔"]],
+ ex:[[1,"事故のため、電車が遅れております。","告知には中立の「ため」。","由于事故，电车晚点。","Trains are delayed due to an accident."],
+   [0,"弊社のシステム障害のせいで、ご迷惑をおかけしました。","自社の謝罪で「せいで」を使うとシステムのせいにしているように聞こえる。「システム障害により」に直す。","都怪本公司的系统故障，给您添麻烦了。","Because of our system failure, we caused you trouble."],
+   [1,"一言余計なことを言ったばかりに、信用を失った。","小さな原因→大きな結果。","就因为多说了一句，失去了信任。","Just because I said one word too many, I lost their trust."]],
+ tip:"外部の原因を示すなら中立の「により・ため」。自社の責任を認めるときは主体を明示する：「弊社の確認不足により」。"},
+
+{p:1,id:"kotonaru",cat:"決定",t:"ことにする / ことになる / ようにする / ようになる",lead:"「決定」と「変化」の四つの組み合わせ。ビジネスの通知での使い方が大きく違う。",
+ tb:[["表現","意味","主体"],
+  ["～ことにする",["自己决定","I decide"],"自分"],
+  ["～ことになる",["被决定・结果如此","It has been decided / it turned out so"],"外部（自分の関与をぼかすのにも使う）"],
+  ["～ようにする",["努力做到（习惯）","Make an effort to (habit)"],"自分"],
+  ["～ようになる",["变得能够・变成习惯","Come to be able to / become a habit"],"自然な変化"]],
+ ex:[[1,"転職することにしました。","自分で決めたこと。","我决定换工作了。","I've decided to change jobs."],
+   [1,"来月から値上げすることになりました。","顧客への通知で主体をぼかす。「することにしました」より柔らかい。","下个月起将涨价。","Prices will be going up from next month."],
+   [1,"毎朝走るようにしています。","習慣づけを続けている。","我坚持每天早上跑步。","I make a point of running every morning."],
+   [1,"日本語が話せるようになりました。","能力の自然な変化。","我会说日语了。","I've become able to speak Japanese."]],
+ tip:"悪い知らせは「ことになりました」、決意を述べるなら「ことにしました」。"},
+
+{p:1,id:"keishiki",cat:"形式名詞",t:"こと / もの / はず / わけ / ところ",lead:"形式名詞それ自体には実質的な意味がなく、後に何が来るかで文の性格が決まる。",
+ tb:[["形","用法"],
+  ["～こと","名詞化／規則を示す文末（遅刻しないこと。）"],
+  ["～ものだ","一般常識・感慨（学生は勉強するものだ）"],
+  ["～はずだ","根拠のある推断"],
+  ["～わけだ","結論を導く「道理で」"],
+  ["～ところだ","段階（これから行くところだ＝今から行く）"]],
+ ex:[[1,"会議には必ず出席すること。","規則・心得の文末形式。「してください」より硬い。","会议务必出席。","Attendance at the meeting is mandatory."],
+   [1,"渋滞していたのか。遅れるわけだ。","","原来堵车了啊。怪不得会迟到。","So there was a traffic jam. No wonder you were late."],
+   [1,"ちょうど今、出かけるところです。","まさに出かける直前。段階の表現。","我正要出门。","I'm just about to go out."]],
+ tip:"「わけ」には四つの形がある：わけだ（なるほど）／わけではない（～というのではない）／わけがない（ありえない）／わけにはいかない（～できない）。"},
+
+{p:1,id:"nomi",cat:"限定",t:"のみ / だけ / ばかり / など",lead:"限定と例示の文体差。公用文と話し言葉ではっきり分かれる。",
+ tb:[["表現","文体","意味"],
+  ["だけ","汎用",["只、仅","Only, just"]],
+  ["のみ","公用文・書き言葉",["同だけ（関係者のみ入場可）","Same as だけ (関係者のみ入場可)"]],
+  ["ばかり","話し言葉",["净是、光是（文句ばかり言う）","Nothing but (文句ばかり言う)"]],
+  ["など","汎用",["举例／轻视／委婉提议","Examples / belittling / softened suggestion"]]],
+ ex:[[1,"本日のみ有効。","掲示や券面には「のみ」。","仅限今日有效。","Valid today only."],
+   [1,"来週あたりなど、ご都合いかがでしょうか。","「など」で提案が押しつけがましくならない。","下周左右之类的，您看方便吗？","Would sometime next week suit you?"],
+   [1,"私などには務まりません。","謙遜の用法。","像我这样的人胜任不了。","Someone like me isn't up to it."]],
+ tip:"話し言葉の「なんか・なんて」は「など」のくだけた形。顧客には使わない。"},
+
+{p:1,id:"takiri",cat:"状態",t:"たきり / たまま / て以来",lead:"どれも動作の後の状態の継続を表すが、重点が違う。",
+ tb:[["表現","重点"],
+  ["～たきり","その後何も続きがない（残念さを含む）"],
+  ["～たまま","ある状態がそのまま変わらない（中立）"],
+  ["～て以来","～してから（単純な時間の起点）"],
+  ["～てからというもの","～してからずっと（感慨を伴う）"]],
+ ex:[[1,"彼とは去年会ったきりだ。","","和他去年见过之后就再没见过。","I haven't seen him since we met last year."],
+   [1,"電気をつけたまま寝てしまった。","状態が残っているだけで、残念さの含みはない。","开着灯就睡着了。","I fell asleep with the light on."],
+   [1,"引っ越してからというもの、通勤が楽になった。","","自从搬家以后，通勤变轻松了。","Ever since I moved, my commute has been easier."]],
+ tip:"「寝たきり」は固定した語（病気などで寝たままの状態）で、単に「寝た後」の意味ではない。"},
+
+{p:1,id:"kireru",cat:"可能",t:"きる・きれない / にくい・づらい・がたい",lead:"「やり終えられない」と「やりにくい」は別のこと。混同しない。",
+ tb:[["表現","意味"],
+  ["～きる",["彻底做完（読みきる、使いきる）","Do completely (読みきる, 使いきる)"]],
+  ["～きれない",["做不完、无法全部（数えきれない）","Can't finish, can't do it all (数えきれない)"]],
+  ["～にくい",["性质上难做，但努力可以（書きにくい）","Hard by nature, but possible with effort (書きにくい)"]],
+  ["～づらい",["心理或身体上痛苦（言いづらい）","Mentally or physically painful (言いづらい)"]],
+  ["～がたい",["书面，几乎不可能（信じがたい）","Written; next to impossible (信じがたい)"]]],
+ ex:[[1,"資料が多すぎて、一日では見きれなかった。","量が多くて見終わらない。","资料太多，一天看不完。","There were too many documents to get through in one day."],
+   [1,"この場所は見つけにくい。","性質上見つけるのが難しい。","这个地方很难找。","This place is hard to find."],
+   [1,"言いづらいのですが、納期の延長をお願いできますでしょうか。","言い出しにくいことの前置き。ビジネスでよく使う。","有点难以启齿，能否请您延长交货期？","This is awkward to ask, but could we extend the deadline?"]],
+ tip:"ビジネスでは「申し上げにくいのですが」が難しい話を切り出す前の定番の前置き。"},
+
+{p:1,id:"sumu",cat:"回避",t:"ないで済む / ずに済む / ないこともない",lead:"前の二つは「しなくてもよかった」、三つ目はあいまいな肯定。",
+ tb:[["表現","意味"],
+  ["～ないで済む",["不必做就解决了（庆幸）","Settled without having to do it (relief)"]],
+  ["～ずに済む",["同上，书面","Same, written"]],
+  ["～で済む",["用……就够了（電話で済む）","… is enough (電話で済む)"]],
+  ["～では済まない",["光那样可不行","That alone won't do"]],
+  ["～ないこともない",["也不是不……（消极的肯定）","It's not that I can't … (a reluctant yes)"]]],
+ ex:[[1,"早めに対処したので、大事にならずに済んだ。","大事に至らず、ほっとした。","因为及早处理，没有酿成大事。","Because we acted early, it didn't turn into a big problem."],
+   [1,"口頭の謝罪だけでは済まされない。","","光口头道歉解决不了。","A verbal apology alone won't settle this."],
+   [1,"検討できないこともありません。","検討は可能だが、期待しすぎないでほしい——交渉の言葉。","也不是不能考虑。","It's not that we can't consider it."]],
+ tip:"二重否定（ないこともない・ないものでもない）は、どれも言い切りたくないときに使う。"},
+
+{p:1,id:"kurainara",cat:"取捨",t:"ぐらいなら / よりむしろ / ならまだしも",lead:"取捨選択の表現。感情がはっきり出るので、ビジネスでは慎重に。",
+ tb:[["表現","ニュアンス"],
+  ["～ぐらいなら","～するくらいなら（前者がいやでたまらない）"],
+  ["～より(は)","単純な比較。中立"],
+  ["～よりむしろ","比べた上で後者を選ぶ。理性的"],
+  ["～ならまだしも","～ならまだ許せるが"]],
+ ex:[[1,"行列に並ぶぐらいなら、食べないほうがましだ。","「まし」は「どちらも良くないが、こちらのほうがまだ悪くない」。","与其排队，还不如不吃。","I'd rather not eat than stand in line."],
+   [1,"一度ならまだしも、三度も遅刻するとは。","","一次还说得过去，竟然迟到三次。","Once would be forgivable, but late three times!"],
+   [0,"この条件を飲むぐらいなら、断ったほうがましです。（取引先へのメール）","社内の議論ならよいが、相手に送ると挑発になる。","与其接受这个条件，还不如拒绝。","Rather than accept these terms, we'd sooner decline."]],
+ tip:"改まった形は「～くらいであれば」：「A案を選ぶくらいであれば、B案のほうが現実的かと存じます」。"},
+
+{p:1,id:"okashiku",cat:"可能性",t:"てもおかしくない / かねない / かねます",lead:"前の二つは「～かもしれない」、三つ目は意味がまったく逆。形が似ていて意味が反対。",
+ tb:[["表現","意味"],
+  ["～てもおかしくない",["即使发生也不奇怪＝可能性很高","It wouldn't be surprising if … = highly likely"]],
+  ["～かねない",["可能会（只用于坏事，带警告）","Could well … (bad things only; a warning)"]],
+  ["～かねます",["难以做到（郑重的委婉拒绝）","Cannot do (a polite, indirect refusal)"]],
+  ["～おそれがある",["有……之虞（书面，风险）","There is a risk of … (written, risk)"]]],
+ ex:[[1,"いつ地震が起きてもおかしくない。","条件がそろっていて、いつ起きてもおかしくない。","随时发生地震都不奇怪。","An earthquake could strike at any time."],
+   [1,"対策を講じなければ、同様の問題が再発しかねません。","相手への警告。","如果不采取对策，同样的问题可能会再次发生。","Without countermeasures, the same problem could well recur."],
+   [1,"ご要望にはお応えしかねます。","ご要望には応じられない——断り。","恕难满足您的要求。","We regret that we are unable to meet your request."],
+   [0,"ご要望にはお応えしかねません。","「（悪いことに）ご要望に応えてしまうかもしれない」という意味になる。重大な誤用。","（字面意思）可能会满足您的要求。","(Literally) We might end up meeting your request."]],
+ tip:"かねない＝～するおそれがある（悪いこと）／かねます＝できない。ビジネス日本語で最もよくある誤用の一つ。"},
+
+{p:1,id:"ue",cat:"接続",t:"うえに / うえで / うえは",lead:"同じ「うえ」でも後の助詞で意味が決まる。公用文での頻度が非常に高い。",
+ tb:[["形","意味","見分け方"],
+  ["～上に",["不但……而且（累加）","Not only … but also (adding)"],"に＝足し算"],
+  ["～た上で",["做完……之后再","After doing …, then"],"で＝順序"],
+  ["～する上で",["在……方面","In the area of …"],"で＝領域"],
+  ["～上は",["既然……就（决心）","Now that … (resolve)"],"は＝立場"]],
+ ex:[[1,"内容をご確認の上、ご署名ください。","契約書・申請書の定番の文型。","请确认内容后签字。","Please sign after confirming the contents."],
+   [1,"仕事をする上で大切なのは信頼だ。","仕事という領域において。","工作中最重要的是信任。","What matters in work is trust."],
+   [1,"引き受けた上は、最後までやり遂げます。","引き受けた以上は。","既然接下了，就会做到最后。","Now that I've taken it on, I'll see it through."],
+   [0,"ご確認の上に、ご署名ください。","助詞の誤り。「上に」は累加で、順序ではない。","请在确认之外再签字。","Please sign in addition to confirming."]],
+ tip:"ビジネス文書では「確認したあとで」を「ご確認の上」に格上げするだけで、改まり度がぐっと上がる。"},
+
+{p:1,id:"tabini",cat:"時間",t:"たびに / おきに / ぶりに / うちに",lead:"四つとも時間に付くが、表す関係はまったく違う。",
+ tb:[["表現","意味"],
+  ["～たびに",["每当……就（关注伴随现象）","Every time … (focus on what accompanies it)"]],
+  ["～おきに",["间隔（中间空出这段时间）","Interval (that much time left empty in between)"]],
+  ["～ぶりに",["时隔（久违，带感慨）","For the first time in … (long gap, reflective)"]],
+  ["～うちに",["趁着（状态还没变）","While … (before the state changes)"]],
+  ["～の都度",["每次（商务・公文）","Each time (business / official)"]]],
+ ex:[[1,"担当者が変わるたびに、説明をやり直す必要がある。","構造的な問題を指摘するときに効果的。","每次换负责人，都要重新说明。","Every time the person in charge changes, we have to explain it all again."],
+   [1,"3年ぶりに帰国した。","","时隔三年回国了。","I went home for the first time in three years."],
+   [1,"話しているうちに、仲良くなった。","継続する過程の中で、いつの間にか変化する。","聊着聊着就成了好朋友。","As we talked, we became friends."],
+   [1,"変更が生じた都度、ご連絡いたします。","ビジネスの「そのたびに」。","每次发生变更，都会与您联系。","We will contact you each time a change occurs."]],
+ tip:"「3日おきに」は4日に1回、「3日ごとに」は3日に1回。あいまいさを避けるため、業務文書では「3日間隔で」と書く。"},
+
+{p:1,id:"niyoru",cat:"根拠",t:"によると / によって / に基づいて / に応じて",lead:"どれも「～によって」と訳せるが、根拠の性質が違う。使い間違えると素人っぽく見える。",
+ tb:[["表現","性質"],
+  ["～によると","情報源（文末は伝聞にしなければならない）"],
+  ["～によって","原因・手段・～によって異なる・受身の動作主（多義）"],
+  ["～に基づいて","規則・法律・データに依拠（融通が利かない）"],
+  ["～に応じて","相手の状況に合わせて柔軟に調整"],
+  ["～に沿って","方針・意向の方向に従う"]],
+ ex:[[1,"天気予報によると、明日は雨だそうだ。","「によると」は「そうだ・とのことだ」と組み合わせる。","据天气预报说，明天会下雨。","According to the forecast, it will rain tomorrow."],
+   [0,"天気予報によると、明日は雨だ。","伝聞の文末がなく、不自然。","据天气预报，明天下雨。","According to the forecast, it will rain tomorrow."],
+   [1,"弊社規定に基づき、対応させていただきます。","規定どおりに対応する。語気が硬い。","我们将依据本公司规定处理。","We will handle this in accordance with our company regulations."],
+   [0,"ご要望に基づいて、柔軟に対応いたします。","「基づく」は規定どおり厳格に、という意味なので「柔軟に」と矛盾する。「に応じて」を使う。","我们将依据您的要求灵活处理。","We will respond flexibly, based on your requests."]],
+ tip:"柔軟さを見せたいなら「に応じて・に沿って」、線を引く・融通を断るなら「に基づき」。"},
+
+{p:1,id:"toshitemo",cat:"譲歩",t:"としても / にしても / としたら",lead:"「としても」は仮定の譲歩、「として」は立場。前に何が来るかで判断する。",
+ tb:[["表現","意味"],
+  ["～としても",["即使……也（明确是假设）","Even if … (clearly hypothetical)"]],
+  ["名詞＋としても",["作为……也（立场）","Also as … (position)"]],
+  ["～にしても",["即使……也（可接既成事实）","Even if … (can take an established fact)"]],
+  ["～としたら／とすれば",["假如……的话","If … were the case"]],
+  ["～たところで",["即使……也没用（后句必为否定或无益）","Even if …, it's no use (main clause is always negative or futile)"]]],
+ ex:[[1,"仮にその情報が正しいとしても、対応は変わりません。","いったん譲歩してから立場を貫く。","即使那个信息是正确的，处理方式也不会改变。","Even if that information were correct, our response would not change."],
+   [1,"会社としても、この件は看過できません。","立場の用法。","作为公司，这件事也不能置之不理。","As a company, too, we cannot overlook this matter."],
+   [1,"導入するとしても、段階的に進める必要があるかと存じます。","正面から反対せずに条件を付ける——日本式交渉のやわらかな抵抗。","即使要引进，我认为也需要分阶段推进。","Even if we introduce it, I believe it would need to be done in stages."],
+   [1,"今さら謝ったところで、信頼は戻らない。","","事到如今再道歉，信任也回不来了。","Apologizing now won't bring back their trust."]],
+ tip:"「仮に・たとえ・万が一」＋「としても」は決まった呼応。"},
+
+{p:1,id:"teoku",cat:"準備",t:"ておく / てある / ている",lead:"三つとも「状態」に関わる。違いは人の意図があるかどうか。",
+ tb:[["形","意味"],
+  ["～ておく",["事先做好、保持原样（有意图）","Do in advance, leave as is (intentional)"]],
+  ["～てある",["已被做好的状态（他动词＋てある，含人为痕迹）","A state someone has brought about (transitive verb + てある; shows human intent)"]],
+  ["～ている",["正在进行／状态持续（自动词时为单纯状态）","In progress / continuing state (with intransitive verbs, simply a state)"]],
+  ["～ておけばよかった",["早知道就该事先做（后悔）","I should have done it beforehand (regret)"]]],
+ ex:[[1,"関係部署には共有しておきました。","自分から準備しておく。職場での印象が良い。","已经事先和相关部门共享了。","I've already shared it with the departments concerned."],
+   [1,"窓が開けてある。","誰かがわざと開けておいた。","窗户（被人）开着。","The window has been left open."],
+   [1,"窓が開いている。","単なる状態で、意図は含まない。","窗户开着。","The window is open."],
+   [1,"もっと早く相談しておけばよかった。","後悔。","早点商量就好了。","I should have consulted you sooner."]],
+ tip:"話し言葉の縮約は「～とく／～とこう／～といて」だが、書き言葉と顧客には必ず元の形を使う。"},
+
+{p:1,id:"beki",cat:"義務",t:"べきだ / はずだ / なければならない / たほうがいい",lead:"主観的な主張から客観的な義務までの段階。目上に使うときは特に注意。",
+ tb:[["表現","性質","目上に使えるか"],
+  ["～べきだ","道義上そうすべき（主観的な主張）","✕ 失礼"],
+  ["～はずだ","道理からそうなる（客観的な推断）","○"],
+  ["～なければならない","規則が求める義務","△ 硬い"],
+  ["～たほうがいい","助言（最も柔らかい）","△"],
+  ["～が必要です","必要性を述べる（中立）","○ 最も安全"]],
+ ex:[[1,"検討すべき課題は三点ございます。","人ではなく事柄について述べているので安全。","应当讨论的课题有三点。","There are three issues that should be considered."],
+   [0,"部長はこの方針を見直すべきです。","目上に「べき」を使うのは重大な失礼。","部长应该重新审视这个方针。","You should reconsider this policy, sir."],
+   [1,"見直しが必要かと存じます。","同じ内容を、必要性を述べる形に変えたもの。","我认为有必要重新审视。","I believe a review is needed."],
+   [1,"彼はもう着いているはずだ。","約束に基づく推断で、主張ではない。","他应该已经到了。","He should have arrived by now."]],
+ tip:"「する」のべき形は「すべき」（文語形）で、正式な文章ではこちらが第一候補。契約書の「～すべきものとする」は強制的な義務。"},
+
+{p:1,id:"jyuju",cat:"授受",t:"てくれる / てあげる / てもらう",lead:"授受の補助動詞は恩恵の方向を表す。付けないと冷たく聞こえ、付け間違えると傲慢に聞こえる。",
+ tb:[["形","方向","敬語形"],
+  ["～てくれる","他人→自分","～てくださる"],
+  ["～てもらう","自分が人に頼んでしてもらう","～ていただく"],
+  ["～てあげる","自分→他人","～てさしあげる（それでも恩着せがましさが残る）"]],
+ ex:[[1,"友達が手伝ってくれて、助かった。","「友達が手伝った」より感謝の気持ちが加わる。","朋友帮了我，真是帮了大忙。","My friend helped me, which was a big help."],
+   [1,"部長に資料を見ていただきました。","目上に対する標準的な形。","请部长看了资料。","I had the department head look over the materials."],
+   [0,"部長、資料をお持ちしてあげます。","「てあげる」は恩着せがましく、目上には絶対に不可。「お持ちします」と言う。","部长，我给您拿资料来吧。","Sir, I'll bring the materials for you (as a favor)."],
+   [1,"ご確認いただけますでしょうか。","相手に何かを頼むときの最も安全な形。","能请您确认一下吗？","Could you please confirm?"]],
+ tip:"目上には「ていただく」、相手の好意を述べるなら「てくださる」、自分が相手のためにすることは謙譲語「お／ご～する」をそのまま使う。"},
+
+{p:1,id:"ganbo",cat:"願望",t:"たい / たがる / てほしい",lead:"願望表現には人称の制限がある。日本語の厳格なルール。",
+ tb:[["形","主語","備考"],
+  ["～たい","一人称","私は行きたい"],
+  ["～たがる","三人称","彼は行きたがっている（ややマイナスの含み）"],
+  ["～てほしい","相手にしてもらいたい","直接言うと押しつけがましい"],
+  ["～ようだ／らしい＋たい","三人称","彼は行きたいようだ"]],
+ ex:[[1,"彼は目立ちたがる。","三人称には「たがる」。「いつも目立とうとする」という含みがある。","他总想出风头。","He likes to stand out."],
+   [0,"彼は日本へ行きたいです。","他人の内面は直接断定できない。「ようです・そうです」を付ける。","他想去日本。","He wants to go to Japan."],
+   [1,"明日までにお送りいただけますでしょうか。","「送ってほしいです」よりずっと丁寧。","能否请您在明天之前发送？","Could you send it by tomorrow?"]],
+ tip:"顧客の要望を述べるときに「たがる」は使わず、「ご希望のようです」と言う。"},
+
+{p:1,id:"suiryo",cat:"推量",t:"ようだ / らしい / そうだ / っぽい",lead:"根拠の出どころが違い、責任の所在も違う。",
+ tb:[["形","根拠"],
+  ["ようだ・みたいだ","自分の観察と感覚（最も主観的）"],
+  ["らしい","聞いた話、外部の情報（責任は他人にある）"],
+  ["そうだ（様態）","目の前の様子（雨が降りそうだ）"],
+  ["そうだ（伝聞）","そのままの受け売り（雨が降るそうだ）"],
+  ["名詞＋らしい","典型的。プラス評価（春らしい）"],
+  ["名詞＋っぽい","表面上似ている。マイナス寄り（子どもっぽい）"]],
+ ex:[[1,"道が濡れている。昨夜雨が降ったようだ。","痕跡から自分で判断している。","路面湿了。昨晚好像下过雨。","The road is wet. It seems it rained last night."],
+   [1,"今日は春らしい天気ですね。","典型的。プラス評価。","今天是很有春天气息的天气。","Real spring weather today."],
+   [1,"彼の態度は子どもっぽい。","マイナス評価。目上や顧客には使わない。","他的态度很孩子气。","His attitude is childish."],
+   [0,"納期は来週らしいです。（上司への報告）","「らしい」は無責任に聞こえる。「来週とのことです」と言う。","交货期好像是下周。（向上司汇报）","The delivery date is apparently next week. (reporting to a boss)"]],
+ tip:"上への報告では「らしいです」を「とのことです」に置き換えるか、確認してから「でございます」と言う。"},
+
+{p:1,id:"nakanaka",cat:"副詞呼応",t:"なかなか～ない / 一向に / めったに / 仮に / せっかく / 今にも",lead:"これらの副詞にはそれぞれ決まった呼応の形がある。中上級でよく問われる点。",
+ tb:[["副詞","呼応","意味"],
+  ["なかなか","～ない",["怎么也不（含期待和努力）","Just won't … (implies expectation and effort)"]],
+  ["一向に","～ない",["完全没有进展（书面，带不满）","No progress at all (written, dissatisfied)"]],
+  ["めったに","～ない",["很少（频率低）","Rarely (low frequency)"]],
+  ["仮に","～としたら／としても",["假如","Supposing"]],
+  ["せっかく","～のに／～から",["好不容易","After all the trouble / since you went to the trouble"]],
+  ["今にも","～そうだ",["眼看就要","Just about to"]],
+  ["かえって","（逆の結果）",["反而","On the contrary"]]],
+ ex:[[1,"なかなかご返事がいただけず、確認のご連絡です。","催促するとき「なかなか」を使うと非難が和らぐ。","一直没有收到您的回复，特此确认。","I haven't heard back from you, so I'm writing to check."],
+   [1,"状況は一向に改善しておりません。","「なかなか」より語気が強い。クレームで使う。","情况丝毫没有改善。","The situation has not improved at all."],
+   [1,"せっかくですが、今回は遠慮させていただきます。","婉曲な断りの決まり文句。","承蒙好意，这次请允许我谢绝。","It's kind of you, but I'll have to decline this time."],
+   [1,"注意したら、かえって怒られた。","結果が予想と逆。","提醒了一下，反而挨了骂。","When I pointed it out, I got scolded instead."]],
+ tip:"「かえって」は事実（結果が逆）を、「むしろ」は意見（二つのうち一方を選ぶ）を述べる。"},
+
+{p:1,id:"zukei",cat:"文語",t:"ず形（ずに・せず・ぬ）",lead:"文語の否定は現代語でも書き言葉として残っていて、ビジネス文書でよく見る。",
+ tb:[["形","現代語の形","例"],
+  ["～ず(に)","～ないで","何も言わずに去った"],
+  ["せず","しないで","確認せずに送信した（するの特例）"],
+  ["～ぬ＋名詞","～ない＋名詞","変わらぬご愛顧"],
+  ["～ずとも","～なくても","言わずとも分かる"],
+  ["やむを得ず",["不得已","Unavoidably"],"やむを得ず中止いたしました"]],
+ ex:[[1,"平素は変わらぬご愛顧を賜り、誠にありがとうございます。","年末年始の挨拶状の決まった文。","平日承蒙一贯的关照，衷心感谢。","Thank you for your continued patronage."],
+   [1,"確認せずに送信してしまいました。","「しず」ではない点に注意。","没有确认就发送了。","I sent it without checking."],
+   [1,"やむを得ず、開催を見送ることといたしました。","告知でやむを得ない決定を表す。","不得已，决定暂缓举办。","We have reluctantly decided to postpone the event."]],
+ tip:"「する」のず形は「せず」。最もよくある書き間違い。"},
+
+{p:1,id:"shukuyaku",cat:"口語",t:"縮約形（なきゃ・ちゃった・とく）",lead:"聞くときはすべて理解し、話すときは相手を見て、書くときは必ず元の形で。",
+ tb:[["縮約形","元の形","意味"],
+  ["～なきゃ／なくちゃ","～なければ／なくては",["必须","Must"]],
+  ["～ちゃった／じゃった","～てしまった／でしまった",["（不小心）做了","Ended up doing (by accident)"]],
+  ["～とく／といて","～ておく／ておいて",["事先做好","Do in advance"]],
+  ["～てる／～とる","～ている",["正在","Be doing"]],
+  ["～ちゃだめ","～てはだめ",["不可以","Must not"]]],
+ ex:[[1,"遅刻しちゃった。","話し言葉。親しい相手に。","迟到了。","Oops, I was late."],
+   [0,"ご連絡が遅れちゃいまして、申し訳ございません。","お詫びのメールに縮約形が入ると、プロらしさが一気に損なわれる。","联系晚了，非常抱歉。","Sorry I was late getting back to you."],
+   [1,"ご連絡が遅くなってしまい、申し訳ございません。","正しく元の形に戻したもの。","联系晚了，非常抱歉。","I apologize for the delay in getting back to you."]],
+ tip:"顧客へのメールに「～ちゃいました」が一つあるだけで、メール全体の改まり度が台無しになる。"},
+
+// ========== 第二部 語彙編 ==========
+{p:2,id:"yosoku",cat:"予",t:"予測 / 予報 / 予感 / 予習",lead:"同じ「予」で始まる語。違いは、自分で見積もるのか、外部に発表するのか、ただの直感なのか。",
+ tb:[["語","核心","組み合わせ"],
+  ["予測","データ・経験から推し量る","需要を予測する／予測が外れる"],
+  ["予報","推し量った結果を外部に発表する","天気予報／降水確率を予報する"],
+  ["予感","根拠のない直感","嫌な予感がする"],
+  ["予習","前もって学習する（↔復習）","授業の予習"]],
+ ex:[[1,"来年の需要を予測する。","自分で見積もる。","预测明年的需求。","Forecast next year's demand."],
+   [1,"嫌な予感がする。","決まった組み合わせ。ほかの組み合わせ（「悪い予感」など）も言えるが、これが最もよく使われる。","有种不好的预感。","I have a bad feeling about this."]],
+ tip:"ビジネスの報告書では「予測」が最もよく使われる：売上予測、需要予測、業績予測。"},
+
+{p:2,id:"kumoru",cat:"状態変化",t:"曇る / 隠れる / 濁る / 崩れる",lead:"四つとも「はっきり見えない、形が変わる」を表すが、しくみが違う。",
+ tb:[["語","しくみ","例"],
+  ["曇る","一枚覆われる","メガネが曇る／表情が曇る"],
+  ["隠れる","ほかのものにさえぎられる","月が雲に隠れる"],
+  ["濁る","混ざって澄んでいない","川の水が濁る／濁った音"],
+  ["崩れる","形・バランス・状態が崩壊する","天気が崩れる／体調を崩す"]],
+ ex:[[1,"天気が崩れてきた。","天気が悪くなるときの決まった言い方。","天气开始变坏了。","The weather has started to turn."],
+   [1,"体調を崩しておりまして、本日はお休みをいただきます。","休みを取るときの標準的な表現。","身体不适，今天请假。","I'm unwell, so I'll be taking today off."]],
+ tip:"「体調を崩す」は休暇連絡のメールの決まった言い方で、「病気です」より適切。"},
+
+{p:2,id:"kanryo",cat:"達成",t:"完了 / 決定 / 実現 / 達成",lead:"ビジネスで使い間違えると相手が戸惑う。それぞれ決まった組み合わせの対象がある。",
+ tb:[["語","何に使うか","例"],
+  ["完了","手続き・作業が終わる","手続きが完了しました"],
+  ["決定","未決のことが決まる","日程が決定する"],
+  ["実現","夢・計画が現実になる","夢を実現する"],
+  ["達成","数値目標・指標","目標を達成する／達成率"]],
+ ex:[[1,"今期の売上目標を達成いたしました。","数字には「達成」。","本期销售目标已达成。","We have achieved this term's sales target."],
+   [1,"お手続きが完了しましたのでご連絡いたします。","手続きには「完了」。","手续已办理完毕，特此通知。","We are writing to let you know the procedure is complete."]],
+ tip:"報告書では「完了」は手続きに、「達成」は数字に。この二つの混用が最も気づかれやすい。"},
+
+{p:2,id:"yaburu",cat:"破壊",t:"破る / 潰す / 壊す / 削る",lead:"どれも「だめにする」だが、力の加え方と対象がまったく違う。",
+ tb:[["語","対象","例"],
+  ["破る","紙・布／約束・記録・沈黙","約束を破る／記録を破る"],
+  ["潰す","押しつぶす／会社／時間","缶を潰す／会社を潰す／時間を潰す"],
+  ["壊す","機械・建物・関係・体","信頼関係を壊す／体調を壊す"],
+  ["削る","薄く削る、減らす","予算を削る／睡眠時間を削る"]],
+ ex:[[1,"予算を大幅に削ることになった。","削減する。","决定大幅削减预算。","The budget is to be cut substantially."],
+   [1,"一度の対応ミスで、信頼関係を壊してしまった。","機能を失わせる。","一次处理失误，就毁掉了信任关系。","A single mishandled response destroyed the relationship of trust."]],
+ tip:"潰す＝圧力を加えて変形させる、壊す＝機能を失わせる。これが両者の境目。"},
+
+{p:2,id:"hanare",cat:"離脱",t:"離れ / 抜け / 落ち / 逃げ",lead:"実務では、動詞そのものより複合名詞の形で出てくる頻度のほうがはるかに高い。",
+ tb:[["語","頻出の複合語"],
+  ["離れ","顧客離れ／若者の車離れ／活字離れ"],
+  ["抜け","手抜き／抜け道（法の抜け道）／抜け漏れ"],
+  ["落ち","見落とし／落ち度（当社に落ち度はございません）"],
+  ["逃げ","責任逃れ／言い逃れ"]],
+ ex:[[1,"チェックに抜け漏れがないか確認してください。","データやチェックの漏れ。","请确认检查中有无遗漏。","Please make sure nothing has been missed in the check."],
+   [1,"当社に落ち度はございません。","トラブル時の標準的な立場表明。","本公司并无过失。","Our company is not at fault."]],
+ tip:"「落ち度」は話し言葉の「ミス」と法律用語の「過失」の中間で、ビジネスの交渉で最も使いやすい。"},
+
+{p:2,id:"mitsukaru",cat:"自他",t:"見つかる / 見つける / 見当たる",lead:"自動詞と他動詞の可能形の違いが、文が責任を問うものになるかどうかを決める。",
+ tb:[["形","性質","ニュアンス"],
+  ["見つからない","自動詞","物が出てこない（客観的で最も自然）"],
+  ["見つけられない","他動詞の可能形","自分に見つける力がない（責任は自分）"],
+  ["見当たりません","自動詞・丁寧","検索で該当なしのビジネス表現"]],
+ ex:[[1,"鍵が見つかりません。","日本語は自動詞を優先する。助詞は「が」。","钥匙找不到了。","I can't find my keys."],
+   [1,"該当する記録が見当たりませんでした。","検索結果がないときの標準的な返答。","没有找到相应的记录。","No matching records were found."],
+   [1,"ミスが発生しました。","自動詞で責任をぼかすのが、日本式の悪い知らせの伝え方の慣例。","发生了失误。","An error has occurred."]],
+ tip:"悪い知らせは自動詞で伝え、謝罪では他動詞で主体を明確にする：「弊社の確認不足により」。"},
+
+{p:2,id:"nakusu",cat:"喪失",t:"なくす / 無くなる / 亡くなる / 紛失",lead:"漢字を書き間違えると重大な失礼になる。",
+ tb:[["語","意味"],
+  ["なくす／無くす",["弄丢（物品）／消除（無駄をなくす）","Lose (an object) / eliminate (無駄をなくす)"]],
+  ["無くなる",["东西没了、用光","Be gone, run out"]],
+  ["亡くなる",["去世（人）","Pass away (people)"]],
+  ["亡くす",["失去亲人（父を亡くす）","Lose a family member (父を亡くす)"]],
+  ["紛失する",["丢失（正式，紛失届）","Lose (formal; 紛失届)"]]],
+ ex:[[1,"書類を紛失いたしました。","正式な場では「なくしました」と言わない。","文件遗失了。","I have lost the documents."],
+   [0,"お父様を無くされたそうで。","漢字の誤り。「亡くされた」が正しく、重大な失礼になる。","听说您失去了父亲。","I heard you lost your father."]],
+ tip:"物には「無」、人には「亡」。お悔やみの場では特に注意。"},
+
+{p:2,id:"awaseru",cat:"合",t:"合わせる系の複合動詞",lead:"「合わせる」でできた複合動詞は、ほとんどが職場での頻出語。",
+ tb:[["語","意味"],
+  ["問い合わせる",["咨询（お問い合わせください）","Inquire (お問い合わせください)"]],
+  ["打ち合わせる",["碰头、商量（打ち合わせ）","Meet to discuss (打ち合わせ)"]],
+  ["擦り合わせる",["协调意见（認識を擦り合わせる）","Align views (認識を擦り合わせる)"]],
+  ["突き合わせる",["核对（データを突き合わせる）","Cross-check (データを突き合わせる)"]],
+  ["間に合う",["来得及（納期に間に合う）","Be in time (納期に間に合う)"]],
+  ["併せて",["一并（公文：併せてご検討ください）","Together, at the same time (official: 併せてご検討ください)"]]],
+ ex:[[1,"ご都合に合わせますので、ご希望の日時をお知らせください。","日程調整の万能の文。","我配合您的时间，请告知您希望的日期和时间。","I'll fit in with your schedule, so please let me know a date and time that suits you."],
+   [1,"両部署の認識を擦り合わせる必要がございます。","関係者の認識をそろえる。","两个部门需要统一认识。","The two departments need to align their understanding."]],
+ tip:"「合わせる」（一致させる）／「会わせる」（人に会わせる）／「併せて」（一緒に）は同音異字。"},
+
+{p:2,id:"myo",cat:"評価",t:"妙な / 変な / 嫌な",lead:"三つとも「何かおかしい」を表すが、一つは判断、一つは感覚、一つは感情。",
+ tb:[["語","性質"],
+  ["妙な","うまく言えない不思議さ。話し手が気にかけている（やや書き言葉）"],
+  ["変な","最も率直な「おかしい」。話し言葉で、マイナス評価になることも"],
+  ["嫌な","不快だ（感情。おかしいかどうかとは無関係）"],
+  ["妙に（副詞）","いつになく、異常に（今日は妙に静かだ）"]],
+ ex:[[1,"今日は妙に静かだ。","異常なほど静かで、話し手が気にかけている。","今天安静得反常。","It's strangely quiet today."],
+   [1,"嫌な予感がする。","感情であって、判断ではない。","有种不好的预感。","I have a bad feeling about this."]],
+ tip:"「妙に」は「おかしく」ではなく「いつになく」。意外さを伴う。"},
+
+{p:2,id:"zuibun",cat:"程度",t:"随分 / かなり / 非常に / 一層",lead:"程度副詞の主観・客観の違いが、報告書に書けるかどうかを決める。",
+ tb:[["語","性質","場面"],
+  ["随分","驚きを伴う主観的な評価","話し言葉"],
+  ["かなり","客観的な「相当」","汎用"],
+  ["非常に","書き言葉、正式","報告書・論文"],
+  ["より一層","さらに","ビジネスの挨拶"]],
+ ex:[[1,"随分お待たせしました。（友人に）","友人にならよい。","让你久等了。（对朋友）","Sorry to keep you waiting so long. (to a friend)"],
+   [0,"随分お待たせしました。（お客様に）","相手が長く待ったことを論評しているように聞こえる。「大変お待たせいたしました」と言う。","让您久等了。（对客户）","Sorry to keep you waiting so long. (to a customer)"],
+   [1,"今後ともより一層のご支援を賜りますようお願い申し上げます。","ビジネスメールの結びの決まり文句。","今后也恳请您给予更多的支持。","We would be grateful for your even greater support going forward."]],
+ tip:"「随分」は主観的な評価を伴うので、目上や顧客に使うと失礼に聞こえる。"},
+
+{p:2,id:"katsute",cat:"時の副詞",t:"かつて / しばらく / まもなく / やがて",lead:"時間副詞の幅と使い方。",
+ tb:[["語","意味"],
+  ["かつて",["曾经（已经结束的过去）／かつて～ない＝前所未有","Once, formerly (a past that is over) / かつて～ない = unprecedented"]],
+  ["しばらく",["一会儿／好一阵子／暂时（长短靠语境）","A moment / quite a while / for the time being (length depends on context)"]],
+  ["まもなく",["不久之后","Shortly"]],
+  ["やがて",["过了一阵、终将","Before long, eventually"]],
+  ["とっくに",["早就（とっくに終わっています）","Long ago, already (とっくに終わっています)"]]],
+ ex:[[1,"かつてない規模の災害となった。","前例がない——決まった組み合わせ。","成为前所未有规模的灾害。","It became a disaster of unprecedented scale."],
+   [1,"しばらくお待ちください。","数分程度の「少々」。","请稍等。","Please wait a moment."],
+   [0,"かつて先週、同じ問題が起きました。","「かつて」は少し前のことには使えない。","曾经上周发生了同样的问题。","Once, last week, the same problem occurred."]],
+ tip:"「しばらく」は五分にも五年にもなりうる。ビジネス文書では具体的な時間か「当面」に置き換える。"},
+
+{p:2,id:"sesse",cat:"擬態語",t:"せっせと / こつこつ / てきぱき / さっさと / ざっと / じっくり",lead:"擬態語は生き生きしているが改まらない。報告書では対応する書き言葉に置き換える。",
+ tb:[["擬態語","ニュアンス","書き言葉の対応"],
+  ["せっせと","休まずに打ち込む","精力的に"],
+  ["こつこつ","少しずつ長く積み重ねる（プラス評価）","地道に／着実に"],
+  ["てきぱき","手際がよく効率的","迅速に"],
+  ["さっさと","急いで（いら立ちを含む）","速やかに"],
+  ["ざっと","大まかに","概略を"],
+  ["じっくり","時間をかけて丁寧に","十分に検討"]],
+ ex:[[1,"まずはざっと拝見し、改めてじっくり確認いたします。","相手に返信するときにとても便利。","先大致拜读一下，之后再仔细确认。","I'll take a quick look first and then go through it carefully."],
+   [1,"地道な営業活動を続けてまいりました。","「こつこつ」の書き言葉。","我们一直坚持踏实的营业活动。","We have continued our steady sales activities."]],
+ tip:"メール本文で擬態語をたまに使うと親しみが出るが、報告書や提案書では必ず漢語に置き換える。"},
+
+{p:2,id:"toriaezu",cat:"暫定",t:"とりあえず / 取り急ぎ / 一旦 / 当面 / 暫定",lead:"「ひとまずこうする」の五つの言い方。文体の差が大きい。",
+ tb:[["語","場面"],
+  ["とりあえず","話し言葉。「正式な対応ではない」という含みがあり、顧客にはリスク"],
+  ["取り急ぎ","ビジネスメール（取り急ぎご報告まで）"],
+  ["一旦","交渉（一旦持ち帰らせていただきます）"],
+  ["当面","しばらくの間（当面は現状維持）"],
+  ["暫定","仮の決定（暫定値のため、確定後に改めてご報告します）"]],
+ ex:[[1,"取り急ぎご報告まで。","ビジネスメールの定番の結び。「詳細は後ほど」という含み。","先简单汇报到此。","Just a quick update for now."],
+   [1,"一旦持ち帰って検討させていただきます。","日本式交渉の標準的な言い方で、時間を稼ぐ。","请允许我们先带回去研究一下。","Let us take this back and consider it."]],
+ tip:"「持ち帰る」＝その場で答えず、会社に持ち帰って検討する。その場で断るよりも受けるよりも安全。"},
+
+{p:2,id:"matomete",cat:"集約",t:"まとめて / 一括 / とりまとめ / 集約",lead:"「まとめる」の四つのレベル。話し言葉からシステム用語まで。",
+ tb:[["語","場面"],
+  ["まとめて","一度に、一緒に（話し言葉・書き言葉の両方）"],
+  ["一括","まとめて一度に（一括払い／一括登録／一括処理）"],
+  ["とりまとめ","取りまとめて調整する（公用文：意見のとりまとめ）"],
+  ["集約","集めて整理する（アンケート結果を集約する）"],
+  ["まとまる","話がつく（契約がまとまりました）"]],
+ ex:[[1,"CSVで一括アップロードが可能です。","システム仕様書の標準的な言い方。","可以用CSV批量上传。","Bulk upload via CSV is supported."],
+   [1,"契約がまとまりました。","「契約できました」より自然で、交渉の過程があったことをにおわせる。","合同谈妥了。","The contract has been agreed."]],
+ tip:"会議を締めくくるときの決まった切り出し：「本日の内容をまとめますと」。"},
+
+{p:2,id:"kurikaeshi",cat:"反復",t:"繰り返し / 再度 / 改めて / 重ねて / たびたび",lead:"メールではそれぞれ決まった組み合わせがあり、使い間違えると硬く聞こえる。",
+ tb:[["語","決まった組み合わせ"],
+  ["繰り返し","繰り返しのご連絡となり恐縮ですが"],
+  ["再度","再度ご確認ください"],
+  ["改めて","改めてご連絡いたします（＝今は答えない）"],
+  ["重ねて","重ねてお詫び申し上げます"],
+  ["たびたび","たびたび恐れ入りますが"],
+  ["度重なる","度重なる変更で申し訳ございません"]],
+ ex:[[1,"繰り返しのご連絡となり恐縮ですが、ご確認いただけますでしょうか。","先に詫びてから催促する。","再次联系您，十分抱歉，能请您确认一下吗？","Sorry to contact you again, but could you please confirm?"],
+   [1,"改めてご連絡いたします。","断りも約束もしない、とても便利なクッションの文。","之后再与您联系。","I'll get back to you."]],
+ tip:"「繰り返し発生しております」と言うと、偶発的な出来事を構造的な問題として示せる。問題を指摘するときに効果的。"},
+
+{p:2,id:"mi",cat:"慣用",t:"身につく / 身の丈 / 自分らしさ",lead:"「身」と「らしさ」に関わる慣用表現。",
+ tb:[["表現","意味"],
+  ["身につく",["自然掌握（自动词，が）","Be acquired naturally (intransitive, が)"]],
+  ["身につける",["主动学会・穿戴（他动词，を）","Learn actively / wear (transitive, を)"]],
+  ["身の丈に合った",["量力而行（身の丈に合った資金計画）","Within one's means (身の丈に合った資金計画)"]],
+  ["親身になって",["诚心诚意地","Wholeheartedly, with genuine care"]],
+  ["自分らしさ",["自我本色（らしい＝符合应有的样子）","Being true to yourself (らしい = as something ought to be)"]],
+  ["当社らしさ",["本公司的特色（品牌语境）","What makes our company distinctive (branding context)"]]],
+ ex:[[1,"身の丈に合った資金計画を立てる。","資金調達の規模を話すときに自然。","制定量力而行的资金计划。","Make a funding plan within our means."],
+   [1,"この提案には見るべきものがある。","ビジネスでの控えめな評価の言い方。","这个提案有可取之处。","This proposal has real merit."]],
+ tip:"「らしさ」はプラスの典型性、「っぽさ」はマイナス寄り。ブランドのコピーでは前者だけを使う。"},
+
+{p:2,id:"kawarazu",cat:"継続",t:"変わらず / 相変わらず / 据え置き / 従来どおり",lead:"「現状維持」の四つの言い方。顧客への通知では後の二つを使う。",
+ tb:[["表現","場面"],
+  ["変わらぬ","手紙（平素は変わらぬご愛顧を賜り）"],
+  ["相変わらず","挨拶（相変わらずご活躍のことと存じます）"],
+  ["据え置き","価格・条件を維持する（価格は据え置かせていただきます）"],
+  ["従来どおり","これまでどおり（公用文）"],
+  ["お変わりなく","無事に過ごしている（お変わりなくお過ごしでしょうか）"]],
+ ex:[[1,"一部商品につきましては、従来どおりの価格を据え置かせていただきます。","値上げ通知での対比の書き方。","部分商品将维持原有价格。","For some products, prices will remain as before."],
+   [0,"相変わらずですね。（お客様に）","「相変わらず（進歩がない）ですね」と受け取られるおそれがある。「相変わらずご活躍で何よりです」と言う。","您还是老样子啊。（对客户）","You haven't changed at all. (to a customer)"]],
+ tip:"値上げ通知では「変わりません」より「据え置き」のほうがはるかにプロらしい。"},
+
+{p:2,id:"taihi",cat:"分析",t:"対比 / 間隔 / 大別 / 相違",lead:"報告書や分析文書の基本の四語。",
+ tb:[["語","用法"],
+  ["対比","二つを並べて比べる（新旧を対比する）"],
+  ["間隔","時間や空間の隔たり（10分間隔で運行）"],
+  ["大別","大まかにいくつかに分ける（大別すると三つ）"],
+  ["相違","違い（相違点／事実と相違ありません）"]],
+ ex:[[1,"大別すると、課題は三つに分けられます。","報告書でよく使う切り出し。","大致分类的话，课题可分为三个。","Broadly, the issues fall into three groups."],
+   [1,"上記の内容に相違ありません。","文書での「事実に間違いない」。","上述内容属实无误。","I certify that the above is correct."]],
+ tip:"「相違ありません」は確認書や申請書の決まった結びの文。"}
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const link=s=>`<a href="#${s.id}"><span class="c">${esc(s.cat)}</span>${esc(s.t.split("（")[0].split(" / ")[0])}</a>`;
+document.getElementById("nav").innerHTML=`<p class="nt">第一部　文型</p>`+SEC.filter(s=>s.p===1).map(link).join("")+`<p class="nt">第二部　語彙</p>`+SEC.filter(s=>s.p===2).map(link).join("");
+document.getElementById("main").innerHTML=SEC.map((s,i)=>`
+${i===0?'<div class="partbar">第一部　文型編</div>':""}${s.p===2&&SEC[i-1].p===1?'<div class="partbar">第二部　語彙編</div>':""}
+<section id="${s.id}">
+  <span class="cat">${esc(s.cat)}</span>
+  <h2><span class="ja" lang="ja">${esc(s.t)}</span></h2>
+  <p class="lead">${esc(s.lead)}</p>
+  <table><thead><tr>${s.tb[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${s.tb.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td${j===0?' class="ja" lang="ja"':""}>${Array.isArray(c)?`<span class="gl"><span lang="zh-CN">${esc(c[0])}</span> · <span lang="en">${esc(c[1])}</span></span>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  <div class="ex">${s.ex.map(([ok,ja,zh,cn,en])=>`<div class="e ${ok?"o":"x"}"><div class="m">${ok?"○":"×"}</div><div><div class="s ja" lang="ja">${esc(ja)}</div>${zh?`<div class="n">${esc(zh)}</div>`:""}<div class="n tr" lang="zh-CN">${esc(cn)}</div><div class="n tr" lang="en">${esc(en)}</div></div></div>`).join("")}</div>
+  <div class="tip"><b>覚え方　</b>${esc(s.tip)}</div>
+</section>`).join("");
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-70px 0px -70% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>600));
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>

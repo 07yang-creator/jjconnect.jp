@@ -13,6 +13,8 @@ Lives in the `jp/` folder of the `07yang-creator/jjconnect.jp` repo. Vercel proj
 | `v/index.html` | Viewer `/v/<slug>/<file>` (iframe for HTML/PDF, rendered Markdown) |
 | `s/index.html` | Search results `/s?q=…[&type=material\|test]` |
 | `new/index.html` | Standalone wizard entry `/new/` (`?s=<slug>` opens in edit mode) |
+| `assets/i18n.js` | UI language 中文 / 日本語 / English: visitor's pick (navbar 🌐, `localStorage jp-lang`) → browser language → English. Strings keyed by their Chinese text; load before `app.js` |
+| `content/i18n.json` | English / Japanese topic titles, summaries, item titles and notes, keyed by slug and file (static and Blob topics). Missing entries fall back to Chinese. Add one when you add a topic. An item's `url` points at the translated edition of the lecture itself (`content/<slug>/<name>.<en|ja>.html`, built by `study/build.sh` — see `study/docs/L10N.md`) |
 | `assets/nav.js` | Navbar + search box with instant results + footer (site name lives here) |
 | `assets/app.js` | Data layer: `/api/topics` with static fallback; card/row/highlight helpers |
 | `assets/wizard.js` | 3-step wizard modal (create / append / edit / delete) |

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Intransitive / Transitive Verb Map (自他動詞マップ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column with sticky tabs; 自 = teal (R side), 他 = indigo (S side), -e- toggle = amber */
+:root{
+  --bg:#F1F4F3; --surface:#FFFFFF; --sunk:#E7ECEA; --ink:#18201E; --muted:#5A6663; --line:#D5DDDA;
+  --ji:#147565; --ji-soft:#D9EEE9;
+  --ta:#3A45A3; --ta-soft:#E1E4F6;
+  --e:#9A6200; --e-soft:#F5E9CF;
+  --good:#1D7A38; --good-soft:#DDF1E2; --bad:#AE2A1F; --bad-soft:#F8E0DD;
+  --f-disp:"Shippori Mincho","Hiragino Mincho ProN","Songti SC",serif;
+  --f-zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  --f-ja:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101517; --surface:#182022; --sunk:#131A1C; --ink:#E3EAE8; --muted:#97A5A2; --line:#2A3537;
+  --ji:#4CC0AA; --ji-soft:#16352F; --ta:#9AA4FF; --ta-soft:#232A52; --e:#E3A73C; --e-soft:#3A2C10;
+  --good:#6ACF88; --good-soft:#163522; --bad:#FF8C80; --bad-soft:#40201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101517; --surface:#182022; --sunk:#131A1C; --ink:#E3EAE8; --muted:#97A5A2; --line:#2A3537;
+  --ji:#4CC0AA; --ji-soft:#16352F; --ta:#9AA4FF; --ta-soft:#232A52; --e:#E3A73C; --e-soft:#3A2C10;
+  --good:#6ACF88; --good-soft:#163522; --bad:#FF8C80; --bad-soft:#40201C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15.5px;line-height:1.75;padding-inline:16px;padding-block:0 64px}
+.ja,[lang="ja"]{font-family:var(--f-ja)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{padding-block:28px 14px}
+header.top h1{font-family:var(--f-disp);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0;letter-spacing:.02em;text-wrap:balance}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px;overflow-x:auto}
+nav.tabs button{font:inherit;font-size:15px;background:none;border:0;color:var(--muted);padding:12px 14px 10px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+nav.tabs button:focus-visible{outline:2px solid var(--ta);outline-offset:-2px}
+section.panel{padding-block:24px}
+.prose{max-width:70ch}
+.prose h2{font-family:var(--f-disp);font-size:24px;font-weight:800;margin:40px 0 8px;line-height:1.35;text-wrap:balance}
+.prose h2:first-child{margin-top:8px}
+.prose h3{font-size:17px;margin:26px 0 6px}
+.prose p{margin:8px 0}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.ji{color:var(--ji)} .ta{color:var(--ta)} .ee{color:var(--e)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;letter-spacing:.04em}
+.tag.ji{background:var(--ji-soft)} .tag.ta{background:var(--ta-soft)} .tag.ee{background:var(--e-soft)}
+.formula{font-family:var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:pre;font-size:14px;line-height:1.7}
+.callout{border-left:3px solid var(--e);background:var(--e-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.gblock{border-top:1px solid var(--line);padding-top:6px;margin-top:28px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ghead h3{margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-family:var(--f-ja);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--ta)}
+.chip:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.chip .s{color:var(--muted);margin:0 3px}
+.split b{font-weight:600}
+.split .r{color:var(--ink)}
+.rootcell{font-family:var(--f-mono);white-space:nowrap}
+.rootcell .rt{font-weight:600}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media (max-width:760px){.mapgrid{grid-template-columns:1fr}.detail{order:-1}}
+.search{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.maplist h4{font-size:13px;margin:16px 0 4px;color:var(--muted);letter-spacing:.04em}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] .s{color:var(--bg)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px)}
+@media (max-width:760px){.detail{position:static}}
+.pairhead{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{border-radius:8px;padding:10px 12px}
+.side.ji{background:var(--ji-soft);color:var(--ink)} .side.ta{background:var(--ta-soft);color:var(--ink)}
+.side .lab{font-size:12px;font-weight:700;letter-spacing:.06em}
+.side.ji .lab{color:var(--ji)} .side.ta .lab{color:var(--ta)}
+.side .w{font-family:var(--f-ja);font-size:26px;font-weight:700;line-height:1.3}
+.side .kana{font-family:var(--f-ja);color:var(--muted);font-size:14px}
+.side .rm{font-family:var(--f-mono);font-size:15px;margin-top:4px}
+.rm .root{color:var(--ink);font-weight:600}
+.rm .suf{padding:0 2px;border-radius:3px}
+.side.ji .suf{background:var(--surface);color:var(--ji)}
+.side.ta .suf{background:var(--surface);color:var(--ta)}
+.axis{margin-top:16px}
+.axis .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.cell .cl{font-size:12px;font-weight:700}
+.cell .cs{font-size:11.5px;color:var(--muted);line-height:1.4}
+.cell .cw{font-family:var(--f-ja);font-size:17px;font-weight:500;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.cell .ck{font-family:var(--f-ja);font-size:12px;color:var(--muted)}
+.cell.ta{border-color:var(--ta)} .cell.ji{border-color:var(--ji)}
+.cell.ta .cl{color:var(--ta)} .cell.ji .cl{color:var(--ji)}
+.gnote{margin-top:14px;font-size:14px;color:var(--muted)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--ta);outline-offset:2px}
+/* drill */
+.settings{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.srow .sl{font-size:12.5px;color:var(--muted);font-weight:700;width:4.5em;flex:none}
+.tog{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:3px 11px;cursor:pointer}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tog:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:16px 0 10px;font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:700}
+.bar{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.qtype{font-size:13px;font-weight:700;letter-spacing:.05em}
+.qword{font-family:var(--f-ja);font-size:clamp(34px,8vw,48px);font-weight:700;line-height:1.5;margin:6px 0 2px}
+.qword rt{font-size:.36em;font-weight:500;color:var(--muted)}
+.qask{font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.opt .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.opt .ow{font-family:var(--f-ja);font-size:20px;font-weight:500}
+.opt .ok{font-family:var(--f-ja);font-size:13px;color:var(--muted)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.typerow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.typerow input{flex:1 1 220px;min-width:0;font-family:var(--f-ja);font-size:20px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.typehint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .v{font-weight:700}
+.fb.good .v{color:var(--good)} .fb.bad .v{color:var(--bad)}
+.fb .pair{font-family:var(--f-ja);font-size:17px;margin:4px 0}
+.fb .why{color:var(--ink)}
+.next{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kbd{font-size:12px;color:var(--muted)}
+.reset{margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">自動詞 · 他動詞 · roots and parts</div>
+  <h1 lang="ja">自他動詞マップ</h1>
+  <p>Think of each 自動詞 / 他動詞 pair as “one root + different parts.” Read the principle first, then look pairs up in the map, and finally drill the forms in Practice.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ji)"></i>自動詞 (it happens; no one involved)</span>
+    <span><i class="dot" style="background:var(--ta)"></i>他動詞 (someone does it)</span>
+    <span><i class="dot" style="background:var(--e)"></i>-e- flip part</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Page">
+  <button role="tab" id="t-principle" aria-controls="principle" aria-selected="true">Principle</button>
+  <button role="tab" id="t-roots" aria-controls="roots" aria-selected="false">Roots</button>
+  <button role="tab" id="t-exceptions" aria-controls="exceptions" aria-selected="false">Exceptions</button>
+  <button role="tab" id="t-map" aria-controls="map" aria-selected="false">Map</button>
+  <button role="tab" id="t-drill" aria-controls="drill" aria-selected="false">Practice</button>
+</nav>
+
+<!-- ============ principle ============ -->
+<section class="panel" id="principle" role="tabpanel" aria-labelledby="t-principle">
+<div class="prose">
+  <h2>1. First ask: is a person involved?</h2>
+  <p>The same event can be told from two sides. Japanese has a separate word for each side, so when you speak you have to pick one:</p>
+  <div class="tbl"><table>
+    <tr><th>Form</th><th>Example</th><th>Meaning</th><th>Person</th></tr>
+    <tr><td><span class="tag ta">他動詞</span></td><td lang="ja">私が窓<b>を</b>割った</td><td>I broke the window.</td><td>present, as the subject</td></tr>
+    <tr><td>受身</td><td lang="ja">窓が（誰かに）割られた</td><td>The window was broken (by someone).</td><td>behind the scenes</td></tr>
+    <tr><td><span class="tag ji">自動詞</span></td><td lang="ja">窓<b>が</b>割れた</td><td>The window broke.</td><td>absent</td></tr>
+  </table></div>
+  <p>The 他 (“other”) in 他動詞 means <b>the action acts on something else</b>: it is a <b>transitive verb</b>, and it is active. A 自動詞 is an <b>intransitive verb</b>. The passive is derived from the 他動詞, so a person is still behind it; behind a 自動詞 there is no one.</p>
+
+  <h2>2. A pair is not two separate words</h2>
+  <p>上がる and 上げる look like two words, but they actually share one <b>root</b>. The root carries only the meaning (“up”), not the direction. The direction is set by the <b>part</b> that follows.</p>
+  <p>Kana hide the split point, because each kana binds a consonant and a vowel together: <span lang="ja">あが|る</span>、<span lang="ja">あげ|る</span>. In romaji it becomes clear:</p>
+  <div class="formula">ag- (上) + <span class="ji">aru</span>  →  agaru  上がる   comes to be up (自)
+ag- (上) + <span class="ta">eru</span>  →  ageru  上げる   puts it up (他)</div>
+  <p>Romaji on this page use <b>Kunrei-shiki</b> (<span class="mono">ti, tu, si</span> rather than <span class="mono">chi, tsu, shi</span>), because Kunrei never spells one consonant two ways, so roots are easier to see. For example, 落ちる / 落とす are written <span class="mono">ot-iru / ot-osu</span>; the root of both is <span class="mono">ot-</span>.</p>
+
+  <h2>3. There are only three parts</h2>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>Origin</th><th>Meaning</th><th>Result</th></tr>
+    <tr><td class="mono ji">-ar-</td><td lang="ja">ある (exist, become)</td><td>become that way</td><td><span class="tag ji">自動詞</span></td></tr>
+    <tr><td class="mono ta">-s- / -as- / -os-</td><td lang="ja">す (do)</td><td>make it that way</td><td><span class="tag ta">他動詞</span></td></tr>
+    <tr><td class="mono ee">-e-</td><td>flip</td><td>reverses the direction</td><td>opposite of the base word</td></tr>
+  </table></div>
+  <p>-ar- and -s- always point the same way. Only -e- depends on the word it attaches to. The five groups below are the ways these three parts combine.</p>
+
+  <div id="groupBlocks"></div>
+
+  <h2>4. Why -e- goes both ways</h2>
+  <p>-e- means “reverse the direction of the base word.” So you first need the base word’s direction, and that is decided by its <b>core meaning</b>:</p>
+  <div class="tbl"><table>
+    <tr><th>Core meaning of the base word</th><th>Base word</th><th>With -e-</th><th>Example</th></tr>
+    <tr><td>Something that <b>happens by itself</b>: open, stick, continue, stand, grow, line up</td><td><span class="tag ji">自</span></td><td><span class="tag ta">他</span> (make it happen)</td><td lang="ja">開く → 開ける、立つ → 立てる</td></tr>
+    <tr><td>Something that <b>takes a person’s hand</b>: smash, cut, fold, grill, sell, pull out</td><td><span class="tag ta">他</span></td><td><span class="tag ji">自</span> (the result appears)</td><td lang="ja">割る → 割れる、焼く → 焼ける</td></tr>
+  </table></div>
+  <div class="callout">How to decide: ask yourself <b>“Does this action normally take a person to do it?”</b> If yes, the base word is the 他動詞 and the one with e is the 自動詞; if no, the base word is the 自動詞 and the one with e is the 他動詞.</div>
+  <p>In group 5B the 自動詞 has exactly the same form as the base word’s <b>potential form</b> (割れる = it broke / can break). The reason is the same: the potential form is itself built with -e-, meaning “naturally comes to be that way.”</p>
+
+  <h2>5. The three-step test</h2>
+  <div class="tbl"><table>
+    <tr><th>Step</th><th>Check</th><th>Conclusion</th></tr>
+    <tr><td>1</td><td>Does one of the two words end in <b>す</b>?</td><td>The one with す is the <span class="tag ta">他動詞</span> (groups 2, 3, 4)</td></tr>
+    <tr><td>2</td><td>Does one end in <b class="mono">-aru</b> when read? (がる・まる・わる・かる・たる・なる)</td><td>That one is the <span class="tag ji">自動詞</span> (group 1)</td></tr>
+    <tr><td>3</td><td>Neither — they differ by just one <b>e</b>?</td><td>Ask “does it normally take a person?” (group 5)</td></tr>
+  </table></div>
+  <p>These three steps settle about nine in ten pairs. The rest are on the Exceptions tab.</p>
+
+  <h2>6. The same parts build the passive and the causative</h2>
+  <p>The passive and the causative are not a separate set of rules; they are assembled from the same parts:</p>
+  <div class="formula">受身・可能・自発   〜(r)are-ru  =  <span class="ji">-ar-</span> + <span class="ee">-e-</span>   “come into the (done-to) state”
+使役             〜(s)ase-ru  =  <span class="ta">-as-</span> + <span class="ee">-e-</span>   “have (someone else) do it”</div>
+  <p>So the verb level and the auxiliary level follow one pattern: <b>the R side is “it happens naturally,” the S side is “a person reaches in.”</b></p>
+  <div class="formula">word level:       上が-<span class="ji">r</span>-u    ↔   出-<span class="ta">s</span>-u
+auxiliary level:  〜<span class="ji">r</span>are-ru    ↔   〜<span class="ta">s</span>ase-ru</div>
+  <h3>On a single axis</h3>
+  <div class="tbl"><table>
+    <tr><th>使役</th><th>他動詞</th><th>〜てある</th><th>受身</th><th>自動詞</th><th>〜ている</th></tr>
+    <tr lang="ja"><td>割らせる</td><td class="ta">割る</td><td>割ってある</td><td>割られる</td><td class="ji">割れる</td><td>割れている</td></tr>
+    <tr><td>have someone break it</td><td>break it</td><td>someone broke it on purpose</td><td>be broken by someone</td><td>it broke</td><td>it is in a broken state</td></tr>
+  </table></div>
+  <p>From left to right, the person fades out step by step. 〜てある attaches to the 他動詞 and means “someone did it on purpose”; 〜ている attaches to the 自動詞 and means “the state after the change.”</p>
+
+  <h2>7. In one line</h2>
+  <div class="callout">The root carries the meaning, the part sets the direction: <b class="ji">-ar-</b> is “become,” <b class="ta">-s-</b> is “do,” <b class="ee">-e-</b> is “flip.” The passive is ar+e, the causative is as+e: one and the same pattern.</div>
+</div>
+</section>
+
+<!-- ============ roots ============ -->
+<section class="panel" id="roots" role="tabpanel" aria-labelledby="t-roots" hidden>
+<div class="prose">
+  <h2>What is a root?</h2>
+  <p>A root is <b>the stretch both words of a pair share</b>. It is not a usable word on its own and carries only the basic meaning: <span class="mono">ag-</span> is “up,” <span class="mono">kim-</span> is “settle,” <span class="mono">ugok-</span> is “move.” Only with a part attached does it become a usable verb.</p>
+  <p>Roots come in two shapes:</p>
+  <div class="tbl"><table>
+    <tr><th>Shape</th><th>Example</th><th>Notes</th></tr>
+    <tr><td>Ends in a <b>consonant</b></td><td class="mono">ag- · kim- · ak- · war- · ugok-</td><td>The part attaches directly with its initial vowel: ag+aru, ak+eru. Most of groups 1, 3 and 5 are like this.</td></tr>
+    <tr><td>Ends in a <b>vowel</b></td><td class="mono">modo- · nao- · hi- · hu-</td><td>Only a consonant of the part remains: modo+ru / modo+su, hi+eru / hi+yasu. Group 2 and the 〜える/〜やす pairs of group 3 are mostly like this.</td></tr>
+  </table></div>
+  <p>The table below computes the shared part of every pair automatically (Kunrei romaji), sorted by group. Click any row to see all its forms in the Map.</p>
+  <div class="callout">A few words went through historical sound changes, so the computed root is very short or missing: <span lang="ja">変わる / 変える</span> (kaw-aru / ka-eru; the w dropped out), <span lang="ja">出る / 出す</span> (d-eru / d-asu), <span lang="ja">入る / 入れる</span> (hairu / ireru; completely different readings). These are “fossils”: just memorize them; they don’t break the pattern.</div>
+</div>
+<div class="tbl" style="max-width:980px"><table id="rootTable">
+  <thead><tr><th>Group</th><th>Root</th><th>自動詞</th><th>他動詞</th><th>Meaning (自 / 他)</th></tr></thead>
+  <tbody></tbody>
+</table></div>
+</section>
+
+<!-- ============ exceptions ============ -->
+<section class="panel" id="exceptions" role="tabpanel" aria-labelledby="t-exceptions" hidden>
+<div class="prose">
+  <h2>Exceptions: where the pattern doesn’t reach</h2>
+  <p>This way of forming words was alive in Old Japanese; later it stopped producing new words, leaving only the ones already made. Over more than a thousand years some words changed in sound or meaning, hence the exceptions below. There aren’t many: learn them by type.</p>
+
+  <h3>1. Ends in る but is not a 自動詞</h3>
+  <p>The reliable signal is <b class="mono">-aru</b>, not る itself. These words end in る but are all 他動詞:</p>
+  <div class="chips" lang="ja"><span class="chip">作る</span><span class="chip">取る</span><span class="chip">送る</span><span class="chip">切る</span><span class="chip">握る</span><span class="chip">売る</span><span class="chip">塗る</span></div>
+
+  <h3>2. Ends in -aる yet is a 他動詞 (“receiving” verbs)</h3>
+  <p>These -ar- words mean “receive,” so they take を, but they still sit on the “happens on my side” side:</p>
+  <div class="tbl"><table>
+    <tr><th>〜aる (receiver)</th><th>〜eる (giver)</th><th>Example</th></tr>
+    <tr lang="ja"><td>預かる</td><td>預ける</td><td>荷物を預かる (keep sb’s bags) ／ 荷物を預ける (leave one’s bags)</td></tr>
+    <tr lang="ja"><td>教わる</td><td>教える</td><td>先生に日本語を教わる／学生に教える</td></tr>
+    <tr lang="ja"><td>授かる</td><td>授ける</td><td>子どもを授かる／賞を授ける</td></tr>
+  </table></div>
+
+  <h3>3. One 他動詞 with two 自動詞, or two pairs with different meanings</h3>
+  <div class="tbl"><table>
+    <tr><th>自動詞</th><th>他動詞</th><th>Difference</th></tr>
+    <tr lang="ja"><td>起きる・起こる</td><td>起こす</td><td>起きる = a person wakes up, gets up; 起こる = something happens</td></tr>
+    <tr lang="ja"><td>冷える／冷める</td><td>冷やす／冷ます</td><td>冷える = get cold (be chilled); 冷める = something hot cools down</td></tr>
+    <tr lang="ja"><td>直る／治る</td><td>直す／治す</td><td>直 = repair things; 治 = cure illness</td></tr>
+  </table></div>
+
+  <h3>4. One word, both 自 and 他</h3>
+  <p>These words don’t change form; the particle tells them apart:</p>
+  <div class="tbl"><table>
+    <tr><th>Word</th><th>自 (が)</th><th>他 (を)</th></tr>
+    <tr lang="ja"><td>開く（ひらく）</td><td>ドアが開く</td><td>店を開く</td></tr>
+    <tr lang="ja"><td>閉じる</td><td>目が閉じる</td><td>目を閉じる</td></tr>
+    <tr lang="ja"><td>増す</td><td>人気が増す</td><td>速度を増す</td></tr>
+    <tr lang="ja"><td>吹く</td><td>風が吹く</td><td>笛を吹く</td></tr>
+    <tr lang="ja"><td>終わる</td><td>会議が終わる</td><td>これで会議を終わります (formal)</td></tr>
+  </table></div>
+
+  <h3>5. 他動詞 that look like causatives (-as-e-)</h3>
+  <p>These 他動詞 use the same part as させる, so they look like causative forms, but they are independent words with a different meaning:</p>
+  <div class="tbl"><table>
+    <tr><th>自動詞</th><th>他動詞</th><th>True causative</th><th>Difference</th></tr>
+    <tr lang="ja"><td>乗る</td><td>乗せる</td><td>乗らせる</td><td>乗せる = give someone a ride; 乗らせる = have (someone) ride</td></tr>
+    <tr lang="ja"><td>載る</td><td>載せる</td><td>—</td><td>記事が載る／記事を載せる</td></tr>
+    <tr lang="ja"><td>寄る</td><td>寄せる</td><td>寄らせる</td><td>車を寄せる = pull the car over</td></tr>
+    <tr lang="ja"><td>合う</td><td>合わせる</td><td>—</td><td>時間を合わせる = synchronize the time</td></tr>
+    <tr lang="ja"><td>似る</td><td>似せる</td><td>—</td><td>本物に似せる = make an imitation</td></tr>
+  </table></div>
+
+  <h3>6. The reading changed</h3>
+  <div class="chips" lang="ja"><span class="chip">入る はいる ／ 入れる いれる</span><span class="chip">出る でる ／ 出す だす</span><span class="chip">消える きえる ／ 消す けす</span></div>
+
+  <h3>7. Meanings drifted apart</h3>
+  <p><span lang="ja">過ぎる／過ごす</span>: pass / spend (time). <span lang="ja">寝る／寝かす</span>: sleep / put to sleep, leave to rest (寝かせる is also common). Their forms follow the pattern; only the meanings have developed separately.</p>
+
+  <h3>8. No partner</h3>
+  <div class="tbl"><table>
+    <tr><th>自動詞 only</th><th>他動詞 only</th></tr>
+    <tr lang="ja"><td>行く・来る・歩く・ある・いる・降る (rain)・咲く</td><td>食べる・読む・書く・買う・作る・見る</td></tr>
+    <tr><td>To say “make it happen,” add <b>させる</b>: <span lang="ja">花を咲かせる</span></td><td>To express the “result,” use the <b>passive (受身)</b> or <b>〜てある</b>: <span lang="ja">本が読まれる・料理が作ってある</span></td></tr>
+  </table></div>
+
+  <h3>9. 見える・聞こえる are not passives</h3>
+  <p><span lang="ja">富士山が見える</span> (can be seen), <span lang="ja">音が聞こえる</span> (can be heard) are spontaneous (自発) verbs: the thing enters your sight or hearing by itself. They are not <span lang="ja">見られる・聞かれる</span> (be seen, be asked).</p>
+</div>
+</section>
+
+<!-- ============ map ============ -->
+<section class="panel" id="map" role="tabpanel" aria-labelledby="t-map" hidden>
+  <div class="mapgrid">
+    <div class="maplist">
+      <label for="mapSearch" class="eyebrow">Search (kanji or kana)</label>
+      <input id="mapSearch" class="search" type="search" placeholder="e.g. あげる, 焼" autocomplete="off" lang="ja">
+      <div id="mapList"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ drill ============ -->
+<section class="panel" id="drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+  <div class="settings">
+    <div class="srow"><span class="sl">Groups</span><div id="setGroups" class="srow"></div></div>
+    <div class="srow"><span class="sl">Types</span><div id="setTypes" class="srow"></div></div>
+    <div class="srow"><span class="sl">Answer</span><div id="setMode" class="srow"></div></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <div id="quiz"></div>
+  <div class="reset" id="resetRow"></div>
+</section>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const RAW = `1|上がる|あがる|上げる|あげる|rise／raise
+1|下がる|さがる|下げる|さげる|go down／lower
+1|始まる|はじまる|始める|はじめる|begin／begin (sth)
+1|決まる|きまる|決める|きめる|be decided／decide
+1|変わる|かわる|変える|かえる|change／change (sth)
+1|集まる|あつまる|集める|あつめる|gather／collect
+1|止まる|とまる|止める|とめる|stop／stop (sth)
+1|閉まる|しまる|閉める|しめる|close／close (sth)
+1|曲がる|まがる|曲げる|まげる|bend, turn／bend (sth)
+1|掛かる|かかる|掛ける|かける|hang／hang (sth)
+1|助かる|たすかる|助ける|たすける|be saved／save, help
+1|伝わる|つたわる|伝える|つたえる|be conveyed／convey
+1|加わる|くわわる|加える|くわえる|join／add
+1|見つかる|みつかる|見つける|みつける|be found／find
+1|儲かる|もうかる|儲ける|もうける|be profitable／make a profit
+1|受かる|うかる|受ける|うける|pass (an exam)／take (an exam)
+1|当たる|あたる|当てる|あてる|hit／hit (a target)
+1|重なる|かさなる|重ねる|かさねる|overlap／pile up
+1|混ざる|まざる|混ぜる|まぜる|get mixed／mix, stir
+1|埋まる|うまる|埋める|うめる|fill up／fill in
+1|温まる|あたたまる|温める|あたためる|warm up／heat
+1|固まる|かたまる|固める|かためる|harden／harden (sth)
+1|広がる|ひろがる|広げる|ひろげる|spread／spread out (sth)
+1|繋がる|つながる|繋げる|つなげる|be connected／connect
+2|戻る|もどる|戻す|もどす|return／put back
+2|直る|なおる|直す|なおす|get fixed／fix
+2|治る|なおる|治す|なおす|heal／cure
+2|回る|まわる|回す|まわす|turn／turn (sth)
+2|残る|のこる|残す|のこす|remain／leave (behind)
+2|返る|かえる|返す|かえす|come back／return (sth)
+2|帰る|かえる|帰す|かえす|go home／send home
+2|通る|とおる|通す|とおす|pass through／let through
+2|移る|うつる|移す|うつす|move／move (sth)
+2|渡る|わたる|渡す|わたす|cross／hand over
+2|起こる|おこる|起こす|おこす|happen／cause
+2|写る|うつる|写す|うつす|appear (in a photo)／photograph, copy
+2|映る|うつる|映す|うつす|be reflected／project, show
+2|下る|くだる|下す|くだす|go down／hand down
+3|動く|うごく|動かす|うごかす|move／move (sth)
+3|乾く|かわく|乾かす|かわかす|dry／dry (sth)
+3|沸く|わく|沸かす|わかす|boil／boil (water)
+3|驚く|おどろく|驚かす|おどろかす|be surprised／surprise
+3|飛ぶ|とぶ|飛ばす|とばす|fly／let fly
+3|減る|へる|減らす|へらす|decrease／reduce
+3|散る|ちる|散らす|ちらす|scatter／scatter (sth)
+3|鳴る|なる|鳴らす|ならす|ring／ring (sth)
+3|照る|てる|照らす|てらす|shine／light up
+3|済む|すむ|済ます|すます|be finished／get done
+3|冷える|ひえる|冷やす|ひやす|get cold／chill
+3|増える|ふえる|増やす|ふやす|increase／increase (sth)
+3|燃える|もえる|燃やす|もやす|burn／burn (sth)
+3|生える|はえる|生やす|はやす|grow (hair, plants)／grow (a beard)
+3|伸びる|のびる|伸ばす|のばす|stretch, grow／extend
+3|生きる|いきる|生かす|いかす|live／make use of
+3|濡れる|ぬれる|濡らす|ぬらす|get wet／wet
+3|焦げる|こげる|焦がす|こがす|get scorched／scorch
+3|流れる|ながれる|流す|ながす|flow／wash away
+3|溶ける|とける|溶かす|とかす|melt／dissolve
+3|逃げる|にげる|逃がす|にがす|escape／let escape
+3|負ける|まける|負かす|まかす|lose／defeat
+3|冷める|さめる|冷ます|さます|cool down／let cool
+3|覚める|さめる|覚ます|さます|wake up／wake (sb)
+3|慣れる|なれる|慣らす|ならす|get used to／accustom
+3|遅れる|おくれる|遅らす|おくらす|be late／delay
+3|寝る|ねる|寝かす|ねかす|sleep／put to sleep
+3|出る|でる|出す|だす|go out／take out
+3|消える|きえる|消す|けす|vanish／turn off
+3|隠れる|かくれる|隠す|かくす|hide／hide (sth)
+3|汚れる|よごれる|汚す|よごす|get dirty／soil
+3|倒れる|たおれる|倒す|たおす|fall over／knock down
+3|壊れる|こわれる|壊す|こわす|break／break (sth)
+3|離れる|はなれる|離す|はなす|move away／separate
+3|外れる|はずれる|外す|はずす|come off／remove
+3|崩れる|くずれる|崩す|くずす|collapse／break down, mess up
+4|落ちる|おちる|落とす|おとす|fall／drop
+4|起きる|おきる|起こす|おこす|get up／wake (sb)
+4|降りる|おりる|降ろす|おろす|get off／let off, unload
+4|下りる|おりる|下ろす|おろす|come down／take down
+4|滅びる|ほろびる|滅ぼす|ほろぼす|perish／destroy
+4|過ぎる|すぎる|過ごす|すごす|pass／spend (time)
+5A|開く|あく|開ける|あける|open／open (sth)
+5A|空く|あく|空ける|あける|become free／clear, vacate
+5A|付く|つく|付ける|つける|stick／attach
+5A|続く|つづく|続ける|つづける|continue／continue (sth)
+5A|届く|とどく|届ける|とどける|arrive／deliver
+5A|向く|むく|向ける|むける|face／turn (sth) toward
+5A|近づく|ちかづく|近づける|ちかづける|approach／bring closer
+5A|片付く|かたづく|片付ける|かたづける|be tidied／tidy up
+5A|立つ|たつ|立てる|たてる|stand／stand (sth) up
+5A|建つ|たつ|建てる|たてる|be built／build
+5A|育つ|そだつ|育てる|そだてる|grow up／raise
+5A|進む|すすむ|進める|すすめる|advance／push forward
+5A|沈む|しずむ|沈める|しずめる|sink／sink (sth)
+5A|縮む|ちぢむ|縮める|ちぢめる|shrink／shorten
+5A|緩む|ゆるむ|緩める|ゆるめる|loosen／loosen (sth)
+5A|痛む|いたむ|痛める|いためる|hurt, get damaged／injure
+5A|並ぶ|ならぶ|並べる|ならべる|line up／line (sth) up
+5A|浮かぶ|うかぶ|浮かべる|うかべる|float, come to mind／float (sth), call to mind
+5A|揃う|そろう|揃える|そろえる|be complete／gather, match
+5A|入る|はいる|入れる|いれる|enter／put in
+5B|割れる|われる|割る|わる|break, crack／break
+5B|切れる|きれる|切る|きる|snap, run out／cut
+5B|折れる|おれる|折る|おる|snap／fold, snap
+5B|破れる|やぶれる|破る|やぶる|tear／tear (sth)
+5B|取れる|とれる|取る|とる|come off／take
+5B|売れる|うれる|売る|うる|sell (well)／sell
+5B|焼ける|やける|焼く|やく|be grilled, burn／grill, bake
+5B|炊ける|たける|炊く|たく|(rice) be cooked／cook (rice)
+5B|抜ける|ぬける|抜く|ぬく|come out／pull out
+5B|解ける|とける|解く|とく|come undone／untie, solve
+5B|砕ける|くだける|砕く|くだく|shatter／crush
+5B|裂ける|さける|裂く|さく|split／rip
+5B|欠ける|かける|欠く|かく|chip, be missing／lack
+5B|剥ける|むける|剥く|むく|(skin) peel／peel
+5B|剥げる|はげる|剥ぐ|はぐ|peel off／strip off
+5B|擦れる|すれる|擦る|する|wear, rub／rub
+5B|千切れる|ちぎれる|千切る|ちぎる|tear off／tear off (sth)
+5B|捲れる|めくれる|捲る|めくる|turn up／turn over
+5B|破ける|やぶける|破く|やぶく|tear／tear (sth)
+X|乗る|のる|乗せる|のせる|ride／give a ride
+X|載る|のる|載せる|のせる|be printed／publish
+X|寄る|よる|寄せる|よせる|draw near／move (sth) closer
+X|合う|あう|合わせる|あわせる|fit, match／match (sth)
+X|似る|にる|似せる|にせる|resemble／imitate`;
+
+const G = {
+ '1': {name:'Group 1', formula:'-ar- ↔ -e-', jiEnd:'〜aる', taEnd:'〜eる', ex:0,
+   desc:'A root followed by -ar- (from 「ある」: exist, become) is the 自動詞; followed by -e- it is the 他動詞. A word whose reading ends in -aru (がる・まる・わる・かる・たる・なる・ざる) is almost always the 自動詞 of this group. This is the largest and most regular group.',
+   rule:'-aru is 自, -eru is 他'},
+ '2': {name:'Group 2', formula:'-r- ↔ -s-', jiEnd:'〜る', taEnd:'〜す', ex:0,
+   desc:'Same root, r versus s. -r- means it happens naturally; -s- (from 「す」: do) means someone does it. The two words differ only in the last sound: る ↔ す.',
+   rule:'る is 自, す is 他'},
+ '3': {name:'Group 3', formula:'＋ -as- / -yas- / -s-', jiEnd:'〜う・〜える・〜れる', taEnd:'〜かす・〜らす・〜やす・〜す', ex:0,
+   desc:'Adding -as- (or -yas-, -s-) after the root of the 自動詞 means “make it so.” So any word ending in 〜かす・〜らす・〜やす・〜がす is a 他動詞. The 自動詞 side may end in 〜う, 〜える or 〜れる.',
+   rule:'the one with す is 他'},
+ '4': {name:'Group 4', formula:'-i- ↔ -os-', jiEnd:'〜iる', taEnd:'〜おす', ex:0,
+   desc:'The 自動詞 is 〜iる (a 上一段 verb), the 他動詞 is 〜おす. -os- is still the s part, so again the one with す is the 他動詞.',
+   rule:'〜iる is 自, 〜おす is 他'},
+ '5A': {name:'Group 5A', formula:'base (自) + -e- → 他', jiEnd:'〜う (base)', taEnd:'〜える', ex:0,
+   desc:'The base word describes something that happens by itself (open, stick, continue, stand, grow), so the base word is the 自動詞. Adding -e- flips it into a 他動詞 meaning “make it happen.”',
+   rule:'happens by itself → the base is 自, +e is 他'},
+ '5B': {name:'Group 5B', formula:'base (他) + -e- → 自', jiEnd:'〜える', taEnd:'〜う (base)', ex:0,
+   desc:'The base word describes something a person does (smash, cut, grill, sell), so the base word is the 他動詞. Adding -e- flips it into a 自動詞 meaning “the result has appeared.” In this group the 自動詞 has exactly the same form as the base word’s potential form.',
+   rule:'takes a person’s hand → the base is 他, +e is 自 (= same form as the potential)'},
+ 'X': {name:'Exceptions', formula:'+ -as-e- (looks causative)', jiEnd:'〜う', taEnd:'〜せる', ex:1,
+   desc:'The 他動詞 side takes -as-e-, the same part the causative させる uses, so it looks like a causative form, but it is an independent 他動詞.',
+   rule:'〜せる is 他 (not a causative)'}
+};
+const GORDER = ['1','2','3','4','5A','5B','X'];
+const GODAN_RU = new Set(['入る','減る','切る','散る','照る','返る','帰る','千切る']);
+
+const PAIRS = RAW.trim().split('\n').map((l,i)=>{const [g,jk,jr,tk,tr,m]=l.split('|');return {id:i,g,ji:{k:jk,r:jr},ta:{k:tk,r:tr},m};});
+
+/* ---------------- kana / romaji ---------------- */
+const ROWS = {'う':'わいうえお','く':'かきくけこ','ぐ':'がぎぐげご','す':'さしすせそ','つ':'たちつてと','ぬ':'なにぬねの','ぶ':'ばびぶべぼ','む':'まみむめも','る':'らりるれろ'};
+const I_ROW = 'いきしちにひみりぎじぢびぴ', E_ROW = 'えけせてねへめれげぜでべぺ';
+function isIchidan(w){ if(GODAN_RU.has(w.k)) return false; const r=w.r; return r.endsWith('る') && r.length>=2 && (I_ROW.includes(r[r.length-2])||E_ROW.includes(r[r.length-2])); }
+function grade(s,last,idx){ return s.slice(0,-1)+ROWS[last][idx]; }
+function conj(w,kind){
+  const ichi=isIchidan(w);
+  const f=s=>{
+    const last=s[s.length-1], base=s.slice(0,-1);
+    if(ichi){ return {caus:base+'させる',pass:base+'られる',pot:base+'られる',te:base+'て'}[kind]; }
+    if(kind==='caus') return grade(s,last,0)+'せる';
+    if(kind==='pass') return grade(s,last,0)+'れる';
+    if(kind==='pot')  return grade(s,last,3)+'る';
+    if(kind==='te'){ if('うつる'.includes(last)) return base+'って'; if('むぶぬ'.includes(last)) return base+'んで'; if(last==='く') return base+'いて'; if(last==='ぐ') return base+'いで'; if(last==='す') return base+'して'; }
+  };
+  return {k:f(w.k), r:f(w.r)};
+}
+const teAru = w=>{const t=conj(w,'te');return {k:t.k+'ある',r:t.r+'ある'};};
+const teIru = w=>{const t=conj(w,'te');return {k:t.k+'いる',r:t.r+'いる'};};
+
+/* kunrei syllabary */
+const SYL = {}; // kana -> kunrei
+(function(){
+  const rows = {'':'あいうえお',k:'かきくけこ',s:'さしすせそ',t:'たちつてと',n:'なにぬねの',h:'はひふへほ',m:'まみむめも',r:'らりるれろ',g:'がぎぐげご',z:'ざじずぜぞ',d:'だぢづでど',b:'ばびぶべぼ',p:'ぱぴぷぺぽ'};
+  const v='aiueo';
+  for(const c in rows){ [...rows[c]].forEach((k,i)=>SYL[k]=c+v[i]); }
+  Object.assign(SYL,{'や':'ya','ゆ':'yu','よ':'yo','わ':'wa','を':'wo','ん':'n'});
+  const ys={'ゃ':'a','ゅ':'u','ょ':'o'};
+  for(const c of 'kgnhmrbpsztd'){ const ik=rows[c][1]; for(const y in ys) SYL[ik+y]=c+'y'+ys[y]; }
+})();
+function toRomaji(kana){
+  let out='';
+  for(let i=0;i<kana.length;i++){
+    const two=kana.slice(i,i+2);
+    if(SYL[two]&&two.length===2&&'ゃゅょ'.includes(two[1])){ out+=SYL[two]; i++; continue; }
+    const ch=kana[i];
+    if(ch==='っ'){ const nx=kana.slice(i+1,i+3); const r=(SYL[nx]&&'ゃゅょ'.includes(nx[1]))?SYL[nx]:(SYL[kana[i+1]]||''); out+=r[0]||''; continue; }
+    out+=SYL[ch]||ch;
+  }
+  return out;
+}
+/* romaji input -> hiragana (accepts Hepburn and Kunrei) */
+const R2K = {};
+for(const k in SYL){ if(k!=='ん') R2K[SYL[k]]=k; }
+Object.assign(R2K,{shi:'し',chi:'ち',tsu:'つ',fu:'ふ',ji:'じ',sha:'しゃ',shu:'しゅ',sho:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',ja:'じゃ',ju:'じゅ',jo:'じょ',jya:'じゃ',jyu:'じゅ',jyo:'じょ',zi:'じ',di:'ぢ',du:'づ',o:'お'});
+function romajiToKana(s){
+  s=s.toLowerCase(); let out='',i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c==="'"){i++;continue;}
+    if(c==='n'){ const nx=s[i+1]; if(nx==='n'){out+='ん';i+=2;continue;} if(!nx||!'aiueoy'.includes(nx)){out+='ん';i++;continue;} }
+    if(c===s[i+1] && /[bcdfghjkmprstwz]/.test(c)){ out+='っ'; i++; continue; }
+    let hit=false;
+    for(const L of [3,2,1]){ const p=s.slice(i,i+L); if(R2K[p]){ out+=R2K[p]; i+=L; hit=true; break; } }
+    if(!hit){ out+=c; i++; }
+  }
+  return out;
+}
+const kataToHira = s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+
+function splitRoot(p){
+  const a=toRomaji(p.ji.r), b=toRomaji(p.ta.r);
+  let n=0; while(n<a.length&&n<b.length&&a[n]===b[n]) n++;
+  return {root:a.slice(0,n), jiSuf:a.slice(n), taSuf:b.slice(n)};
+}
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- storage ---------------- */
+const KEY='jita-v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(STORE)); }catch(e){} }
+const STORE = Object.assign({boxes:{}, set:{groups:['1','2','3','4','5A','5B'], types:['toTa','toJi'], mode:'choice'}}, load());
+
+/* ---------------- tabs ---------------- */
+const TABS=['principle','roots','exceptions','map','drill'];
+function showTab(id){
+  if(!TABS.includes(id)) id='principle';
+  TABS.forEach(t=>{ document.getElementById(t).hidden = t!==id; document.getElementById('t-'+t).setAttribute('aria-selected', t===id?'true':'false'); });
+  if(id==='drill' && !CUR) nextQ();
+}
+TABS.forEach(t=>document.getElementById('t-'+t).addEventListener('click',()=>{ showTab(t); try{ history.replaceState(null,'','#'+t); }catch(e){} }));
+
+/* ---------------- principle: group blocks ---------------- */
+function chipHTML(p){ return `<button class="chip" data-pid="${p.id}" lang="ja">${esc(p.ji.k)}<span class="s">／</span>${esc(p.ta.k)}</button>`; }
+(function(){
+  const host=document.getElementById('groupBlocks');
+  host.innerHTML = GORDER.filter(g=>g!=='X').map(g=>{
+    const meta=G[g], list=PAIRS.filter(p=>p.g===g), p0=list[0], sp=splitRoot(p0);
+    const jiSide = g==='5B' ? 'eru' : '';
+    return `<div class="gblock">
+      <div class="ghead"><h3>${meta.name}</h3><span class="mono">${esc(meta.formula)}</span></div>
+      <p>${meta.desc}</p>
+      <div class="formula">${esc(sp.root)}- + <span class="ji">${esc(sp.jiSuf)}</span>  →  ${esc(toRomaji(p0.ji.r))}  ${esc(p0.ji.k)}   <span class="ji">自</span>
+${esc(sp.root)}- + <span class="ta">${esc(sp.taSuf)}</span>  →  ${esc(toRomaji(p0.ta.r))}  ${esc(p0.ta.k)}   <span class="ta">他</span></div>
+      <p><span class="tag ji">自 ${esc(meta.jiEnd)}</span> <span class="tag ta">他 ${esc(meta.taEnd)}</span> ${list.length} pairs:</p>
+      <div class="chips">${list.map(chipHTML).join('')}</div>
+    </div>`;
+  }).join('');
+})();
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-pid]'); if(!c) return;
+  const inMap = c.closest('#map');
+  selectPair(+c.dataset.pid);
+  if(!inMap){ showTab('map'); try{ history.replaceState(null,'','#map'); }catch(err){} window.scrollTo({top:0}); }
+});
+
+/* ---------------- roots table ---------------- */
+(function(){
+  const tb=document.querySelector('#rootTable tbody');
+  tb.innerHTML = PAIRS.map(p=>{
+    const sp=splitRoot(p);
+    const root = sp.root ? `<span class="rt">${esc(sp.root)}-</span>` : '<span class="ee">(sound change)</span>';
+    return `<tr data-pid="${p.id}" style="cursor:pointer">
+      <td>${G[p.g].name.replace('Group ','')}</td>
+      <td class="rootcell">${root}</td>
+      <td><span lang="ja">${esc(p.ji.k)}</span> <span class="mono ji">${esc(sp.root)}<b>${esc(sp.jiSuf)}</b></span></td>
+      <td><span lang="ja">${esc(p.ta.k)}</span> <span class="mono ta">${esc(sp.root)}<b>${esc(sp.taSuf)}</b></span></td>
+      <td>${esc(p.m)}</td></tr>`;
+  }).join('');
+})();
+
+/* ---------------- map ---------------- */
+let SEL = 0;
+function renderMapList(q=''){
+  q=kataToHira(q.trim());
+  const host=document.getElementById('mapList');
+  const html = GORDER.map(g=>{
+    const list=PAIRS.filter(p=>p.g===g && (!q || [p.ji.k,p.ji.r,p.ta.k,p.ta.r].some(s=>s.includes(q))));
+    if(!list.length) return '';
+    return `<h4>${G[g].name} <span class="mono">${esc(G[g].formula)}</span></h4><div class="chips">${list.map(p=>chipHTML(p).replace('class="chip"',`class="chip" aria-pressed="${p.id===SEL}"`)).join('')}</div>`;
+  }).join('');
+  host.innerHTML = html || '<p class="empty">Nothing found. Try typing part of the kana or kanji.</p>';
+}
+document.getElementById('mapSearch').addEventListener('input',e=>renderMapList(e.target.value));
+function cell(lab,sub,w,cls=''){ return `<div class="cell ${cls}"><div class="cl">${lab}</div><div class="cs">${sub}</div><div class="cw" lang="ja">${esc(w.k)}</div><div class="ck" lang="ja">${esc(w.r)}</div></div>`; }
+function selectPair(id){
+  SEL=id; const p=PAIRS[id], sp=splitRoot(p), meta=G[p.g];
+  const rm=(suf)=>`<span class="root">${esc(sp.root)}</span><span class="suf">${esc(suf)}</span>`;
+  let note = meta.rule;
+  if(p.g==='5B'){ note += `. Potential form: ${p.ta.k} → ${conj(p.ta,'pot').k} (“can …”), the same form as the 自動詞.`; }
+  document.getElementById('detail').innerHTML = `
+    <div class="eyebrow">${meta.name} · <span class="mono">${esc(meta.formula)}</span> · ${esc(p.m)}</div>
+    <div class="pairhead" style="margin-top:8px">
+      <div class="side ji"><div class="lab">自動詞</div><div class="w" lang="ja">${esc(p.ji.k)}</div><div class="kana" lang="ja">${esc(p.ji.r)}</div><div class="rm">${rm(sp.jiSuf)}</div></div>
+      <div class="side ta"><div class="lab">他動詞</div><div class="w" lang="ja">${esc(p.ta.k)}</div><div class="kana" lang="ja">${esc(p.ta.r)}</div><div class="rm">${rm(sp.taSuf)}</div></div>
+    </div>
+    <div class="axis">
+      <div class="ends"><span>◀ person present</span><span>person absent ▶</span></div>
+      <div class="cells">
+        ${cell('使役','have someone do it',conj(p.ta,'caus'))}
+        ${cell('他動詞','someone does it',p.ta,'ta')}
+        ${cell('〜てある','done on purpose by someone',teAru(p.ta))}
+        ${cell('受身','done to by someone',conj(p.ta,'pass'))}
+        ${cell('自動詞','happens naturally',p.ji,'ji')}
+        ${cell('〜ている','state after the change',teIru(p.ji))}
+      </div>
+    </div>
+    <p class="gnote">${esc(note)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="drillGroup" data-g="${p.g}">Practice ${meta.name} only</button></div>`;
+  renderMapList(document.getElementById('mapSearch').value);
+}
+document.getElementById('detail').addEventListener('click',e=>{
+  const b=e.target.closest('#drillGroup'); if(!b) return;
+  STORE.set.groups=[b.dataset.g]; save(); renderSettings(); CUR=null; showTab('drill'); try{ history.replaceState(null,'','#drill'); }catch(err){}
+});
+
+/* ---------------- drill ---------------- */
+const TYPES = {
+  toTa:{label:'自 → 他', ask:'What is its paired <b class="ta">他動詞</b>?', cls:'ta', from:p=>p.ji, ans:p=>p.ta,
+        pool:p=>[conj(p.ji,'caus'), conj(p.ta,'pass'), p.ji, teIru(p.ji)]},
+  toJi:{label:'他 → 自', ask:'What is its paired <b class="ji">自動詞</b>?', cls:'ji', from:p=>p.ta, ans:p=>p.ji,
+        pool:p=>[conj(p.ta,'pass'), p.ta, conj(p.ji,'caus'), conj(p.ta,'caus')]},
+  ukemi:{label:'他 → 受身', ask:'What is its <b>受身形</b> (passive)?', cls:'', from:p=>p.ta, ans:p=>conj(p.ta,'pass'),
+        pool:p=>[p.ji, conj(p.ta,'caus'), conj(p.ji,'pass'), conj(p.ta,'pot')]},
+  shieki:{label:'自 → 使役', ask:'What is its <b>使役形</b> (causative)?', cls:'', from:p=>p.ji, ans:p=>conj(p.ji,'caus'),
+        pool:p=>[p.ta, conj(p.ta,'caus'), conj(p.ta,'pass'), conj(p.ji,'pass')]}
+};
+const MODES = {choice:'Multiple choice', type:'Type the kana'};
+const W = [10,7,4,2,1,.5];
+let CUR=null, QN=0, RECENT=[], REQ=[], SES={n:0,ok:0,streak:0};
+
+function renderSettings(){
+  const s=STORE.set;
+  document.getElementById('setGroups').innerHTML = GORDER.map(g=>`<button class="tog" data-kind="groups" data-v="${g}" aria-pressed="${s.groups.includes(g)}">${G[g].name.replace('Group ','')}</button>`).join('');
+  document.getElementById('setTypes').innerHTML = Object.keys(TYPES).map(t=>`<button class="tog" data-kind="types" data-v="${t}" aria-pressed="${s.types.includes(t)}">${TYPES[t].label}</button>`).join('');
+  document.getElementById('setMode').innerHTML = Object.keys(MODES).map(m=>`<button class="tog" data-kind="mode" data-v="${m}" aria-pressed="${s.mode===m}">${MODES[m]}</button>`).join('');
+}
+document.querySelector('#drill .settings').addEventListener('click',e=>{
+  const b=e.target.closest('.tog'); if(!b) return;
+  const {kind,v}=b.dataset, s=STORE.set;
+  if(kind==='mode') s.mode=v;
+  else { const arr=s[kind]; const i=arr.indexOf(v); if(i>=0){ if(arr.length>1) arr.splice(i,1); } else arr.push(v); }
+  save(); renderSettings(); CUR=null; REQ=[]; nextQ();
+});
+
+function items(){ const s=STORE.set, out=[]; PAIRS.forEach(p=>{ if(s.groups.includes(p.g)) s.types.forEach(t=>out.push(p.id+':'+t)); }); return out; }
+function pick(){
+  const all=items(); if(!all.length) return null;
+  const due=REQ.findIndex(r=>r.due<=QN && all.includes(r.key));
+  if(due>=0){ return REQ.splice(due,1)[0].key; }
+  const cand=all.filter(k=>!RECENT.includes(k)); const pool=cand.length?cand:all;
+  let tot=0; const ws=pool.map(k=>{ const b=STORE.boxes[k]; const w=b===undefined?5:W[Math.min(b,5)]; tot+=w; return w; });
+  let r=Math.random()*tot; for(let i=0;i<pool.length;i++){ r-=ws[i]; if(r<=0) return pool[i]; }
+  return pool[pool.length-1];
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function renderStats(){
+  const all=items(); const m=all.filter(k=>(STORE.boxes[k]||0)>=3).length;
+  const acc = SES.n? Math.round(SES.ok/SES.n*100)+'%' : '—';
+  document.getElementById('stats').innerHTML = `<span>This session <b>${SES.ok}</b> / ${SES.n} (${acc})</span><span>Streak <b>${SES.streak}</b></span><span>Mastered <b>${m}</b> / ${all.length}</span>`;
+  document.getElementById('barFill').style.width = all.length? (m/all.length*100)+'%' : '0';
+}
+function nextQ(){
+  const key=pick(); const host=document.getElementById('quiz');
+  renderStats();
+  if(!key){ host.innerHTML='<p class="empty">Select at least one group and one question type.</p>'; CUR=null; return; }
+  QN++; RECENT.push(key); if(RECENT.length>4) RECENT.shift();
+  const [pid,t]=key.split(':'); const p=PAIRS[+pid], T=TYPES[t];
+  const q=T.from(p), a=T.ans(p);
+  CUR={key,p,t,a,done:false};
+  let opts=null;
+  if(STORE.set.mode==='choice'){
+    const seen=new Set([a.r]); const ds=[];
+    for(const w of T.pool(p)){ if(!seen.has(w.r)){ seen.add(w.r); ds.push(w); } if(ds.length===3) break; }
+    opts=shuffle([a,...ds]); CUR.opts=opts;
+  }
+  host.innerHTML = `<div class="qcard">
+    <div class="qtype ${T.cls}">${T.label} · ${G[p.g].name}</div>
+    <div class="qword" lang="ja"><ruby>${esc(q.k)}<rt>${esc(q.r)}</rt></ruby></div>
+    <div class="qask">${T.ask}</div>
+    ${opts ? `<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="n">${i+1}</span><span><span class="ow" lang="ja">${esc(o.k)}</span> <span class="ok" lang="ja">${esc(o.r)}</span></span></button>`).join('')}</div>`
+      : `<form class="typerow" id="typeForm" autocomplete="off"><input id="typeIn" lang="ja" placeholder="kana or romaji, e.g. ageru" aria-label="Answer"><button class="btn" type="submit">Check</button></form><div class="typehint">You can type hiragana, katakana, kanji or romaji (agaru / あがる).</div>`}
+    <div id="fb"></div>
+  </div>`;
+  if(opts){ host.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i))); }
+  else { const f=document.getElementById('typeForm'); f.addEventListener('submit',ev=>{ev.preventDefault(); answerTyped(document.getElementById('typeIn').value);}); document.getElementById('typeIn').focus({preventScroll:true}); }
+}
+function grade_(ok){
+  const k=CUR.key; const b=STORE.boxes[k];
+  if(ok){ STORE.boxes[k]=Math.min(5,(b===undefined?1:b+1)); SES.ok++; SES.streak++; }
+  else { STORE.boxes[k]=0; SES.streak=0; REQ.push({key:k,due:QN+3}); }
+  SES.n++; save(); CUR.done=true; renderStats();
+}
+function feedback(ok, given){
+  const p=CUR.p, sp=splitRoot(p), meta=G[p.g], a=CUR.a;
+  let why = `${meta.name} (<span class="mono">${esc(meta.formula)}</span>): ${esc(meta.rule)}.`;
+  if(CUR.t==='ukemi') why += ` The passive adds (ら)れる to the 他動詞; don’t confuse it with the 自動詞 ${esc(p.ji.k)}.`;
+  if(CUR.t==='shieki') why += ` The causative adds (さ)せる to the 自動詞; the paired 他動詞 is ${esc(p.ta.k)}.`;
+  if(CUR.t==='toJi' && given && given.r===conj(p.ta,'pass').r) why += ' You picked the passive (a person is behind it); behind a 自動詞 there is no one.';
+  if(CUR.t==='toTa' && given && given.r===conj(p.ji,'caus').r) why += ' You picked the causative (have someone else do it); the paired 他動詞 is a word of its own.';
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok?'good':'bad'}">
+    <div class="v">${ok?'Correct':'The answer is '+esc(a.k)+' ('+esc(a.r)+')'}</div>
+    <div class="pair" lang="ja"><span class="ji">${esc(p.ji.k)}</span> <span class="mono ji">${esc(sp.root)}·${esc(sp.jiSuf)}</span>　↔　<span class="ta">${esc(p.ta.k)}</span> <span class="mono ta">${esc(sp.root)}·${esc(sp.taSuf)}</span></div>
+    <div class="why">${why}</div>
+  </div>
+  <div class="next"><button class="btn" id="nextBtn">Next</button><span class="kbd">Enter to continue${STORE.set.mode==='choice'?', keys 1–4 to choose':''}</span></div>`;
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',nextQ); nb.focus({preventScroll:true});
+}
+function answer(i){
+  if(!CUR||CUR.done) return;
+  const o=CUR.opts[i], ok=o.r===CUR.a.r;
+  document.querySelectorAll('.opt').forEach((b,j)=>{ b.disabled=true; const w=CUR.opts[j]; if(w.r===CUR.a.r) b.classList.add('right'); else if(j===i) b.classList.add('wrong'); });
+  grade_(ok); feedback(ok,o);
+}
+function answerTyped(v){
+  if(!CUR||CUR.done) return;
+  v=v.trim(); if(!v) return;
+  let norm=kataToHira(v); if(/^[a-z' ]+$/i.test(norm)) norm=romajiToKana(norm.replace(/\s/g,''));
+  const zd = s=>s.replace(/づ/g,'ず').replace(/ぢ/g,'じ');
+  const ok = zd(norm)===zd(CUR.a.r) || v===CUR.a.k;
+  document.getElementById('typeIn').disabled=true;
+  grade_(ok); feedback(ok,null);
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('drill').hidden||!CUR) return;
+  if(CUR.done && (e.key==='Enter')){ if(document.activeElement && document.activeElement.id==='nextBtn') return; e.preventDefault(); nextQ(); return; }
+  if(!CUR.done && STORE.set.mode==='choice' && /^[1-4]$/.test(e.key) && CUR.opts[+e.key-1]){ answer(+e.key-1); }
+});
+/* reset with in-page confirm */
+function renderReset(confirming){
+  const r=document.getElementById('resetRow');
+  r.innerHTML = confirming
+    ? `<span>Clear all practice records?</span><button class="btn" id="rsYes">Clear</button><button class="btn ghost" id="rsNo">Cancel</button>`
+    : `<span>Progress is saved only in this browser.</span><button class="btn ghost" id="rsAsk">Clear practice records</button>`;
+  if(confirming){ document.getElementById('rsYes').onclick=()=>{ STORE.boxes={}; SES={n:0,ok:0,streak:0}; REQ=[]; save(); renderReset(false); renderStats(); }; document.getElementById('rsNo').onclick=()=>renderReset(false); }
+  else document.getElementById('rsAsk').onclick=()=>renderReset(true);
+}
+
+/* ---------------- boot ---------------- */
+renderSettings(); renderReset(false); renderMapList(); selectPair(0);
+showTab((location.hash||'').slice(1)||'principle');
+</script>
+
+</html>

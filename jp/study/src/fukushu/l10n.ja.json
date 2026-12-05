@@ -1,0 +1,14 @@
+{
+ "<title>日语文型・語彙 復習ノート</title>": "<title>日本語 文型・語彙 復習ノート</title>",
+ "<h1>日语文型・語彙　復習ノート</h1>": "<h1>日本語 文型・語彙　復習ノート</h1>",
+ "<p>把提问过的表达全部归类整理：第一部是有接续・连接作用的文型 23 组，第二部是一般词汇 18 组。每组是「区别表 → ○ × 例句 → 一句记法」，× 例句多是语法没错但场合或逻辑不对的说法。</p>": "<p>これまでに質問した表現をすべて分類・整理しました。第一部は接続・連結の働きを持つ文型 23 組、第二部は一般語彙 18 組です。各組は「比較表 → ○ × 例文 → ひと言で覚えるコツ」の構成で、×例文の多くは文法的には正しいものの、場面や論理が合わない言い方です。</p>",
+ "配套练习：<a href=\"/v/300/jp-setsuzoku-quiz2.html\" target=\"_top\">日语接续表达 400题（在线测验・第三套为本页内容）</a>　|　<a href=\"/v/t260924-h8rz/benseki.html\" target=\"_top\">接续表达 易混辨析</a>": "練習問題：<a href=\"/v/300/jp-setsuzoku-quiz2.html\" target=\"_top\">日本語の接続表現 400問（オンラインテスト・第 3 セットが本ページの内容）</a>　|　<a href=\"/v/t260924-h8rz/benseki.html\" target=\"_top\">接続表現 紛らわしい表現の使い分け</a>",
+ "<span>第一部 文型 23 组・第二部 語彙 18 组・120 个对照例句</span>": "<span>第一部 文型 23 組・第二部 語彙 18 組・対照例文 120</span>",
+ "<button class=\"top\" id=\"top\" aria-label=\"回到顶部\">": "<button class=\"top\" id=\"top\" aria-label=\"ページの先頭へ\">",
+ "<b>记法　</b>": "<b>覚え方　</b>",
+ "<div class=\"n\">${esc(zh)}</div>": "${zh?`<div class=\"n\">${esc(zh)}</div>`:\"\"}<div class=\"n tr\" lang=\"zh-CN\">${esc(cn)}</div><div class=\"n tr\" lang=\"en\">${esc(en)}</div>",
+ "body{margin:0;background:var(--paper);color:var(--ink);font-family:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;": "body{margin:0;background:var(--paper);color:var(--ink);font-family:\"Zen Kaku Gothic New\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",sans-serif;",
+ "s.ex.map(([ok,ja,zh])=>": "s.ex.map(([ok,ja,zh,cn,en])=>",
+ ">${esc(c)}</td>": ">${Array.isArray(c)?`<span class=\"gl\"><span lang=\"zh-CN\">${esc(c[0])}</span> · <span lang=\"en\">${esc(c[1])}</span></span>`:esc(c)}</td>",
+ ".e .n{font-size:13px;color:var(--sub);margin-top:3px}": ".e .n{font-size:13px;color:var(--sub);margin-top:3px}.e .n.tr{margin-top:1px}[lang=\"zh-CN\"]{font-family:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.gl{font-size:13px;color:var(--sub)}"
+}

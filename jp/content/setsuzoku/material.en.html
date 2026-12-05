@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japanese Connectives at a Glance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FBFCFA; --ink:#1C2A30; --sub:#5B6B70; --rule:#CFD8D3; --rule-soft:#E4EAE6;
+  --ai:#27466F; --ai-soft:#DCE5F0; --shu:#C23B2A; --shu-soft:#F6DED9; --midori:#2C7652; --midori-soft:#D9ECE1;
+  --kin:#9A6A1B; --kin-soft:#F5E9CF; --head:#1E3A5F;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#151C1F; --card:#1D262A; --ink:#E4EAE7; --sub:#98A7A3; --rule:#33413F; --rule-soft:#26312F;
+  --ai:#8FB0DC; --ai-soft:#24344A; --shu:#E9776A; --shu-soft:#452521; --midori:#6FC39A; --midori-soft:#1F3A2C;
+  --kin:#E0B35C; --kin-soft:#3D2F14; --head:#24344A;
+}}
+:root[data-theme="dark"]{
+  --paper:#151C1F; --card:#1D262A; --ink:#E4EAE7; --sub:#98A7A3; --rule:#33413F; --rule-soft:#26312F;
+  --ai:#8FB0DC; --ai-soft:#24344A; --shu:#E9776A; --shu-soft:#452521; --midori:#6FC39A; --midori-soft:#1F3A2C;
+  --kin:#E0B35C; --kin-soft:#3D2F14; --head:#24344A;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.6}
+[lang=ja],.ja{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
+header h1{margin:0 0 8px;font-size:27px;line-height:1.2;letter-spacing:.02em}
+header p{margin:0 0 8px;color:var(--sub);font-size:13.5px;max-width:80ch}
+header p b{color:var(--ink);font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px;align-items:center}
+.reg{display:inline-block;font-size:11px;line-height:1;padding:3px 5px;border-radius:3px;font-weight:700;font-family:"Zen Kaku Gothic New",sans-serif;vertical-align:1px;margin-right:2px}
+.reg.k{background:var(--shu-soft);color:var(--shu)}     /* 口 */
+.reg.s{background:var(--ai-soft);color:var(--ai)}       /* 書 */
+.reg.g{background:var(--kin-soft);color:var(--kin)}     /* 公 */
+.reg.o{background:var(--rule-soft);color:var(--sub)}    /* other */
+
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 0 10px;margin:14px -18px 10px;padding-left:18px;padding-right:18px;border-bottom:1px solid var(--rule)}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar input[type=search]{flex:1;min-width:200px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.bar label input[type=checkbox]{flex:none;min-width:0;margin:0}
+.bar .cnt{font-size:12.5px;color:var(--sub);white-space:nowrap;min-width:5em}
+.bar label{flex:none;font-size:13px;color:var(--sub);display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.bar .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.bar .chips a{font-size:12px;color:var(--ink);border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:3px 10px;text-decoration:none;white-space:nowrap}
+.bar .chips a:hover{border-color:var(--ai);color:var(--ai)}
+.bar .chips a.cur{background:var(--ai);border-color:var(--ai);color:var(--card)}
+
+section{margin-top:26px;scroll-margin-top:120px}
+section h2{margin:0;background:var(--head);color:#fff;font-size:16px;font-weight:600;padding:9px 14px;border-radius:8px 8px 0 0;display:flex;align-items:baseline;gap:10px}
+section h2 small{font-weight:400;font-size:12.5px;opacity:.75;margin-left:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:7px 10px;background:var(--ai-soft);border-bottom:1px solid var(--rule)}
+td{padding:9px 10px;vertical-align:top;border-bottom:1px solid var(--rule-soft);font-size:14px}
+tr:last-child td{border-bottom:0}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--paper) 45%,var(--card))}
+td.n{color:var(--sub);font-size:12px;width:2.2em;text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+td.e{font-weight:700;font-size:15px;width:11em;font-family:"Zen Kaku Gothic New",sans-serif}
+td.t{color:var(--sub);font-size:12.5px;width:6.5em}
+td.u{width:16em}
+td.u .en{display:block;font-family:"Noto Sans SC",-apple-system,"Helvetica Neue",sans-serif;font-size:12.5px;line-height:1.45;color:var(--midori);font-weight:600;margin-bottom:4px;letter-spacing:.005em}
+td.u .en i{font-style:normal;font-weight:400;font-size:11px;color:var(--sub);opacity:.95}
+body.hide-en td.u .en{filter:blur(5px);transition:filter .15s}
+body.hide-en td.u .en:hover{filter:none}
+td.x .ja{display:block;font-size:14.5px}
+td.x .zh{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+body.hide-zh td.x .zh{filter:blur(5px);transition:filter .15s}
+body.hide-zh td.x .zh:hover{filter:none}
+tr.hit td{background:var(--kin-soft)!important}
+tr.off{display:none}
+section.off{display:none}
+mark{background:var(--kin-soft);color:inherit;padding:0 1px;border-radius:2px}
+.note{margin-top:28px;border-left:3px solid var(--ai);background:var(--ai-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px}
+.none{margin-top:26px;padding:24px;text-align:center;color:var(--sub);border:1px dashed var(--rule);border-radius:8px}
+.foot{margin-top:24px;font-size:12px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:700px){
+  th{display:none}
+  table,tbody{display:block}
+  tr{display:grid;grid-template-columns:2.2em 1fr;gap:2px 8px;padding:10px 10px;border-bottom:1px solid var(--rule-soft)}
+  tr:nth-child(even){background:color-mix(in srgb,var(--paper) 45%,var(--card))}
+  tr:nth-child(even) td{background:transparent}
+  td{display:block;padding:0;border:0;width:auto!important;font-size:14px}
+  td.n{grid-row:1/span 4;padding-top:2px}
+  td.e{font-size:16px}
+  td.t{margin-top:-2px}
+  td.u{margin-top:4px}
+  td.x{margin-top:6px}
+}
+@media print{
+  .bar{display:none}
+  body{background:#fff;color:#000}
+  section{break-inside:avoid}
+  td.x .zh{filter:none!important}
+  td.u .en{filter:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Japanese Connectives at a Glance</h1>
+  <p>Three levels: <b>接続詞</b> (conjunctions: independent words at the start of a sentence that link two sentences, e.g. しかし), <b>接続助詞</b> (conjunctive particles: attach after a predicate and join two clauses into one sentence, e.g. ～が, ～ので), and <b>並立助詞 / 文型</b> (coordinating particles that link words, or fixed compound patterns, e.g. と, ～にもかかわらず). Within each table, entries run from most to least frequent.</p>
+  <div class="legend">Register: <span><span class="reg k">口</span>spoken</span><span><span class="reg s">書</span>written</span><span><span class="reg g">公</span>official / legal</span><span style="opacity:.8">Each entry has an English equivalent with its part of speech (conj. / prep. / adv. / phr. = set phrase); you can search in English too.</span></div>
+</header>
+
+<div class="bar">
+  <div class="row">
+    <input type="search" id="q" placeholder="Search expressions, usage, examples (Japanese or English)" aria-label="Search">
+    <span class="cnt" id="cnt"></span>
+    <label><input type="checkbox" id="he"> Hide equivalents</label>
+    <label><input type="checkbox" id="hz"> Hide translation</label>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div id="body"></div>
+<div class="none" id="none" hidden>No matching entries</div>
+
+<div class="note">The frequency order is a rough overall tendency drawn from corpora, and speech and writing differ a lot: in speech, でも／けど／から／たら dominate; in writing and official documents, が／しかし／ため／および／したがって are more common.</div>
+<div class="foot"><span><span id="total"></span> entries · 10 categories</span><span>Companion quiz: Japanese connectives, 100 questions</span></div>
+</div>
+
+<!-- tells the site search where this page's data lives: one entry per row,
+     headword = row[0], gloss = row[3], located by section + row number -->
+<script type="application/json" id="jp-search">
+{"var":"SECTIONS","key":0,"en":6,"gloss":3,"ex":[4,5],"label":"{a} · {i}"}
+</script>
+<script>
+// [expr, type, registers[], usage, ja, translation, english]
+const SECTIONS = [
+["1. Coordination & Listing","並列・列挙",[
+["と","並立助詞",[],"Lists the items exhaustively (all of them)","机の上に本とペンがある。","There is a book and a pen on the desk.","and (conj.); with (prep.)"],
+["～て／～で","接続助詞",[],"The most neutral way to join clauses; works with adjectives, nouns and verbs","この部屋は広くて明るい。","This room is spacious and bright.","and (conj.)"],
+["や（～など）","並立助詞",[],"Names only a few items, implying there are others","引き出しに切手やはがきなどが入っている。","The drawer has stamps, postcards and so on in it.","and (conj.); among others (phr.)"],
+["～し（～し）","接続助詞",[],"Lists qualities or reasons, usually with an evaluation","この店は安いし、料理もうまい。","This place is cheap, and the food is good too.","and (conj.); for one thing (phr.)"],
+["～も～も","副助詞",[],"Puts も on each item: the same holds for both","兄も弟も医者だ。","Both my older and my younger brother are doctors.","both ... and (phr.)"],
+["連用中止形（～く／～であり／ます-stem）","接続助詞 (written)",["書"],"The standard way to join clauses in reports, papers and business documents","当社は東京に本社を置き、大阪に支店を持つ。","Our company has its head office in Tokyo and a branch in Osaka.","and, while also (conj.)"],
+["～たり～たり（する）","接続助詞",[],"Gives a few actions as examples","休みの日は本を読んだり、映画を見たりする。","On my days off I read books, watch films, that sort of thing.","do things like ... and ... (phr.)"],
+["とか（～とか）","並立助詞",["口"],"Casual spoken version of や; loose listing","週末は掃除とか買い物とかで終わる。","My weekends go by on cleaning, shopping and stuff.","like, and stuff, and that (phr.)"],
+["および","接続詞",["書", "公"],"Formal “and” between nouns","氏名および住所を記入してください。","Please fill in your name and address.","and (conj.); as well as (prep.)"],
+["かつ","接続詞",["書", "公"],"“And at the same time”; logic and law","安全かつ迅速に処理する。","Handle it safely and promptly.","and, and at the same time (conj.)"],
+["ならびに","接続詞",["公"],"Formal “and”; in statutes 「A及びB並びにC」, 並びに joins the larger level","役員ならびに従業員に通知する。","Notify the directors and the employees.","and (conj.); along with (prep.)"],
+]],
+["2. Addition","添加・累加",[
+["そして","接続詞",[],"Spoken and written alike (also the most common connective for “and then”)","彼は医者であり、そして作家でもある。","He is a doctor, and also a writer.","and, and also (conj.)"],
+["また","接続詞",[],"Adds information of the same kind; slightly written","彼は英語が話せる。また、中国語も少しできる。","He can speak English. He can also speak a little Chinese.","also, as well (adv.)"],
+["それに","接続詞",["口"],"Adds another point","この部屋は狭い。それに、日当たりも悪い。","This room is small. Besides, it doesn't get much sun.","besides, plus (adv.)"],
+["さらに","接続詞",[],"Goes a step further in degree","売上が伸び、さらに利益率も改善した。","Sales grew, and the profit margin improved further as well.","furthermore, even more, further (adv.)"],
+["しかも","接続詞",[],"Stresses the addition, often with a sense of surprise","彼は仕事が速い。しかも正確だ。","He works fast. And he's accurate, too.","what's more, on top of that (adv.)"],
+["それから","接続詞",["口"],"Tacks on something more","牛乳と卵を買ってきて。それから、パンも。","Pick up milk and eggs. Oh, and some bread too.","oh and, and another thing (adv.)"],
+["～だけでなく／～ばかりでなく（～も）","文型",[],"“Not just A — B as well”","彼は日本語だけでなく、英語も話せる。","He speaks not only Japanese but also English.","not only ... but also (phr.)"],
+["その上","接続詞",["書"],"Adds a further point; slightly literary","道に迷い、その上雨まで降ってきた。","I got lost, and on top of that it started to rain.","moreover, additionally (adv.)"],
+["～上に","文型",[],"Clause-level “not only … but also”","この店は安い上に、量も多い。","This place is not only cheap, the portions are big too.","on top of, over and above (prep.)"],
+["～に加えて／加えて","文型・接続詞",["書"],"“Besides A, also B”","語学力に加えて、交渉力も求められる。","Negotiating skills are required in addition to language ability.","in addition to (prep.); in addition (adv.)"],
+["～のみならず／～ばかりか","文型",["書"],"Strong “not only … but even”","彼は国内のみならず、海外でも有名だ。","He is famous not only at home but abroad as well.","not merely ... but even (phr.)"],
+["それどころか","接続詞",[],"Escalation plus reversal: far from that, the opposite","薬を飲んでも治らない。それどころか、悪化した。","The medicine didn't help. If anything, it got worse.","if anything, far from it (adv.)"],
+]],
+["3. Contrast & Concession","逆接・譲歩",[
+["～が","接続助詞",[],"The most common and most neutral “but”; also a lead-in before the main point (前置きの「が」)","行きたいが、時間がない。","I'd like to go, but I don't have time.","but, though (conj.)"],
+["～けど／～けれど／～けれども","接続助詞",["口"],"けど is the most casual, けれども the most formal","高いけど、買う。","It's expensive, but I'll buy it.","but, though (conj.)"],
+["でも／だけど／ですが","接続詞",["口"],"Sentence-initial “but”; ですが in polite speech","疲れた。でも、まだ終わっていない。","I'm tired. But I'm not done yet.","but (conj.)"],
+["しかし","接続詞",["書"],"The standard “however”; more formal: しかしながら","計画は完璧だった。しかし、実行は難しかった。","The plan was perfect. However, carrying it out was hard.","however, yet (conj.)"],
+["～ても／～でも","接続助詞",[],"Concessive condition","雨が降っても、試合は行う。","Even if it rains, the match will go ahead.","even if, no matter (conj.)"],
+["～のに","接続助詞",[],"Expresses dissatisfaction or surprise; the second clause can't be a volition or command","約束したのに、来なかった。","We'd agreed to meet, yet he didn't come.","although, even though (conj.)"],
+["だが","接続詞",["書"],"“But” in plain-style writing","理論は正しい。だが、証拠がない。","The theory is correct. But there is no evidence.","but, yet (conj.)"],
+["ところが","接続詞",[],"Introduces an unexpected fact","晴れると思った。ところが、大雨になった。","I thought it would clear up. Instead, it poured.","however, but then (conj.)"],
+["ただし","接続詞",[],"Adds a condition or exception; common in notices","入場無料。ただし、予約が必要です。","Admission free. However, booking is required.","however, except that (conj.)"],
+["それでも","接続詞",[],"Despite what was just said","何度も失敗した。それでも、諦めなかった。","I failed many times. Even so, I didn't give up.","even so, still, nevertheless (conj.)"],
+["～ながら（も）","接続助詞",["書"],"Attaches to the ます-stem, ている or nouns","知っていながら、黙っていた。","He knew, yet kept quiet.","even while (conj.); despite -ing (prep.)"],
+["～ものの","接続助詞",["書"],"“Although … (but)”","参加したものの、何も発言しなかった。","I took part, but didn't say a word.","although, albeit (conj.)"],
+["～にもかかわらず","文型",["書"],"Formal concession","悪天候にもかかわらず、多くの人が集まった。","Despite the bad weather, a lot of people turned up.","despite, in spite of (prep.); although (conj.)"],
+["とはいえ","接続詞・文型",[],"Granting what was just said","便利だ。とはいえ、費用が高い。","It's convenient. That said, it's expensive.","that said, having said that (conj.)"],
+["それなのに／なのに","接続詞",["口"],"With strong feeling","一生懸命練習した。それなのに、負けた。","I practised as hard as I could. And yet I lost.","and yet, but still (conj.)"],
+["～くせに","接続助詞",["口"],"Reproachful, pejorative","知っているくせに、教えてくれない。","He knows, yet he won't tell me.","even though, and yet (conj.)"],
+]],
+["4. Cause & Consequence","順接・因果",[
+["～から","接続助詞",["口"],"Subjective reason; the second clause can be a volition, command or conjecture","時間がないから、急ごう。","We're short on time, so let's hurry.","because, since (conj.)"],
+["～ので","接続助詞",[],"Objective, softer reason; preferred in formal situations","体調が悪いので、今日は休みます。","I'm not feeling well, so I'll take today off.","as, given that (conj.)"],
+["～て／名詞＋で","接続助詞・格助詞",[],"Cause, followed by a non-volitional result (feeling, ability, state)","遅れてすみません。／風邪で休んだ。","Sorry I'm late. / I stayed home with a cold.","out of, from (prep.); from -ing (phr.)"],
+["だから／ですから","接続詞",["口"],"Introduces the consequence; ですから is the polite form","明日は試験だ。だから、今夜は勉強する。","There's an exam tomorrow, so I'm studying tonight.","so, that's why (conj.)"],
+["それで","接続詞",[],"Narrates cause and effect; also used to prompt “and then?”","電車が止まった。それで、遅刻した。","The train stopped. So I was late.","and so, so then (conj.)"],
+["～ため（に）","文型",["書"],"Objective cause; after noun＋の or the た-form","事故のため、電車が遅れています。","Trains are running late because of an accident.","because of, owing to (prep.)"],
+["そのため","接続詞",["書"],"States the consequence of the previous sentence","台風が接近している。そのため、全便欠航となった。","A typhoon is approaching. As a result, all flights have been cancelled.","for that reason, which is why (conj.)"],
+["したがって","接続詞",["書"],"Logical inference; formal","条件を満たしていない。したがって、申請は認められない。","The requirements are not met. The application therefore cannot be approved.","therefore, thus (conj.)"],
+["そこで","接続詞",[],"Taking action in response to the situation","資金が足りない。そこで、銀行に相談した。","We were short of funds. So we went to the bank for advice.","thereupon, in response (conj.)"],
+["すると","接続詞",[],"What happens right after; narrates a discovery","ボタンを押した。すると、ドアが開いた。","I pressed the button. At that, the door opened.","whereupon, at which point (conj.)"],
+["なぜなら（～からだ）／というのも","接続詞",["書"],"Conclusion first, then the reason","彼を推薦する。なぜなら、経験が豊富だからだ。","I recommend him. That's because he has a lot of experience.","this is because, the reason is (conj.)"],
+["よって／ゆえに","接続詞",["公"],"Law, certificates, logic","証拠が不十分である。よって、無罪とする。","The evidence is insufficient. The defendant is therefore found not guilty.","hence, accordingly (conj.)"],
+["～おかげで／～せいで","文型",[],"Credit for a good result / blame for a bad one","先生のおかげで合格した。／渋滞のせいで遅れた。","I passed thanks to my teacher. / I was late because of the traffic.","thanks to, on account of (prep.)"],
+["～により／～によって","文型",["書"],"Objective cause","地震により、道路が通行止めになった。","The road was closed because of the earthquake.","due to, as a result of (prep.)"],
+["その結果","接続詞",["書"],"States the outcome","毎日練習した。その結果、優勝できた。","I practised every day. As a result, I won the championship.","as a result, consequently (conj.)"],
+["だって","接続詞",["口"],"Excuses, whining","行きたくない。だって、寒いんだもん。","I don't want to go. I mean, it's cold!","'cause, but I mean (conj.)"],
+]],
+["5. Sequence & Time","継起・時間",[
+["～て","接続助詞",[],"The basic form for actions in sequence","手を洗って、ご飯を食べる。","I wash my hands and then eat.","and, and then (conj.)"],
+["～てから","接続助詞",[],"Stresses the order: first A, then B","仕事が終わってから、飲みに行こう。","Let's go for a drink after work.","after (conj.); after -ing (prep.)"],
+["それから","接続詞",["口"],"“Then”, in narration","駅で切符を買った。それから、ホームに向かった。","I bought a ticket at the station. Then I headed for the platform.","then, after that (adv.)"],
+["そして","接続詞",[],"“Then, next”; spoken and written alike","家を出た。そして、駅に向かった。","I left the house. Then I headed for the station.","and then, next (conj.)"],
+["～たら","接続助詞",[],"“When … (I found that / then)”","家に帰ったら、手紙が届いていた。","When I got home, a letter had arrived.","when, once (conj.)"],
+["～と","接続助詞",[],"Something that happens or is found right after","ドアを開けると、猫がいた。","When I opened the door, there was a cat.","when, as soon as (conj.)"],
+["～前に／～た後（で）","文型",[],"The order of two actions","寝る前に歯を磨く。／食事をした後で薬を飲む。","I brush my teeth before going to bed. / I take the medicine after eating.","before, after (conj.); before, after (prep.)"],
+["～ながら","接続助詞",[],"Two actions at the same time","音楽を聞きながら、勉強する。","I study while listening to music.","while, as (conj.)"],
+["～とき（に）","文型",[],"The point in time when something happens","日本に行くとき、カメラを買った。","I bought a camera when I went to Japan.","when (conj.); at the time of (prep.)"],
+["まず／次に／最後に","接続詞（副詞）",[],"Explaining steps","まず材料を切る。次に炒める。最後に味をつける。","First, cut the ingredients. Next, stir-fry them. Finally, season.","first, next, finally (adv.)"],
+["その後（で）","接続詞",["書"],"What happened next","会議は正午に終了した。その後、昼食会が開かれた。","The meeting ended at noon. After that, a luncheon was held.","afterwards, subsequently (adv.)"],
+["～たとたん（に）","文型",[],"Something sudden right after","ドアを開けたとたん、猫が飛び出した。","The moment I opened the door, the cat dashed out.","the moment, the instant (conj.)"],
+["～うちに","文型",[],"While the state still lasts","温かいうちに食べてください。","Please eat it while it's warm.","while, while still (conj.)"],
+["～間（に）","文型",[],"During a period","留守の間に、荷物が届いた。","A parcel arrived while I was out.","while (conj.); during (prep.)"],
+["～次第","文型",["書", "business"],"Right after something happens","詳細が分かり次第、ご連絡します。","We will contact you as soon as we know the details.","as soon as (conj.); upon (prep.)"],
+["続いて／引き続き","接続詞",[],"“Next”, in meetings and broadcasts","続いて、社長からご挨拶をいただきます。","Next, we will have a few words from our president.","following that, continuing (adv.)"],
+]],
+["6. Condition & Supposition","条件・仮定",[
+["～たら","接続助詞",[],"The most versatile “if” in speech; often with もし","雨が降ったら、中止します。","If it rains, we'll call it off.","if, if ever (conj.)"],
+["～ば","接続助詞",[],"Leans written, general rules; limits on volition or command in the second clause","安ければ、買います。","If it's cheap, I'll buy it.","if, provided that (conj.)"],
+["～と","接続助詞",[],"Inevitable result; the second clause can't be a volition or command","春になると、桜が咲く。","When spring comes, the cherry trees bloom.","if, whenever (conj.)"],
+["～なら","接続助詞",[],"Takes what the other person said as the premise; used for advice","京都に行くなら、金閣寺がおすすめだ。","If you're going to Kyoto, I recommend Kinkaku-ji.","if (conj.); as for, speaking of (prep.)"],
+["それなら／それでは／じゃあ","接続詞",[],"Picks up what the other person just said","「明日は休みです。」「それなら、ゆっくり休んでください。」","“I'm off tomorrow.” “In that case, have a good rest.”","then, in that case, if so (conj.)"],
+["～場合（は／には）","文型",["書", "公"],"Formal condition","遅れる場合は、ご連絡ください。","If you are going to be late, please let us know.","in the event that (conj.); in case of (prep.)"],
+["～ないと／～なければ","接続助詞",[],"“If not …”","急がないと、間に合わない。","If we don't hurry, we won't make it.","unless, if ... not (conj.)"],
+["～限り（は）","文型",[],"The condition holds for as long as …","努力する限り、チャンスはある。","As long as you keep trying, there's a chance.","so long as, as far as (conj.)"],
+["～さえ～ば","文型",[],"Stresses a single sufficient condition","薬さえ飲めば、治る。","Just take the medicine and you'll get better.","all you need is (phr.); as long as (conj.)"],
+["そうすれば／そうしたら","接続詞",[],"“If you do that”","毎日復習しなさい。そうすれば、忘れない。","Review every day. That way, you won't forget.","then, that way (conj.)"],
+["さもないと／さもなければ","接続詞",["書"],"“Or else”","今すぐ出発しなさい。さもないと、間に合わない。","Leave right now. Otherwise you won't make it.","otherwise, failing that (conj.)"],
+["～としたら／～とすれば／～とすると","文型",[],"Hypothetical","引っ越すとしたら、どこがいい？","Supposing we moved, where would be a good place?","supposing, assuming that (conj.)"],
+]],
+["7. Choice & Comparison","選択・対比",[
+["～か（～か）","並立助詞",[],"Spoken and written alike","コーヒーか紅茶を選んでください。","Please choose coffee or tea.","or, either ... or (conj.)"],
+["それとも","接続詞",[],"Only in questions","歩いて行く？それとも、タクシーを呼ぶ？","Shall we walk? Or call a taxi?","or, or is it (conj.)"],
+["または","接続詞",["書"],"Written “or”","電話またはメールでご連絡ください。","Please contact us by phone or email.","or (conj.); alternatively (adv.)"],
+["あるいは","接続詞",["書"],"“Or”, also “perhaps”","電車、あるいはバスで行く。","I'll go by train or by bus.","or (conj.); perhaps, possibly (adv.)"],
+["一方（で）／それに対して","接続詞",["書"],"Contrasts two facts","都市の人口は増えている。一方、地方は減っている。","Urban populations are growing. Meanwhile, rural ones are shrinking.","on the other hand (phr.); meanwhile (adv.)"],
+["～に対して","文型",[],"Clause-level contrast","兄は活発なのに対して、弟は静かだ。","The older brother is lively, whereas the younger one is quiet.","whereas, while (conj.); as opposed to (prep.)"],
+["逆に／反対に","接続詞",[],"The reverse, contrary to expectation","注意したら、逆に怒られた。","When I warned him, I got told off instead.","conversely, instead, on the contrary (adv.)"],
+["もしくは","接続詞",["公"],"Official “or”","印鑑もしくは署名が必要です。","A seal or a signature is required.","or (conj.)"],
+["むしろ／～というより","接続詞・文型",[],"“Not so much A as B”","安いというより、むしろ安すぎて不安だ。","It's not so much cheap as so cheap it makes me uneasy.","if anything (adv.); rather than (prep.)"],
+["～に比べて","文型",[],"Comparison with a reference point","去年に比べて、売上が伸びた。","Sales grew compared with last year.","compared with, compared to (prep.)"],
+["～にしろ～にしろ／～にせよ","文型",["書"],"“Whether A or B”","行くにしろ行かないにしろ、早く決めてほしい。","Whether you go or not, I'd like you to decide soon.","whether ... or (conj.); either way (phr.)"],
+["ないし（は）","接続詞",["公"],"“Or”; also “from … to” (a range)","委任状ないし契約書の写しを添付する。／三日ないし五日かかる。","Attach the letter of attorney or a copy of the contract. / It takes three to five days.","or (conj.); to, through (prep.)"],
+]],
+["8. Explanation, Supplement, Rephrasing & Examples","説明・補足・換言・例示",[
+["例えば","接続詞",[],"Gives an example","果物、例えばりんごやみかんが好きだ。","I like fruit, for example apples and mandarins.","for example, for instance (adv.)"],
+["つまり","接続詞",[],"Sums up or rephrases","彼は父の弟、つまり私の叔父だ。","He's my father's younger brother — in other words, my uncle.","in other words, that is (conj.)"],
+["なお","接続詞",["書", "公"],"Adds a supplementary note","会議は10時開始です。なお、資料は当日配布します。","The meeting starts at 10. Please note that the handouts will be given out on the day.","note that, please note (adv.)"],
+["ちなみに","接続詞",["口"],"An aside","彼は独身だ。ちなみに、私もだ。","He's single. Incidentally, so am I.","incidentally, for reference (adv.)"],
+["実は","接続詞（副詞）",[],"Reveals the real situation","実は、会社を辞めようと思っている。","Actually, I'm thinking of quitting my job.","actually, in fact (adv.)"],
+["すなわち","接続詞",["書"],"Formal rephrasing","日本の首都、すなわち東京。","The capital of Japan, namely Tokyo.","namely, that is to say (conj.)"],
+["要するに","接続詞",[],"Sums up","要するに、金が足りないということだ。","In short, there isn't enough money.","in short, to sum up (adv.)"],
+["具体的には","接続詞",[],"Gets specific","改善が必要だ。具体的には、納期の短縮だ。","Improvements are needed — specifically, shorter delivery times.","specifically, in concrete terms (adv.)"],
+["言い換えれば／言い換えると","接続詞",[],"Rephrases","顧客第一とは、言い換えれば、売上より信頼を優先することだ。","“Customer first”, put another way, means putting trust before sales.","put another way, to rephrase (phr.)"],
+["もっとも","接続詞",[],"Adds a qualification","彼は優秀だ。もっとも、欠点もないわけではない。","He's excellent. Admittedly, he's not without his faults.","admittedly, then again (conj.)"],
+["～といった／～など","文型",[],"Gives examples: “… and so on”","東京や大阪といった大都市","big cities such as Tokyo and Osaka","such as (prep.); etc., and the like (phr.)"],
+["ということは","接続詞",[],"Draws an inference","返事がない。ということは、断られたのだろう。","There's no reply. That means they've probably said no.","which means, so that means (phr.)"],
+]],
+["9. Changing the Topic & Summing Up","転換・結論",[
+["ところで","接続詞",[],"Changes the subject; more tactful: 話は変わりますが","ところで、来週の予定は決まりましたか。","By the way, have next week's plans been settled?","by the way, on another note (adv.)"],
+["では／それでは／じゃあ","接続詞",[],"Moves to the next step or wraps up","では、始めましょう。","Well then, let's begin.","well then, all right then (conj.)"],
+["さて","接続詞",["書"],"Switches paragraphs in speeches and writing","さて、本題に入ろう。","Now, let's get to the main point.","now, now then (adv.)"],
+["そういえば","接続詞",["口"],"Raises something brought to mind by association","そういえば、鍵はどこに置いたっけ。","Come to think of it, where did I put the keys?","come to think of it, that reminds me (phr.)"],
+["とにかく","接続詞（副詞）",[],"Whatever the case","とにかく、やってみよう。","Anyway, let's give it a try.","anyway, at any rate (adv.)"],
+["いずれにしても／いずれにせよ／どちらにしても","接続詞",[],"Wraps up","いずれにせよ、決断は必要だ。","Either way, a decision has to be made.","either way, in any case, regardless (adv.)"],
+["このように／以上のように","接続詞",["書"],"Summarizes what was said above","このように、AIは業務効率を大きく高める。","In this way, AI greatly raises work efficiency.","in this way, as shown above (adv.)"],
+["結局","接続詞（副詞）",[],"The final outcome","結局、何も決まらなかった。","In the end, nothing was decided.","in the end, after all, ultimately (adv.)"],
+["それはさておき／それはそうと","接続詞",[],"Brings the talk back to the topic","それはさておき、次の議題に移ろう。","That aside, let's move on to the next item.","that aside, moving on (phr.)"],
+]],
+["10. Purpose","目的",[
+["～ために","文型",[],"After a volitional verb or noun＋の","留学するために、お金を貯めている。","I'm saving money to study abroad.","in order to (conj.); for (prep.)"],
+["～ように","接続助詞",[],"“So that one can …”; after potential forms, negatives and non-volitional verbs","忘れないように、メモした。","I made a note so I wouldn't forget.","so that, so as not to (conj.)"],
+["～のに","文型",[],"Followed by 便利・必要・使う・かかる, etc.","この道具は瓶を開けるのに便利だ。","This tool is handy for opening bottles.","for -ing, for the purpose of (prep.)"],
+["～には","文型",[],"“To … (you have to)”","合格するには、毎日勉強するしかない。","The only way to pass is to study every day.","if you are to, if you want to (conj.)"],
+["～べく","文型",["書"],"Stiff written style","目標を達成すべく、全力を尽くす。","We will do our utmost to achieve the goal.","so as to (conj.); with a view to (prep.)"],
+]],
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const REG={"口":"k","書":"s","公":"g"};
+const regHTML=r=>r.map(x=>`<span class="reg ${REG[x]||"o"}">${esc(x)}</span>`).join("");
+// "despite, in spite of (prep.); although (conj.)" → the part-of-speech tags go quiet
+const enHTML=s=>esc(s).replace(/\(([^)]+)\)/g,'<i>$1</i>');
+const ZH=["1","2","3","4","5","6","7","8","9","10"];
+
+// render once
+let total=0;
+$("body").innerHTML=SECTIONS.map((s,si)=>{
+  const [zh,ja,rows]=s;total+=rows.length;
+  return `<section id="s${si+1}"><h2>${esc(zh)}<span class="ja" lang="ja" style="font-weight:400;opacity:.85">（${esc(ja)}）</span><small>${rows.length} entries</small></h2>
+  <table><thead><tr><th>#</th><th>Expression</th><th>Type</th><th>English & usage</th><th>Example</th></tr></thead><tbody>${rows.map((r,i)=>{
+    const [e,t,reg,u,jp,cn,en]=r;
+    return `<tr data-s="${si}" data-i="${i}"><td class="n">${i+1}</td><td class="e" lang="ja" data-f>${esc(e)}</td><td class="t">${esc(t)}</td><td class="u" data-f>${en?`<span class="en" lang="en">${enHTML(en)}</span>`:""}${regHTML(reg)}${esc(u)}</td><td class="x"><span class="ja" lang="ja" data-f>${esc(jp)}</span><span class="zh" data-f>${esc(cn)}</span></td></tr>`}).join("")}</tbody></table></section>`}).join("");
+$("total").textContent=total;
+$("chips").innerHTML=SECTIONS.map((s,i)=>`<a href="#s${i+1}" data-s="${i}">${ZH[i]} ${esc(s[0].replace(/^\d+\.\s*/,""))}</a>`).join("");
+
+// search
+const rows=[...document.querySelectorAll("tbody tr")];
+const secs=[...document.querySelectorAll("section")];
+const texts=rows.map(tr=>tr.textContent.toLowerCase());
+const orig=rows.map(tr=>[...tr.querySelectorAll("[data-f]")].map(el=>el.innerHTML));
+function search(q){
+  q=q.trim().toLowerCase();
+  let n=0;const alive=new Set();
+  rows.forEach((tr,k)=>{
+    const els=tr.querySelectorAll("[data-f]");
+    if(!q){tr.classList.remove("off","hit");els.forEach((el,j)=>el.innerHTML=orig[k][j]);alive.add(tr.dataset.s);n++;return}
+    const hit=texts[k].includes(q);
+    tr.classList.toggle("off",!hit);tr.classList.toggle("hit",hit);
+    if(hit){n++;alive.add(tr.dataset.s);
+      els.forEach((el,j)=>{const html=orig[k][j];
+        // highlight in text nodes only (skip tags)
+        el.innerHTML=html.replace(/>([^<]+)</g,(m,txt)=>">"+txt.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),x=>`<mark>${x}</mark>`)+"<").replace(/^([^<]+)/,txt=>txt.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),x=>`<mark>${x}</mark>`))});
+    }else els.forEach((el,j)=>el.innerHTML=orig[k][j]);
+  });
+  secs.forEach((s,i)=>s.classList.toggle("off",!!q&&!alive.has(String(i))));
+  $("cnt").textContent=q?`${n} / ${total}`:"";
+  $("none").hidden=n>0;
+}
+$("q").addEventListener("input",e=>search(e.target.value));
+function mask(id,cls,key){
+  $(id).addEventListener("change",e=>{document.body.classList.toggle(cls,e.target.checked);try{localStorage.setItem(key,e.target.checked?"1":"")}catch(_){}});
+  try{if(localStorage.getItem(key)){$(id).checked=true;document.body.classList.add(cls)}}catch(_){}
+}
+mask("hz","hide-zh","jp-setsuzoku-hidezh");
+mask("he","hide-en","jp-setsuzoku-hideen");
+
+// current-section chip
+const chips=[...document.querySelectorAll("#chips a")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);chips.forEach((c,k)=>c.classList.toggle("cur",k===i))}})},{rootMargin:"-120px 0px -70% 0px"});
+secs.forEach(s=>io.observe(s));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
+
+/* deep link from the site search: ?q=ただし prefills and runs the in-page search */
+(function(){try{
+  const q=new URLSearchParams(location.search).get("q");
+  if(!q)return;
+  $("q").value=q;search(q);
+  document.documentElement.dataset.jpq="1";   // tells the viewer not to re-find it
+  const first=document.querySelector("tr.hit");
+  if(first)requestAnimationFrame(()=>first.scrollIntoView({block:"center"}));
+}catch(e){}})();
+</script>
+</body>
+</html>

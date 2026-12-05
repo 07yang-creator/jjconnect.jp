@@ -14,44 +14,46 @@
 <body>
 <main class="wrap">
   <section class="hero">
-    <h1>日语学习<small>专题 · 学习资料 · 在线测试</small></h1>
+    <h1><span data-i18n>日语学习</span><small data-i18n>专题 · 学习资料 · 在线测试</small><small id="zhNote" hidden></small></h1>
     <div class="stats" id="stats"></div>
   </section>
 
   <section class="sec" id="topics">
     <div class="sec-head">
-      <h2>专题</h2>
-      <div class="tabs" role="group" aria-label="视图">
-        <button type="button" data-view="latest">最新</button>
-        <button type="button" data-view="category">按分类</button>
-        <button type="button" data-view="all">全部</button>
+      <h2 data-i18n>专题</h2>
+      <div class="tabs" role="group" aria-label="视图" data-i18n-attr="aria-label">
+        <button type="button" data-view="latest" data-i18n>最新</button>
+        <button type="button" data-view="category" data-i18n>按分类</button>
+        <button type="button" data-view="all" data-i18n>全部</button>
       </div>
       <span class="sp"></span>
-      <input type="search" id="q" placeholder="筛选专题…" aria-label="筛选专题">
+      <input type="search" id="q" placeholder="筛选专题…" aria-label="筛选专题…" data-i18n-attr="placeholder,aria-label">
     </div>
-    <div id="topicView"><div class="empty">加载中…</div></div>
+    <div id="topicView"><div class="empty" data-i18n>加载中…</div></div>
     <p id="deep" hidden style="margin:12px 0 0;font-size:13.5px;color:var(--sub)"></p>
   </section>
 
   <section class="sec" id="tests">
-    <div class="sec-head"><h2>在线测试</h2><span class="count" id="testCount"></span></div>
+    <div class="sec-head"><h2 data-i18n>在线测试</h2><span class="count" id="testCount"></span></div>
     <div class="list" id="testList"></div>
   </section>
 
   <section class="sec" id="materials">
-    <div class="sec-head"><h2>学习资料</h2><span class="count" id="matCount"></span><span class="sp"></span><button class="btn sm" type="button" data-wizard>＋ 新建专题</button></div>
+    <div class="sec-head"><h2 data-i18n>学习资料</h2><span class="count" id="matCount"></span><span class="sp"></span><button class="btn sm" type="button" data-wizard data-i18n>＋ 新建专题</button></div>
     <div class="list" id="matList"></div>
-    <div class="drop" id="homeDrop" tabindex="0" role="button"><b>拖入 HTML / PDF / Markdown 直接上传</b>会打开新建向导，文件已附上 · 也可点击选择文件</div>
+    <div class="drop" id="homeDrop" tabindex="0" role="button"><b data-i18n>拖入 HTML / PDF / Markdown 直接上传</b><span data-i18n>会打开新建向导，文件已附上 · 也可点击选择文件</span></div>
     <input type="file" id="homeFile" multiple accept=".html,.htm,.pdf,.md,.markdown,.txt" hidden>
   </section>
 </main>
 
+<script src="/assets/i18n.js"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/nav.js"></script>
 <script src="/assets/wizard.js"></script>
 <script>
 (function () {
-  const { esc, topicCard, itemRow } = JP;
+  const { esc, topicCard, itemRow, t: tr, cat } = JP;
+  if (JP.lang !== 'zh') { const n = document.getElementById('zhNote'); n.textContent = tr('测试与单词表目前只有中文版。'); n.hidden = false; }
   const $ = (id) => document.getElementById(id);
   let DATA = null, view = localStorage.getItem('jp-home-view') || 'latest', q = '';
 
@@ -63,41 +65,41 @@
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
     const ts = filtered();
     const box = $('topicView');
-    if (!ts.length) { box.innerHTML = `<div class="empty">${DATA.topics.length ? '没有匹配的专题' : '还没有专题 — 点右上角「＋ 新建」创建第一个'}</div>`; return; }
+    if (!ts.length) { box.innerHTML = `<div class="empty">${DATA.topics.length ? tr('没有匹配的专题') : tr('还没有专题 — 点右上角「＋ 新建」创建第一个')}</div>`; return; }
     if (view === 'latest') {
       const sorted = [...ts].sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
-      box.innerHTML = `<div class="grid">${sorted.slice(0, 9).map(topicCard).join('')}</div>` + (sorted.length > 9 ? `<p style="text-align:center;margin:14px 0 0"><button class="btn sm" type="button" data-view="all">查看全部 ${sorted.length} 个专题</button></p>` : '');
+      box.innerHTML = `<div class="grid">${sorted.slice(0, 9).map(topicCard).join('')}</div>` + (sorted.length > 9 ? `<p style="text-align:center;margin:14px 0 0"><button class="btn sm" type="button" data-view="all">${tr('查看全部 {n} 个专题', { n: sorted.length })}</button></p>` : '');
     } else if (view === 'category') {
       const g = new Map();
       ts.forEach((t) => { const c = t.category || '未分类'; if (!g.has(c)) g.set(c, []); g.get(c).push(t); });
-      box.innerHTML = [...g.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh'))
-        .map(([c, arr]) => `<div class="cat-group"><h3>${esc(c)} <span class="chip kind">${arr.length}</span></h3><div class="grid">${arr.map(topicCard).join('')}</div></div>`).join('');
+      box.innerHTML = [...g.entries()].sort((a, b) => b[1].length - a[1].length || cat(a[0]).localeCompare(cat(b[0]), JP.lang))
+        .map(([c, arr]) => `<div class="cat-group"><h3>${esc(cat(c))} <span class="chip kind">${arr.length}</span></h3><div class="grid">${arr.map(topicCard).join('')}</div></div>`).join('');
     } else {
-      const sorted = [...ts].sort((a, b) => a.title.localeCompare(b.title, 'zh'));
+      const sorted = [...ts].sort((a, b) => a.title.localeCompare(b.title, JP.lang));
       box.innerHTML = `<div class="grid">${sorted.map(topicCard).join('')}</div>`;
     }
     box.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
     // this box only filters topic cards — offer the full-text search for the same words
     const deep = $('deep'), s = q.trim();
     deep.hidden = !s;
-    if (s) deep.innerHTML = `在全部内容中搜索「${esc(s)}」：词条・用法・例句・题目　<a href="/s?q=${encodeURIComponent(s)}">打开搜索 →</a>`;
+    if (s) deep.innerHTML = `${tr('在全部内容中搜索「{q}」：词条・用法・例句・题目', { q: esc(s) })}　<a href="/s?q=${encodeURIComponent(s)}">${tr('打开搜索 →')}</a>`;
   }
   function renderLists() {
     const tests = [], mats = [];
     DATA.topics.forEach((t) => t.items.forEach((i) => (i.type === 'test' ? tests : mats).push([i, t])));
     const byDate = (a, b) => String(b[0].created || b[1].updated).localeCompare(String(a[0].created || a[1].updated));
     tests.sort(byDate); mats.sort(byDate);
-    $('testCount').textContent = tests.length ? `${tests.length} 套` : '';
-    $('matCount').textContent = mats.length ? `${mats.length} 份` : '';
-    $('testList').innerHTML = tests.length ? tests.map(([i, t]) => itemRow(i, t, { showTopic: true })).join('') : '<div class="empty">还没有测试</div>';
-    $('matList').innerHTML = mats.length ? mats.map(([i, t]) => itemRow(i, t, { showTopic: true })).join('') : '<div class="empty">还没有资料</div>';
+    $('testCount').textContent = tests.length ? tr('{n} 套', { n: tests.length }) : '';
+    $('matCount').textContent = mats.length ? tr('{n} 份', { n: mats.length }) : '';
+    $('testList').innerHTML = tests.length ? tests.map(([i, t]) => itemRow(i, t, { showTopic: true })).join('') : `<div class="empty">${tr('还没有测试')}</div>`;
+    $('matList').innerHTML = mats.length ? mats.map(([i, t]) => itemRow(i, t, { showTopic: true })).join('') : `<div class="empty">${tr('还没有资料')}</div>`;
     const nt = DATA.topics.length;
-    $('stats').innerHTML = `<div><b>${nt}</b>专题</div><div><b>${mats.length}</b>资料</div><div><b>${tests.length}</b>测试</div>`;
+    $('stats').innerHTML = `<div><b>${nt}</b>${tr('stat:专题')}</div><div><b>${mats.length}</b>${tr('stat:资料')}</div><div><b>${tests.length}</b>${tr('stat:测试')}</div>`;
   }
   function setView(v) { view = v; localStorage.setItem('jp-home-view', v); renderTopics(); }
 
   async function boot() {
-    try { DATA = await JP.load(); } catch (e) { $('topicView').innerHTML = `<div class="empty">加载失败：${esc(e.message)}</div>`; return; }
+    try { DATA = await JP.load(); } catch (e) { $('topicView').innerHTML = `<div class="empty">${tr('加载失败：{e}', { e: esc(e.message) })}</div>`; return; }
     renderTopics(); renderLists();
   }
   document.querySelectorAll('.tabs [data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>音便: how the て-form and た-form change, and what 「ん」 really is</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2EF;--card:#FBFCFA;--ink:#1C2A30;--sub:#5B6B70;--rule:#CFD8D3;
+  --ai:#27466F;--ai-soft:#DCE5F0;--shu:#C23B2A;--shu-soft:#F6DED9;--midori:#2C7652;--midori-soft:#D9ECE1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C}}
+:root[data-theme="dark"]{--paper:#151C1F;--card:#1D262A;--ink:#E4EAE7;--sub:#98A7A3;--rule:#33413F;
+  --ai:#8FB0DC;--ai-soft:#24344A;--shu:#E9776A;--shu-soft:#452521;--midori:#6FC39A;--midori-soft:#1F3A2C}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+[lang=ja],.ja{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 64px;display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start}
+.hero{grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:4px}
+h1{margin:0;font-size:30px;letter-spacing:.02em}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;max-width:62ch}
+.hero .lk{margin-top:12px;font-size:13px}
+.hero a{color:var(--ai)}
+nav{position:sticky;top:12px;font-size:13px}
+nav .nt{font-size:12px;color:var(--sub);letter-spacing:.14em;margin:14px 0 8px;padding-left:9px;border-top:1px solid var(--rule);padding-top:12px}
+nav .nt:first-child{margin-top:0;border-top:0;padding-top:0}
+.partbar{grid-column:1/-1;font-size:13px;letter-spacing:.2em;color:var(--sub);margin:18px 0 -8px}
+nav a{display:block;padding:5px 9px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:2px solid transparent}
+nav a:hover{background:var(--ai-soft)}
+nav a.on{border-left-color:var(--ai);background:var(--ai-soft);color:var(--ai);font-weight:500}
+nav a .c{color:var(--sub);font-size:11px;margin-right:6px}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;margin-bottom:22px;scroll-margin-top:80px}
+.cat{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--card);background:var(--ai);padding:2px 9px;border-radius:999px;vertical-align:middle}
+h2{margin:10px 0 6px;font-size:23px;line-height:1.35}
+.lead{margin:0 0 16px;color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:14px}
+th{text-align:left;background:var(--ai-soft);color:var(--ai);padding:7px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif}
+.ex{display:grid;gap:10px}
+.e{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 12px;border-radius:8px;align-items:start}
+.e.o{background:var(--midori-soft)}.e.x{background:var(--shu-soft)}
+.e .m{font-size:17px;font-weight:700;line-height:1.3;text-align:center}
+.e.o .m{color:var(--midori)}.e.x .m{color:var(--shu)}
+.e .s{font-size:17px;line-height:1.55}
+.e .n{font-size:13px;color:var(--sub);margin-top:3px}
+.tip{margin-top:16px;padding:11px 14px;border-left:3px solid var(--ai);background:var(--ai-soft);border-radius:0 6px 6px 0;font-size:14px}
+.tip b{color:var(--ai)}
+/* 活用表・自他表 */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--card)}
+.filters input{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);min-width:220px}
+.filters input:focus{outline:2px solid var(--ai);outline-offset:1px}
+.cnt{font-size:12px;color:var(--sub);margin-left:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{white-space:nowrap;margin-bottom:6px}
+.tw td,.tw th{font-size:13px;padding:6px 9px}
+.tw td.ja{font-family:"Zen Kaku Gothic New",sans-serif}
+.tw td:first-child{font-weight:400;font-family:inherit}
+.tw td.hw{font-weight:700}
+.vgnav{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px;font-size:12px}
+.vgnav a{color:var(--ai);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+.vgnav a:hover{background:var(--ai-soft)}
+h3.vg{margin:18px 0 6px;font-size:16px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px}
+h3.vg small{font-size:12px;color:var(--sub);font-weight:400}
+h3.vg:first-child{margin-top:4px}
+.yomi{display:block;font-weight:400;font-size:11px;color:var(--sub)}
+.yomi.imi{font-family:"Noto Sans SC",sans-serif;color:var(--ai)}
+.k{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--sub);white-space:nowrap}
+.k.hn{border-color:var(--ai);color:var(--ai)}.k.sk{border-color:var(--midori);color:var(--midori)}.k.io{border-color:#6B5CA0;color:#6B5CA0}.k.uo{border-color:var(--shu);color:var(--shu)}.k.no{border-color:var(--rule);color:var(--sub)}
+.ty{display:inline-block;width:1.7em;text-align:center;border-radius:4px;font-size:12px;font-weight:700;color:var(--card)}
+.ty.t1{background:var(--midori)}.ty.t2{background:var(--ai)}.ty.t3{background:#6B5CA0}.ty.t4{background:var(--shu)}
+.legend{font-size:12px;color:var(--sub);margin:-6px 0 12px}
+.legend .ty{margin-right:2px}
+td.note{white-space:normal;min-width:16em;color:var(--sub);font-size:12px}
+mark{background:var(--ai-soft);color:inherit;padding:0 2px;border-radius:2px}
+footer{grid-column:1/-1;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ai)}
+.top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;display:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top.show{display:block}
+@media (max-width:900px){
+  .partbar{margin:10px 0 0}
+  .wrap{grid-template-columns:1fr;gap:16px;padding:20px 14px 56px}
+  nav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  nav .nt{display:none}
+  nav a{white-space:nowrap;border:1px solid var(--rule);border-left:1px solid var(--rule);border-radius:999px;padding:6px 13px}
+  nav a.on{border-color:var(--ai)}
+  nav a .c{display:none}
+  h1{font-size:24px}h2{font-size:20px}section{padding:18px 15px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  td:not(:first-child){white-space:normal;min-width:11em}
+  .tw table{display:table}
+  .filters input{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>音便: how the て-form and た-form change, and what 「ん」 really is</h1>
+    <p>Starting from one mistake, 「飛び込みて」: the four kinds of 音便 (イ・促・撥・ウ) that godan verbs undergo before て・た, the complete te-form rules by verb ending, the three groups that never change, and how た・たら・たり・ちゃう follow along. Part 2 is all about 「ん」: 撥音便, the contracted のです, the variant of ない, and casual ら・り・る→ん — how to tell the four ん apart, and how to attach 〜んです. Includes a 98-word 音便 table you can filter by type and search.</p>
+    <p class="lk">Practice: <a href="/v/onbin/quiz.html" target="_top">音便 quiz, 348 questions (音便の種類・て形・た形／たら／たり／ちゃう・「ん」の正体・〜んです・実戦)</a>　|　<a href="/v/doushi/material.html" target="_top">Verb lecture</a>　|　<a href="/v/doushi/drill1.html" target="_top">活用ドリル①</a></p>
+  </div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <footer><span id="fcount"></span><span>株式会社JJconnect</span></footer>
+</div>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+<script>
+/* 音便 data — English edition of data.js (same shapes, ids, order). Two tables:
+   VERBS 音便一覧: [語, 読み, 語尾, 音便, て形, た形, 意味, English, 備考]
+     In this edition 意味 repeats the English gloss (the page shows only the English column).
+     The quiz generator (tools/gen_onbin.cjs) reads data.js, not this file.
+   SEC sections: p part, id, cat label, t title, lead order of judgement, tb comparison table, ex ○× examples, tip one-line rule */
+const VERBS=[
+// ===== 撥音便: む・ぶ・ぬ → んで／んだ =====
+["読む","よむ","む","撥音便","読んで","読んだ","read","read",""],
+["飲む","のむ","む","撥音便","飲んで","飲んだ","drink","drink",""],
+["休む","やすむ","む","撥音便","休んで","休んだ","rest","rest",""],
+["住む","すむ","む","撥音便","住んで","住んだ","live","live",""],
+["頼む","たのむ","む","撥音便","頼んで","頼んだ","ask, request","ask, request",""],
+["進む","すすむ","む","撥音便","進んで","進んだ","advance","advance",""],
+["済む","すむ","む","撥音便","済んで","済んだ","be settled","be settled","すみません = 済む + ません; this ん is not 音便"],
+["楽しむ","たのしむ","む","撥音便","楽しんで","楽しんだ","enjoy","enjoy",""],
+["悩む","なやむ","む","撥音便","悩んで","悩んだ","worry","worry",""],
+["申し込む","もうしこむ","む","撥音便","申し込んで","申し込んだ","apply","apply","For compound verbs, look only at the final 込む"],
+["飛び込む","とびこむ","む","撥音便","飛び込んで","飛び込んだ","jump in","jump in","飛び込みて は誤り"],
+["落ち込む","おちこむ","む","撥音便","落ち込んで","落ち込んだ","feel down","feel down",""],
+["飛ぶ","とぶ","ぶ","撥音便","飛んで","飛んだ","fly","fly",""],
+["呼ぶ","よぶ","ぶ","撥音便","呼んで","呼んだ","call","call",""],
+["遊ぶ","あそぶ","ぶ","撥音便","遊んで","遊んだ","play","play",""],
+["運ぶ","はこぶ","ぶ","撥音便","運んで","運んだ","carry","carry",""],
+["学ぶ","まなぶ","ぶ","撥音便","学んで","学んだ","learn","learn",""],
+["選ぶ","えらぶ","ぶ","撥音便","選んで","選んだ","choose","choose",""],
+["並ぶ","ならぶ","ぶ","撥音便","並んで","並んだ","line up","line up",""],
+["喜ぶ","よろこぶ","ぶ","撥音便","喜んで","喜んだ","be glad","be glad",""],
+["転ぶ","ころぶ","ぶ","撥音便","転んで","転んだ","fall over","fall over",""],
+["死ぬ","しぬ","ぬ","撥音便","死んで","死んだ","die","die","The only verb ending in ぬ"],
+// ===== 促音便: う・つ・る → って／った =====
+["買う","かう","う","促音便","買って","買った","buy","buy","Old form 買ふ→買ひて→買って"],
+["会う","あう","う","促音便","会って","会った","meet","meet",""],
+["言う","いう","う","促音便","言って","言った","say","say","関西では 言うて（ウ音便）"],
+["使う","つかう","う","促音便","使って","使った","use","use",""],
+["払う","はらう","う","促音便","払って","払った","pay","pay",""],
+["洗う","あらう","う","促音便","洗って","洗った","wash","wash",""],
+["思う","おもう","う","促音便","思って","思った","think","think",""],
+["手伝う","てつだう","う","促音便","手伝って","手伝った","help","help",""],
+["待つ","まつ","つ","促音便","待って","待った","wait","wait",""],
+["持つ","もつ","つ","促音便","持って","持った","hold","hold",""],
+["立つ","たつ","つ","促音便","立って","立った","stand","stand",""],
+["勝つ","かつ","つ","促音便","勝って","勝った","win","win",""],
+["打つ","うつ","つ","促音便","打って","打った","hit","hit",""],
+["乗る","のる","る","促音便","乗って","乗った","ride","ride",""],
+["降る","ふる","る","促音便","降って","降った","fall (rain)","fall (rain)",""],
+["帰る","かえる","る","促音便","帰って","帰った","go home","go home","え段 + る, but godan"],
+["入る","はいる","る","促音便","入って","入った","enter","enter","い段 + る, but godan"],
+["切る","きる","る","促音便","切って","切った","cut","cut","着る（一段）→着て；切る（五段）→切って"],
+["走る","はしる","る","促音便","走って","走った","run","run","い段 + る, but godan"],
+["知る","しる","る","促音便","知って","知った","know","know","い段 + る, but godan"],
+["分かる","わかる","る","促音便","分かって","分かった","understand","understand",""],
+["作る","つくる","る","促音便","作って","作った","make","make",""],
+["送る","おくる","る","促音便","送って","送った","send","send",""],
+["取る","とる","る","促音便","取って","取った","take","take",""],
+["売る","うる","る","促音便","売って","売った","sell","sell",""],
+["終わる","おわる","る","促音便","終わって","終わった","end","end",""],
+["困る","こまる","る","促音便","困って","困った","be troubled","be troubled",""],
+["頑張る","がんばる","る","促音便","頑張って","頑張った","do one's best","do one's best",""],
+["行く","いく","く","促音便","行って","行った","go","go","Exception: ends in く but is not イ音便; 行いて は誤り"],
+// ===== イ音便: く → いて／ぐ → いで =====
+["書く","かく","く","イ音便","書いて","書いた","write","write",""],
+["聞く","きく","く","イ音便","聞いて","聞いた","listen","listen",""],
+["歩く","あるく","く","イ音便","歩いて","歩いた","walk","walk",""],
+["働く","はたらく","く","イ音便","働いて","働いた","work","work",""],
+["着く","つく","く","イ音便","着いて","着いた","arrive","arrive",""],
+["置く","おく","く","イ音便","置いて","置いた","put","put",""],
+["泣く","なく","く","イ音便","泣いて","泣いた","cry","cry",""],
+["咲く","さく","く","イ音便","咲いて","咲いた","bloom","bloom",""],
+["届く","とどく","く","イ音便","届いて","届いた","be delivered","be delivered",""],
+["続く","つづく","く","イ音便","続いて","続いた","continue","continue",""],
+["開く","あく","く","イ音便","開いて","開いた","open (intr.)","open (intr.)",""],
+["急ぐ","いそぐ","ぐ","イ音便","急いで","急いだ","hurry","hurry","With ぐ, て・た become voiced: 急いで"],
+["泳ぐ","およぐ","ぐ","イ音便","泳いで","泳いだ","swim","swim","泳いて は誤り"],
+["脱ぐ","ぬぐ","ぐ","イ音便","脱いで","脱いだ","take off","take off",""],
+["騒ぐ","さわぐ","ぐ","イ音便","騒いで","騒いだ","make noise","make noise",""],
+["稼ぐ","かせぐ","ぐ","イ音便","稼いで","稼いだ","earn","earn",""],
+// ===== ウ音便: 標準語に残るもの =====
+["問う","とう","う","ウ音便","問うて","問うた","ask, question","ask, question","A verb ウ音便 that survives in standard Japanese; 問って は誤り"],
+["請う","こう","う","ウ音便","請うて","請うた","request","request","乞う も同じ"],
+["ありがたい","ありがたい","い形容詞","ウ音便","ありがとう（ございます）","—","grateful","grateful","ありがたく＋ございます → く→う"],
+["早い","はやい","い形容詞","ウ音便","おはよう（ございます）","—","early","early","お＋はやく → おはよう"],
+["めでたい","めでたい","い形容詞","ウ音便","おめでとう（ございます）","—","auspicious","auspicious","お＋めでたく → おめでとう"],
+// ===== 音便なし: す・一段・する・来る =====
+["話す","はなす","す","なし","話して","話した","speak","speak","す has no 音便: 話して; 話って は誤り"],
+["出す","だす","す","なし","出して","出した","take out","take out",""],
+["返す","かえす","す","なし","返して","返した","return","return",""],
+["押す","おす","す","なし","押して","押した","push","push",""],
+["消す","けす","す","なし","消して","消した","turn off","turn off",""],
+["貸す","かす","す","なし","貸して","貸した","lend","lend",""],
+["探す","さがす","す","なし","探して","探した","look for","look for",""],
+["渡す","わたす","す","なし","渡して","渡した","hand over","hand over",""],
+["直す","なおす","す","なし","直して","直した","fix","fix",""],
+["落とす","おとす","す","なし","落として","落とした","drop","drop",""],
+["食べる","たべる","一段","なし","食べて","食べた","eat","eat","Ichidan: drop る and attach directly"],
+["見る","みる","一段","なし","見て","見た","see","see",""],
+["起きる","おきる","一段","なし","起きて","起きた","get up","get up",""],
+["寝る","ねる","一段","なし","寝て","寝た","sleep","sleep",""],
+["教える","おしえる","一段","なし","教えて","教えた","teach","teach",""],
+["開ける","あける","一段","なし","開けて","開けた","open (tr.)","open (tr.)",""],
+["閉める","しめる","一段","なし","閉めて","閉めた","close","close",""],
+["借りる","かりる","一段","なし","借りて","借りた","borrow","borrow","い段 + る ichidan: 借って は誤り"],
+["着る","きる","一段","なし","着て","着た","wear","wear","切る（五段）→切って"],
+["忘れる","わすれる","一段","なし","忘れて","忘れた","forget","forget",""],
+["考える","かんがえる","一段","なし","考えて","考えた","think over","think over",""],
+["出る","でる","一段","なし","出て","出た","go out","go out",""],
+["いる","いる","一段","なし","いて","いた","be (animate)","be (animate)",""],
+["する","する","特殊","なし","して","した","do","do",""],
+["来る","くる","特殊","なし","来て","来た","come","come","読み：きて・きた"],
+["勉強する","べんきょうする","特殊","なし","勉強して","勉強した","study","study","Every 〜する verb works like する"]
+];
+
+const SEC=[
+// ========== Part 1 音便 ==========
+{p:1,id:"onbin-toha",cat:"定義",t:"音便とは何か",lead:"Check three things first: is it a godan verb, is て・た coming next, and which kana is the ending?",
+ tb:[["Question","Answer","Example"],
+  ["What changes","The last kana of the 連用形 turns into い・っ・ん・う to make it easier to say","読み＋て → 読んで"],
+  ["Which words change","Only godan verbs (ichidan, verbs ending in す, する and 来る don't)","読む→読んで　食べる→食べて　話す→話して"],
+  ["When it changes","Only before て・た・たり・たら・ちゃう","読んで・読んだ・読んだり・読んだら・読んじゃう"],
+  ["When it doesn't","Before ます・ない, the volitional, the imperative and the conditional, the ordinary conjugation is used","読みます・読まない・読もう・読め・読めば"]],
+ ex:[[1,"本を読んで、感想を書いた。","読む godan + て: み→ん, て→で."],
+  [0,"本を読みて、感想を書いた。","The ます-stem 読み attached straight to て: the old form without 音便, not used in modern Japanese."],
+  [1,"本を読みます。","No 音便 before ます; the 連用形 is used as is."],
+  [0,"本を読んます。","音便 appears only before て・た; it cannot be carried over to ます."]],
+ tip:"音便 = the sound change of godan verbs before て・た; nothing changes before ます・ない."},
+{p:1,id:"yon-shurui",cat:"分類",t:"音便の四種類",lead:"Four types, by the sound the kana turns into. The te-form uses only the first three; the fourth hides in greetings.",
+ tb:[["音便","Kana that change","Becomes","Old form → modern form"],
+  ["イ音便","き・ぎ","い","書きて→書いて　泳ぎて→泳いで"],
+  ["促音便","ひ・ち・り","っ","買ひて→買って　待ちて→待って　乗りて→乗って"],
+  ["撥音便","み・び・に","ん","読みて→読んで　飛びて→飛んで　死にて→死んで"],
+  ["ウ音便","く・ぐ・ひ・び・み","う","ありがたく→ありがとう　おはやく→おはよう"]],
+ ex:[[1,"駅まで歩いて行った。","歩く: き→い, イ音便."],
+  [1,"駅で待っていた。","待つ: ち→っ, 促音便."],
+  [1,"名前を呼んで、呼ばれた。","呼ぶ: び→ん, 撥音便; 呼ばれる is the passive, not 音便."],
+  [1,"おはようございます。","はやく→はよう, ウ音便; it survives only in set greetings."]],
+ tip:"Four types: い・っ・ん・う; ん comes only from み・び・に."},
+{p:1,id:"te-kei",cat:"規則",t:"て形の全規則 ── 語尾で決まる",lead:"Look only at the last kana of the dictionary form, not at the meaning. For compound verbs look at the last verb: for 申し込む, look at 込む.",
+ tb:[["辞書形の語尾","て形","た形","Example"],
+  ["む・ぶ・ぬ","んで","んだ","読んで　飛んで　死んで"],
+  ["う・つ・る","って","った","買って　待って　乗って"],
+  ["く","いて","いた","書いて　聞いて（例外 行く→行って）"],
+  ["ぐ","いで","いだ","泳いで　急いで"],
+  ["す","して","した","話して　出して"],
+  ["一段（る）","て","た","食べて　見て　借りて"],
+  ["する・来る","して・来て","した・来た","勉強して　来て（きて）"]],
+ ex:[[1,"申し込んでから、入金してください。","申し込む: look at the final 込む, む→んで."],
+  [0,"申し込みてから、入金してください。","ます-stem + て, no 音便."],
+  [1,"荷物を運んで、車に乗って、会社に着いた。","運ぶ→んで, 乗る→って, 着く→いて: three kinds of 音便 in one sentence."],
+  [0,"荷物を運びて、車に乗りて、会社に着きて。","No 音便 in any of the three places."]],
+ tip:"むぶぬ→んで, うつる→って, く→いて, ぐ→いで, す→して; ichidan takes て directly."},
+{p:1,id:"hatsuon",cat:"撥音便",t:"撥音便 ── む・ぶ・ぬ → んで",lead:"Godan verbs ending in む・ぶ・ぬ: after ん, て・た always become voiced で・だ.",
+ tb:[["語尾","て形","た形","Common verbs"],
+  ["む","〜んで","〜んだ","読む　飲む　休む　住む　頼む　進む　済む　楽しむ　悩む　申し込む　飛び込む　落ち込む"],
+  ["ぶ","〜んで","〜んだ","飛ぶ　呼ぶ　遊ぶ　運ぶ　学ぶ　選ぶ　並ぶ　喜ぶ　転ぶ"],
+  ["ぬ","〜んで","〜んだ","死ぬ (the only ぬ verb)"]],
+ ex:[[1,"海に飛び込んで泳ぎたい。","飛び込む: む→んで."],
+  [0,"海に飛び込みて泳ぎたい。","飛び込みて is the ます-stem + て."],
+  [0,"海に飛び込んて泳ぎたい。","て after ん must become voiced で."],
+  [1,"昨日は一日休んだ。","The ta-form of 休む: んだ."],
+  [1,"部長に頼んで、資料を選んでもらった。","頼む and 選ぶ are both 撥音便."]],
+ tip:"む・ぶ・ぬ → んで／んだ; after ん the sound is always voiced."},
+{p:1,id:"sokuon",cat:"促音便",t:"促音便 ── う・つ・る → って",lead:"The endings う・つ・る form one group; with る, first check whether the verb is godan or ichidan.",
+ tb:[["語尾","て形","Why it belongs here","Common verbs"],
+  ["う","〜って","The old form was ふ: 買ふ→買ひて→買って","買う　会う　言う　使う　払う　洗う　思う　手伝う"],
+  ["つ","〜って","ち→っ","待つ　持つ　立つ　勝つ　打つ"],
+  ["る（五段）","〜って","り→っ","乗る　降る　作る　送る　取る　売る　終わる　困る　頑張る"],
+  ["る (godan, い段 / え段)","〜って","Looks like ichidan, but is godan","帰る　入る　切る　走る　知る"]],
+ ex:[[1,"駅で待って、一緒に帰った。","待つ→待って, 帰る→帰った (godan)."],
+  [0,"駅で待ちて、一緒に帰た。","待ちて has no 音便; 帰る is godan, so you can't drop る and attach た."],
+  [1,"ケーキを切って、服を着て出かけた。","切る (きる) godan → 切って; 着る (きる) ichidan → 着て. Same sound, different class."],
+  [1,"お金を払って、領収書をもらった。","払う: ひ→っ."]],
+ tip:"う・つ・る → って; 帰る・入る・切る・走る・知る are godan, so they take って too."},
+{p:1,id:"i-onbin",cat:"イ音便",t:"イ音便 ── く・ぐ → いて・いで",lead:"く becomes いて, ぐ becomes いで (voiced). The one exception is 行く.",
+ tb:[["語尾","て形","た形","Common verbs"],
+  ["く","〜いて","〜いた","書く　聞く　歩く　働く　着く　置く　泣く　咲く　届く　続く　開く"],
+  ["ぐ","〜いで","〜いだ","急ぐ　泳ぐ　脱ぐ　騒ぐ　稼ぐ"],
+  ["例外 行く","行って","行った","The only exception: historically it took 促音便; 行いて is wrong"],
+  ["The い of い形容詞","—","—","高き→高い　美しき→美しい: the final い itself is an イ音便"]],
+ ex:[[1,"名前を書いて、ここに置いてください。","書く・置く: き→い."],
+  [0,"名前を書って、ここに置って。","Verbs ending in く don't take 促音便."],
+  [1,"急いで会社に行った。","急ぐ→急いで (voiced); 行く→行った (exception)."],
+  [0,"急いて会社に行いた。","With ぐ, て must be voiced; 行く doesn't take イ音便."]],
+ tip:"く→いて, ぐ→いで, 行く→行って."},
+{p:1,id:"u-onbin",cat:"ウ音便",t:"ウ音便 ── 挨拶の中に残る",lead:"In standard Japanese only set phrases and two verbs remain; in Kansai speech verbs use it too.",
+ tb:[["形","Origin","Explanation"],
+  ["ありがとうございます","ありがたく＋ございます","く→う; ありがとう is not a word of its own"],
+  ["おはようございます","お＋はやく＋ございます","Used only in the morning, because it comes from 早い"],
+  ["おめでとうございます","お＋めでたく＋ございます","The 連用形 of めでたい"],
+  ["〜うございます","Adjective 連用形 + ございます","よろしゅう・おいしゅう: very formal or old-fashioned"],
+  ["問うて・請うて","問う・請う（乞う）","The only verb ウ音便 left in standard Japanese; 問って is wrong"],
+  ["買うて・言うて（関西）","買って・言って","In dialect, verbs ending in う take ウ音便"]],
+ ex:[[1,"ご結婚おめでとうございます。","めでたく→めでとう."],
+  [0,"ご結婚おめでたくございます。","Before ございます, ウ音便 is required."],
+  [1,"責任を問うて、処分を決める。","The te-form of 問う is 問うて."],
+  [0,"責任を問って、処分を決める。","問う doesn't take 促音便."]],
+ tip:"ありがとう・おはよう・おめでとう are adjective ウ音便; 問うて・請うて are the exceptions."},
+{p:1,id:"onbin-nashi",cat:"音便なし",t:"音便が起きない動詞",lead:"Verbs ending in す, ichidan verbs, and する・来る: none of the three change; they attach て・た to the 連用形 as is.",
+ tb:[["類","て形","Why no change","Common verbs"],
+  ["Godan ending in す","〜して","し is already easy to say","話す　出す　返す　押す　消す　貸す　探す　渡す　直す　落とす"],
+  ["一段","Drop る + て","The 連用形 is the stem itself; there is no kana to change","食べる　見る　起きる　寝る　教える　開ける　閉める　借りる　着る　忘れる　考える　出る　いる"],
+  ["する・来る","して・来て（きて）","Irregular conjugation","勉強する　連絡する　来る"]],
+ ex:[[1,"部長に話して、資料を渡した。","話す→話して, 渡す→渡した."],
+  [0,"部長に話って、資料を渡った。","Verbs ending in す have no 促音便."],
+  [1,"お金を借りて、本を借りた。","借りる is ichidan: drop る and attach て・た."],
+  [0,"お金を借って、本を借った。","Treats an ichidan verb as godan."],
+  [1,"明日も来て、連絡してください。","来る→来て (きて), する→して."]],
+ tip:"す→して, ichidan drops る, する→して, 来る→来て; these three have no 音便."},
+{p:1,id:"ta-tari-tara",cat:"応用",t:"た形・たら・たり・ちゃう ── 同じ音便",lead:"Once the te-form is fixed, た・たら・たり・ちゃう all follow it: wherever there is で, they are voiced too.",
+ tb:[["形","How to form","読む","書く","待つ"],
+  ["た形","て→た、で→だ","読んだ","書いた","待った"],
+  ["〜たら","た形＋ら","読んだら","書いたら","待ったら"],
+  ["〜たり","た形＋り","読んだり","書いたり","待ったり"],
+  ["〜ちゃう（てしまう）","て→ちゃう、で→じゃう","読んじゃう","書いちゃう","待っちゃう"],
+  ["〜ちゃ（ては）","て→ちゃ、で→じゃ","読んじゃだめ","書いちゃだめ","待っちゃだめ"]],
+ ex:[[1,"全部飲んじゃった。","飲んで→飲んじゃう: after ん it is voiced to じゃ."],
+  [0,"全部飲んちゃった。","ちゃ after ん must become じゃ."],
+  [1,"雨が降ったら中止、晴れたら実施。","降る→降ったら; 晴れる is ichidan → 晴れたら."],
+  [1,"週末は本を読んだり、映画を見たりする。","読んだり・見たり."],
+  [0,"週末は本を読みたり、映画を見りたりする。","読みたり has no 音便; 見る is ichidan and can't take り."]],
+ tip:"た・たら・たり・ちゃう all come from the te-form; んで→んだ・んじゃう."},
+// ========== Part 2 「ん」の正体 ==========
+{p:2,id:"n-yon",cat:"見分け",t:"「ん」の四つの正体",lead:"When you see ん, first ask: is it right before て・た? If not, it isn't 音便; then check whether it is shortened from の, ない or ら・り・る.",
+ tb:[["正体","Origin","Where it appears","Example"],
+  ["撥音便","Sound change of the endings む・ぶ・ぬ","Only before て・た・たり・たら","読んで　死んだ　遊んだり　飛び込んで"],
+  ["の の縮約","のです・のだ・の said quickly","After the plain form; nouns and な-adjectives add な first","高いんです　行くんだ　便利なんです　俺んち　そんなもんだ"],
+  ["ない の変体","The negative of ます is ません; in casual / Kansai speech ん = ない","ません is fixed; 〜ん is mostly casual speech","行きません　すみません　分からん　知らん　行かんで"],
+  ["口語の縮約","ら・り・る turn into ん before な・の","Only in casual speech","分かんない　つまんない　してんの　やんない"]],
+ ex:[[1,"死んだ ── 撥音便","The ta-form of 死ぬ."],
+  [1,"高いんです ── のです","Contraction of 高いのです."],
+  [1,"分からん ── ない","Casual for 分からない; not the same as 「分かんない」."],
+  [1,"分かんない ── 口語縮約","The ら of 分からない becomes ん; the negative ない is still there."],
+  [1,"すみません ── ません","済む + ません: this ん comes from ません, not 音便."]],
+ tip:"ん before て・た is 音便; any other ん is shortened from の・ない・ら."},
+{p:2,id:"ndesu",cat:"んです",t:"〜んです（のです）の接続",lead:"First look at the word before it: verbs and い-adjectives attach directly, nouns and な-adjectives add な; past and negative go before ん.",
+ tb:[["Preceding word","Connection","Example","Wrong"],
+  ["動詞（普通形）","〜んです","行くんです　行ったんです　行かないんです　引っ越すんです","行きますんです　行くなんです"],
+  ["い形容詞","〜んです","忙しいんです　難しいんです　高かったんです　悪いんです","忙しいなんです　忙しんです"],
+  ["な形容詞","〜なんです","便利なんです　静かなんです　得意なんです　大丈夫なんです　有名なんです","便利いんです　便利んです　便利だんです"],
+  ["名詞","〜なんです","学生なんです　雨なんです　車なんです　出張なんです　会議なんです","学生んです　学生だんです"],
+  ["Past (nouns, な-adjectives)","〜だったんです","雨だったんです　出張だったんです","雨なんでした"],
+  ["Negative","〜ないんです","時間がないんです　行かないんです","なんです (× 「ない」 dropped)"],
+  ["Documents / to clients","〜のです／〜のですが","確認したいことがあるのですが","〜んですが (casual)"]],
+ ex:[[1,"どうして休んだんですか。── 熱があるんです。","Verb plain form + んです."],
+  [1,"この辺は便利なんです。","な-adjective + な + んです."],
+  [0,"この辺は便利いんです。","便利 is a な-adjective; it can't take い."],
+  [0,"彼は学生んです。","A noun needs な after it."],
+  [1,"確認したいことがあるのですが。","In emails to clients use のですが, not んですが."]],
+ tip:"Verbs and い-adjectives attach directly; nouns and な-adjectives add な; in emails write のです."},
+{p:2,id:"n-nai",cat:"否定の ん",t:"否定の ん ── ません・分からん・行かんで",lead:"ません is standard; 〜ん = ない is casual / Kansai and not used in writing. Watch the difference between 読んで and 読まんで.",
+ tb:[["形","＝","Register","Example"],
+  ["〜ません","The polite form of ない","Standard","行きません　分かりません　すみません"],
+  ["〜ん","〜ない","Casual, Kansai, masculine, old-fashioned","分からん　知らん　行かん　要らん"],
+  ["〜んで（ください）","〜ないで","Casual Kansai","行かんでください＝行かないでください"],
+  ["〜んと","〜ないと","Casual Kansai","早く行かんと＝早く行かないと"]],
+ ex:[[1,"読んで ── 読む のて形","撥音便."],
+  [1,"読まんで ── 読まないで","ま (あ段) + ん: negative. If the kana before ん is in the あ段, it's a negative."],
+  [1,"申し訳ございません。","The negative of ございます."],
+  [0,"（メール）資料はまだ届いとらん。","Casual Kansai, not for writing; write 届いておりません."]],
+ tip:"あ段 + ん = ない; if ん follows an あ段 kana, it's a negative, not 音便."},
+{p:2,id:"kougo-n",cat:"縮約",t:"口語の縮約 ── ら・り・る → ん",lead:"In casual speech ら・り・る turn into ん before な・の. You only need to understand it; never use it in your own emails.",
+ tb:[["原形","口語","What changes"],
+  ["分からない","分かんない","ら→ん"],
+  ["つまらない","つまんない","ら→ん"],
+  ["やらない","やんない","ら→ん"],
+  ["しているの","してんの","る→ん（ている→てる→てん）"],
+  ["何をしているの","何してんの","る→ん"],
+  ["ものだ・もの","もんだ・もん","の→ん"],
+  ["俺の家","俺んち","の→ん"]],
+ ex:[[1,"今、何してんの？","Conversation: しているの→してんの."],
+  [0,"（メール）今、何してんの？","In an email write 何をしていますか."],
+  [1,"そんなの、分かんないよ。","分からない→分かんない."],
+  [1,"つまんない映画だった。","つまらない→つまんない."]],
+ tip:"分かんない・してんの are casual only; in emails write 分からない・している."}
+];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const PARTS={1:"第一部　音便",2:"第二部　「ん」の正体"};
+const link=(id,cat,t)=>`<a href="#${id}"><span class="c">${esc(cat)}</span>${esc(t)}</a>`;
+const secLink=s=>link(s.id,s.cat,s.t.split("──")[0].split("（")[0].trim());
+
+/* ---------- 讲解 ---------- */
+function section(s){return `
+<section id="${s.id}">
+  <span class="cat">${esc(s.cat)}</span>
+  <h2><span class="ja" lang="ja">${esc(s.t)}</span></h2>
+  <p class="lead">${esc(s.lead)}</p>
+  <table><thead><tr>${s.tb[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${s.tb.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td${j===0?' class="ja" lang="ja"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  <div class="ex">${s.ex.map(([ok,ja,zh])=>`<div class="e ${ok?"o":"x"}"><div class="m">${ok?"○":"×"}</div><div><div class="s ja" lang="ja">${esc(ja)}</div><div class="n">${esc(zh)}</div></div></div>`).join("")}</div>
+  <div class="tip"><b>Remember　</b>${esc(s.tip)}</div>
+</section>`}
+
+/* ---------- 音便一覧 ---------- */
+const OCLS={"撥音便":"hn","促音便":"sk","イ音便":"io","ウ音便":"uo","なし":"no"};
+const OSUB={"撥音便":"む・ぶ・ぬ → んで／んだ","促音便":"う・つ・る → って／った（＋例外 行く）","イ音便":"く → いて／ぐ → いで","ウ音便":"く → う：挨拶の中に残る・問う→問うて","なし":"す・一段・する・来る：連用形のまま"};
+const OGROUPS=[...new Set(VERBS.map(r=>r[3]))];
+const OHEAD=`<thead><tr><th>音便</th><th>Word</th><th>Ending</th><th>て形</th><th>た形</th><th>Notes</th></tr></thead>`;
+function verbsSection(){return `
+<section id="onbin-hyo">
+  <span class="cat">一覧表</span>
+  <h2><span class="ja" lang="ja">音便一覧（${VERBS.length} 語）</span></h2>
+  <p class="lead">Five groups by type of 音便, each sorted by verb ending. Every verb in the companion quiz is in this table; filter by type, or search by dictionary form, reading, te-form or meaning.</p>
+  <div class="filters"><div class="chips" id="vf">${["All",...OGROUPS].map(k=>`<button data-k="${k}" aria-pressed="${k==="All"}">${k==="なし"?"音便なし":k}</button>`).join("")}</div>
+  <input id="vq" type="search" placeholder="Search: 読む・よんで・read…" aria-label="Search the table"><span class="cnt" id="vcnt"></span></div>
+  <div class="vgnav" id="vgnav">${OGROUPS.map((g,i)=>`<a href="#vg-${i}">${g==="なし"?"音便なし":g}</a>`).join("")}</div>
+  <div id="vt"></div>
+</section>`}
+let vk="All",vq="";
+function hl(s){s=String(s);if(!vq)return esc(s);const i=s.toLowerCase().indexOf(vq.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+vq.length))+"</mark>"+esc(s.slice(i+vq.length))}
+const vrow=r=>`<tr>
+    <td><span class="k ${OCLS[r[3]]}">${r[3]==="なし"?"音便なし":r[3]}</span></td>
+    <td class="ja hw" lang="ja">${hl(r[0])}<span class="yomi">${hl(r[1])}</span><span class="yomi imi">${hl(r[7])}</span></td>
+    <td class="ja" lang="ja">${hl(r[2])}</td><td class="ja" lang="ja">${hl(r[4])}</td><td class="ja" lang="ja">${hl(r[5])}</td>
+    <td class="note">${hl(r[8])}</td></tr>`;
+function renderVerbs(){
+  const q=vq.toLowerCase();
+  const rows=VERBS.filter(r=>(vk==="All"||r[3]===vk)&&(!q||r.slice(0,9).some(c=>String(c).toLowerCase().includes(q))));
+  document.getElementById("vt").innerHTML=OGROUPS.map((g,i)=>{const rs=rows.filter(r=>r[3]===g);if(!rs.length)return "";
+    return `<h3 class="vg" id="vg-${i}"><span class="ja" lang="ja">${g==="なし"?"音便なし":g}</span><small>${esc(OSUB[g])}　·　${rs.length} 語</small></h3><div class="tw"><table>${OHEAD}<tbody>${rs.map(vrow).join("")}</tbody></table></div>`}).join("")
+    ||`<p style="color:var(--sub)">No matching words</p>`;
+  document.getElementById("vcnt").textContent=`${rows.length} / ${VERBS.length}`;
+}
+
+/* ---------- 组装 ---------- */
+const navParts=[[1,[]],[2,[]]];
+SEC.forEach(s=>navParts.find(p=>p[0]===s.p)[1].push(secLink(s)));
+navParts[0][1].push(link("onbin-hyo","表",`音便一覧（${VERBS.length}語）`));
+document.getElementById("nav").innerHTML=navParts.map(([p,ls])=>`<p class="nt">${PARTS[p]}</p>`+ls.join("")).join("");
+let html="",lastP=0;
+SEC.forEach(s=>{
+  if(s.p!==lastP){if(lastP===1)html+=verbsSection();html+=`<div class="partbar">${PARTS[s.p]}</div>`;lastP=s.p}
+  html+=section(s);
+});
+document.getElementById("main").innerHTML=html;
+document.getElementById("fcount").textContent=`音便一覧: ${VERBS.length} words · ${SEC.length} sections`;
+renderVerbs();
+document.getElementById("vf").onclick=e=>{const b=e.target.closest("button");if(!b)return;vk=b.dataset.k;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderVerbs()};
+document.getElementById("vq").oninput=e=>{vq=e.target.value.trim();renderVerbs()};
+/* 站内搜索的深链接 ?q= ：预填一览表检索 */
+try{const q=new URLSearchParams(location.search).get("q");if(q){const el=document.getElementById("vq");el.value=q;vq=q.trim();renderVerbs();if(VERBS.some(r=>r.slice(0,8).some(c=>String(c).includes(vq))))document.getElementById("onbin-hyo").scrollIntoView()}}catch(e){}
+
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-70px 0px -70% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>600));
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "font-family:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:15px": "font-family:\"Zen Kaku Gothic New\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",sans-serif;font-size:15px",
+ "<p>从「飛び込みて」这一个错误出发：五段动词在 て・た 前面的四种音便（イ・促・撥・ウ）、按词尾的て形全规则、不音便的三类词，以及 た・たら・たり・ちゃう 怎么跟着走。第二部专讲「ん」：撥音便、のです 的缩读、ない 的变体、口语的 ら・り・る→ん，四种 ん 怎么分，〜んです 的接法。附 98 词的音便一览表，可按类别筛选、检索。</p>": "<p>「飛び込みて」という一つの誤りから出発して、五段動詞が て・た の前で起こす四種類の音便（イ・促・撥・ウ）、語尾別のて形の全規則、音便が起きない三つのグループ、そして た・たら・たり・ちゃう がどう連動するかを整理します。第二部は「ん」の話：撥音便、のです の縮約、ない の変体、話し言葉の ら・り・る→ん。四種類の ん の見分け方と、〜んです の接続です。98 語の音便一覧表付き。種類で絞り込み、検索ができます。</p>",
+ "配套练习：": "練習：",
+ "音便 348题（音便の種類・て形・た形／たら／たり／ちゃう・「ん」の正体・〜んです・実戦）": "音便 348問（音便の種類・て形・た形／たら／たり／ちゃう・「ん」の正体・〜んです・実戦）",
+ ">动词讲义<": ">動詞の講義<",
+ "aria-label=\"回到顶部\"": "aria-label=\"ページの先頭へ\"",
+ "<b>记法　</b>": "<b>覚え方　</b>",
+ "<p class=\"lead\">按音便的种类分五组，每组按词尾排。配套测验的全部动词都在这张表里；可按类别筛选，或输入辞書形・読み・て形・意思检索。</p>": "<p class=\"lead\">音便の種類で五つに分け、それぞれ語尾順に並べています。練習問題の動詞はすべてこの表にあります。種類で絞り込むか、辞書形・読み・て形・意味で検索できます。</p>",
+ "aria-label=\"一覧表检索\"": "aria-label=\"一覧表を検索\"",
+ "<span class=\"yomi imi\">${hl(r[6])} · ${hl(r[7])}</span>": "<span class=\"yomi imi\"><span lang=\"zh-CN\">${hl(r[6])}</span> · <span lang=\"en\">${hl(r[7])}</span></span>",
+ "没有匹配的词": "該当する語はありません",
+ "`音便一覧 ${VERBS.length} 語・讲解 ${SEC.length} 组`": "`音便一覧 ${VERBS.length} 語・解説 ${SEC.length} 項目`",
+ "全部": "すべて",
+ ".yomi.imi{font-family:\"Noto Sans SC\",sans-serif;": "[lang=\"zh-CN\"]{font-family:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif}\n.e .tr{font-size:12px;line-height:1.5;margin-top:2px}\n.yomi.imi{font-family:inherit;",
+ "([ok,ja,zh])": "([ok,ja,ex,zh,en])",
+ "<div class=\"n\">${esc(zh)}</div>": "${ex?`<div class=\"n\">${esc(ex)}</div>`:\"\"}<div class=\"n tr\" lang=\"zh-CN\">${esc(zh)}</div><div class=\"n tr\" lang=\"en\">${esc(en)}</div>"
+}

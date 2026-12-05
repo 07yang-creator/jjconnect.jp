@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>自他動詞マップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column with sticky tabs; 自 = teal (R side), 他 = indigo (S side), -e- toggle = amber */
+:root{
+  --bg:#F1F4F3; --surface:#FFFFFF; --sunk:#E7ECEA; --ink:#18201E; --muted:#5A6663; --line:#D5DDDA;
+  --ji:#147565; --ji-soft:#D9EEE9;
+  --ta:#3A45A3; --ta-soft:#E1E4F6;
+  --e:#9A6200; --e-soft:#F5E9CF;
+  --good:#1D7A38; --good-soft:#DDF1E2; --bad:#AE2A1F; --bad-soft:#F8E0DD;
+  --f-disp:"Shippori Mincho","Hiragino Mincho ProN","Songti SC",serif;
+  --f-zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  --f-ja:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101517; --surface:#182022; --sunk:#131A1C; --ink:#E3EAE8; --muted:#97A5A2; --line:#2A3537;
+  --ji:#4CC0AA; --ji-soft:#16352F; --ta:#9AA4FF; --ta-soft:#232A52; --e:#E3A73C; --e-soft:#3A2C10;
+  --good:#6ACF88; --good-soft:#163522; --bad:#FF8C80; --bad-soft:#40201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101517; --surface:#182022; --sunk:#131A1C; --ink:#E3EAE8; --muted:#97A5A2; --line:#2A3537;
+  --ji:#4CC0AA; --ji-soft:#16352F; --ta:#9AA4FF; --ta-soft:#232A52; --e:#E3A73C; --e-soft:#3A2C10;
+  --good:#6ACF88; --good-soft:#163522; --bad:#FF8C80; --bad-soft:#40201C; color-scheme:dark}
+
+*{box-sizing:border-box}
+.tr{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5}.tr:not(.tr2){margin:0 4px}.tr2{display:block}.tr2>span{display:block}[lang="zh-CN"]{font-family:var(--f-zh)}[lang="en"]{font-family:var(--f-zh)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ja);font-size:15.5px;line-height:1.75;padding-inline:16px;padding-block:0 64px}
+.ja,[lang="ja"]{font-family:var(--f-ja)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{padding-block:28px 14px}
+header.top h1{font-family:var(--f-disp);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0;letter-spacing:.02em;text-wrap:balance}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px;overflow-x:auto}
+nav.tabs button{font:inherit;font-size:15px;background:none;border:0;color:var(--muted);padding:12px 14px 10px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+nav.tabs button:focus-visible{outline:2px solid var(--ta);outline-offset:-2px}
+section.panel{padding-block:24px}
+.prose{max-width:70ch}
+.prose h2{font-family:var(--f-disp);font-size:24px;font-weight:800;margin:40px 0 8px;line-height:1.35;text-wrap:balance}
+.prose h2:first-child{margin-top:8px}
+.prose h3{font-size:17px;margin:26px 0 6px}
+.prose p{margin:8px 0}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.ji{color:var(--ji)} .ta{color:var(--ta)} .ee{color:var(--e)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;letter-spacing:.04em}
+.tag.ji{background:var(--ji-soft)} .tag.ta{background:var(--ta-soft)} .tag.ee{background:var(--e-soft)}
+.formula{font-family:var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:pre;font-size:14px;line-height:1.7}
+.callout{border-left:3px solid var(--e);background:var(--e-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.gblock{border-top:1px solid var(--line);padding-top:6px;margin-top:28px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ghead h3{margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-family:var(--f-ja);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--ta)}
+.chip:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.chip .s{color:var(--muted);margin:0 3px}
+.split b{font-weight:600}
+.split .r{color:var(--ink)}
+.rootcell{font-family:var(--f-mono);white-space:nowrap}
+.rootcell .rt{font-weight:600}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media (max-width:760px){.mapgrid{grid-template-columns:1fr}.detail{order:-1}}
+.search{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.maplist h4{font-size:13px;margin:16px 0 4px;color:var(--muted);letter-spacing:.04em}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] .s{color:var(--bg)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px)}
+@media (max-width:760px){.detail{position:static}}
+.pairhead{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{border-radius:8px;padding:10px 12px}
+.side.ji{background:var(--ji-soft);color:var(--ink)} .side.ta{background:var(--ta-soft);color:var(--ink)}
+.side .lab{font-size:12px;font-weight:700;letter-spacing:.06em}
+.side.ji .lab{color:var(--ji)} .side.ta .lab{color:var(--ta)}
+.side .w{font-family:var(--f-ja);font-size:26px;font-weight:700;line-height:1.3}
+.side .kana{font-family:var(--f-ja);color:var(--muted);font-size:14px}
+.side .rm{font-family:var(--f-mono);font-size:15px;margin-top:4px}
+.rm .root{color:var(--ink);font-weight:600}
+.rm .suf{padding:0 2px;border-radius:3px}
+.side.ji .suf{background:var(--surface);color:var(--ji)}
+.side.ta .suf{background:var(--surface);color:var(--ta)}
+.axis{margin-top:16px}
+.axis .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.cell .cl{font-size:12px;font-weight:700}
+.cell .cs{font-size:11.5px;color:var(--muted);line-height:1.4}
+.cell .cw{font-family:var(--f-ja);font-size:17px;font-weight:500;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.cell .ck{font-family:var(--f-ja);font-size:12px;color:var(--muted)}
+.cell.ta{border-color:var(--ta)} .cell.ji{border-color:var(--ji)}
+.cell.ta .cl{color:var(--ta)} .cell.ji .cl{color:var(--ji)}
+.gnote{margin-top:14px;font-size:14px;color:var(--muted)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:2px solid var(--ta);outline-offset:2px}
+/* drill */
+.settings{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.srow .sl{font-size:12.5px;color:var(--muted);font-weight:700;width:4.5em;flex:none}
+.tog{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:3px 11px;cursor:pointer}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tog:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:16px 0 10px;font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:700}
+.bar{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.qtype{font-size:13px;font-weight:700;letter-spacing:.05em}
+.qword{font-family:var(--f-ja);font-size:clamp(34px,8vw,48px);font-weight:700;line-height:1.5;margin:6px 0 2px}
+.qword rt{font-size:.36em;font-weight:500;color:var(--muted)}
+.qask{font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:2px solid var(--ta);outline-offset:1px}
+.opt .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.opt .ow{font-family:var(--f-ja);font-size:20px;font-weight:500}
+.opt .ok{font-family:var(--f-ja);font-size:13px;color:var(--muted)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.typerow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.typerow input{flex:1 1 220px;min-width:0;font-family:var(--f-ja);font-size:20px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.typehint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .v{font-weight:700}
+.fb.good .v{color:var(--good)} .fb.bad .v{color:var(--bad)}
+.fb .pair{font-family:var(--f-ja);font-size:17px;margin:4px 0}
+.fb .why{color:var(--ink)}
+.next{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kbd{font-size:12px;color:var(--muted)}
+.reset{margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">自動詞 · 他動詞 · 語根とパーツ</div>
+  <h1 lang="ja">自他動詞マップ</h1>
+  <p>対になる自動詞と他動詞を「同じ語根＋違うパーツ」として見ます。まず原理を読み、次にマップで調べ、最後に練習で変形を繰り返します。</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ji)"></i>自動詞（ことが起こる・人はいない）</span>
+    <span><i class="dot" style="background:var(--ta)"></i>他動詞（人がする）</span>
+    <span><i class="dot" style="background:var(--e)"></i>-e- 反転パーツ</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="ページ">
+  <button role="tab" id="t-principle" aria-controls="principle" aria-selected="true">原理</button>
+  <button role="tab" id="t-roots" aria-controls="roots" aria-selected="false">語根一覧</button>
+  <button role="tab" id="t-exceptions" aria-controls="exceptions" aria-selected="false">例外</button>
+  <button role="tab" id="t-map" aria-controls="map" aria-selected="false">マップ</button>
+  <button role="tab" id="t-drill" aria-controls="drill" aria-selected="false">練習</button>
+</nav>
+
+<!-- ============ principle ============ -->
+<section class="panel" id="principle" role="tabpanel" aria-labelledby="t-principle">
+<div class="prose">
+  <h2>一、まず問う：人はその場にいるか</h2>
+  <p>同じ出来事は二つの側から言えます。日本語は両側にそれぞれ別の語を用意しているので、話すときはどちらかを選ばなければなりません：</p>
+  <div class="tbl"><table>
+    <tr><th>言い方</th><th>例</th><th>意味</th><th>人</th></tr>
+    <tr><td><span class="tag ta">他動詞</span></td><td lang="ja">私が窓<b>を</b>割った</td><td><span class="tr"><span lang="zh-CN">我打碎了窗户</span> · <span lang="en">I broke the window.</span></span></td><td>いる（主語）</td></tr>
+    <tr><td>受身</td><td lang="ja">窓が（誰かに）割られた</td><td><span class="tr"><span lang="zh-CN">窗户被人打碎了</span> · <span lang="en">The window was broken (by someone).</span></span></td><td>背後にいる</td></tr>
+    <tr><td><span class="tag ji">自動詞</span></td><td lang="ja">窓<b>が</b>割れた</td><td><span class="tr"><span lang="zh-CN">窗户碎了</span> · <span lang="en">The window broke.</span></span></td><td>いない</td></tr>
+  </table></div>
+  <p>他動詞の「他」は<b>動作がほかのものに及ぶ</b>という意味で、能動の形です。自動詞は<b>動作がほかに及ばない動詞</b>です。受身形は他動詞から作られるので背後にはやはり人がいますが、自動詞の背後には人がいません。</p>
+
+  <h2>二、対の語は二つの別々の語ではない</h2>
+  <p>上がる と 上げる は二つの語に見えますが、実は一つの<b>語根</b>を共有しています。語根が持つのは意味（「上」）だけで、方向は持ちません。方向は後ろにつく<b>パーツ</b>が決めます。</p>
+  <p>仮名では切れ目が見えません。仮名は子音と母音を一つにまとめてしまうからです：<span lang="ja">あが|る</span>、<span lang="ja">あげ|る</span>。ローマ字にすると、はっきりします：</p>
+  <div class="formula">ag- (上) + <span class="ji">aru</span>  →  agaru  上がる   <span class="tr"><span lang="zh-CN">变成在上面</span> · <span lang="en">comes to be up</span></span>（自）
+ag- (上) + <span class="ta">eru</span>  →  ageru  上げる   <span class="tr"><span lang="zh-CN">把它弄上去</span> · <span lang="en">puts it up</span></span>（他）</div>
+  <p>このページのローマ字は<b>訓令式</b>（<span class="mono">chi, tsu, shi</span> ではなく <span class="mono">ti, tu, si</span>）です。訓令式は一つの子音を二通りに書き分けないので、語根が見えやすくなります。たとえば 落ちる / 落とす は <span class="mono">ot-iru / ot-osu</span> と書き、語根はどちらも <span class="mono">ot-</span> です。</p>
+
+  <h2>三、パーツは三つだけ</h2>
+  <div class="tbl"><table>
+    <tr><th>パーツ</th><th>由来</th><th>意味</th><th>結果</th></tr>
+    <tr><td class="mono ji">-ar-</td><td lang="ja">ある（存在する・なる）</td><td>そうなる</td><td><span class="tag ji">自動詞</span></td></tr>
+    <tr><td class="mono ta">-s- / -as- / -os-</td><td lang="ja">す（する）</td><td>そうする</td><td><span class="tag ta">他動詞</span></td></tr>
+    <tr><td class="mono ee">-e-</td><td>反転</td><td>方向を逆にする</td><td>元の語の逆</td></tr>
+  </table></div>
+  <p>-ar- と -s- の方向は決まっています。-e- だけは、何につくかで変わります。以下の五つのグループが、この三つのパーツの組み合わせ方です。</p>
+
+  <div id="groupBlocks"></div>
+
+  <h2>四、-e- に二つの方向があるわけ</h2>
+  <p>-e- の働きは「元の語の方向を逆にする」ことです。だから先に元の語の方向を知る必要があり、それは元の語の<b>本来の意味</b>で決まります：</p>
+  <div class="tbl"><table>
+    <tr><th>元の語の本来の意味</th><th>元の語</th><th>-e- をつけると</th><th>例</th></tr>
+    <tr><td>本来<b>ひとりでに起こる</b>こと：開く、付く、続く、立つ、育つ、並ぶ</td><td><span class="tag ji">自</span></td><td><span class="tag ta">他</span>（起こさせる）</td><td lang="ja">開く → 開ける、立つ → 立てる</td></tr>
+    <tr><td>本来<b>人が手を下す</b>こと：割る、切る、折る、焼く、売る、抜く</td><td><span class="tag ta">他</span></td><td><span class="tag ji">自</span>（結果が現れる）</td><td lang="ja">割る → 割れる、焼く → 焼ける</td></tr>
+  </table></div>
+  <div class="callout">判断のしかた：<b>「この動作は本来、人が手を下すものか？」</b>と自問します。そうなら元の語が他動詞で、e のついたほうが自動詞。そうでなければ元の語が自動詞で、e のついたほうが他動詞です。</div>
+  <p>5B グループの自動詞は、元の語の<b>可能形</b>とまったく同じ形です（割れる <span class="tr"><span lang="zh-CN">碎了／能打碎</span> · <span lang="en">it broke／can break</span></span>）。理由もここにあります。可能形はもともと -e- でできていて、「自然にそうなる」という意味だからです。</p>
+
+  <h2>五、三ステップの判断法</h2>
+  <div class="tbl"><table>
+    <tr><th>ステップ</th><th>チェック</th><th>結論</th></tr>
+    <tr><td>1</td><td>二つの語のうち、一つが <b>す</b> で終わるか？</td><td>す のつくほうが <span class="tag ta">他動詞</span>（2・3・4 グループ）</td></tr>
+    <tr><td>2</td><td>読みが <b class="mono">-aru</b> で終わる語があるか？（がる・まる・わる・かる・たる・なる）</td><td>それが <span class="tag ji">自動詞</span>（1 グループ）</td></tr>
+    <tr><td>3</td><td>どちらでもなく、<b>e</b> 一つだけの違いか？</td><td>「本来、人が手を下すか」を問う（5 グループ）</td></tr>
+  </table></div>
+  <p>対になる動詞の約九割は、この三ステップで判断できます。残りは「例外」タブにまとめました。</p>
+
+  <h2>六、同じパーツで受身と使役もできる</h2>
+  <p>受身と使役は別のルールではなく、同じパーツを組み合わせてできています：</p>
+  <div class="formula">受身・可能・自発   〜(r)are-ru  =  <span class="ji">-ar-</span> + <span class="ee">-e-</span>   「（された）状態になる」
+使役             〜(s)ase-ru  =  <span class="ta">-as-</span> + <span class="ee">-e-</span>   「（他人に）させる」</div>
+  <p>つまり動詞のレベルと助動詞のレベルは同じ規則です：<b>R の側は「自然に起こる」、S の側は「人が手を出す」</b>。</p>
+  <div class="formula">語のレベル：     上が-<span class="ji">r</span>-u    ↔   出-<span class="ta">s</span>-u
+助動詞のレベル：  〜<span class="ji">r</span>are-ru    ↔   〜<span class="ta">s</span>ase-ru</div>
+  <h3>一本の軸に並べる</h3>
+  <div class="tbl"><table>
+    <tr><th>使役</th><th>他動詞</th><th>〜てある</th><th>受身</th><th>自動詞</th><th>〜ている</th></tr>
+    <tr lang="ja"><td>割らせる</td><td class="ta">割る</td><td>割ってある</td><td>割られる</td><td class="ji">割れる</td><td>割れている</td></tr>
+    <tr><td><span class="tr tr2"><span lang="zh-CN">让别人打碎</span><span lang="en">have someone break it</span></span></td><td><span class="tr tr2"><span lang="zh-CN">打碎</span><span lang="en">break it</span></span></td><td><span class="tr tr2"><span lang="zh-CN">有人特意打碎了</span><span lang="en">someone broke it on purpose</span></span></td><td><span class="tr tr2"><span lang="zh-CN">被人打碎</span><span lang="en">be broken by someone</span></span></td><td><span class="tr tr2"><span lang="zh-CN">碎了</span><span lang="en">it broke</span></span></td><td><span class="tr tr2"><span lang="zh-CN">碎着的状态</span><span lang="en">it is in a broken state</span></span></td></tr>
+  </table></div>
+  <p>左から右へ、人の存在が一歩ずつ薄れていきます。〜てある は他動詞につき「誰かが意図してしておいた」、〜ている は自動詞につき「変化した後の状態」を表します。</p>
+
+  <h2>七、ひとことで</h2>
+  <div class="callout">語根が意味を持ち、パーツが方向を決める：<b class="ji">-ar-</b> は「なる」、<b class="ta">-s-</b> は「する」、<b class="ee">-e-</b> は「反転」。受身は ar+e、使役は as+e で、規則は同じです。</div>
+</div>
+</section>
+
+<!-- ============ roots ============ -->
+<section class="panel" id="roots" role="tabpanel" aria-labelledby="t-roots" hidden>
+<div class="prose">
+  <h2>語根とは</h2>
+  <p>語根は、対になる<b>二つの語に共通する部分</b>です。それ自体は使える語ではなく、基本の意味だけを持ちます。たとえば <span class="mono">ag-</span> は「上」、<span class="mono">kim-</span> は「決」、<span class="mono">ugok-</span> は「動」。語根にパーツがついて、はじめて使える動詞になります。</p>
+  <p>語根には二つの形があります：</p>
+  <div class="tbl"><table>
+    <tr><th>形</th><th>例</th><th>特徴</th></tr>
+    <tr><td><b>子音</b>で終わる</td><td class="mono">ag- · kim- · ak- · war- · ugok-</td><td>パーツが母音から直接つく：ag+aru、ak+eru。1・3・5 グループはほとんどこの形。</td></tr>
+    <tr><td><b>母音</b>で終わる</td><td class="mono">modo- · nao- · hi- · hu-</td><td>パーツは子音だけになる：modo+ru / modo+su、hi+eru / hi+yasu。2 グループと、3 グループの 〜える/〜やす はほとんどこの形。</td></tr>
+  </table></div>
+  <p>下の表は、すべての対から共通部分を自動で計算したもの（訓令式ローマ字）で、グループ順に並べています。行をクリックすると「マップ」ですべての変形が見られます。</p>
+  <div class="callout">いくつかの語は歴史的に音が変わったため、計算した語根がとても短いか、なくなっています：<span lang="ja">変わる / 変える</span>（kaw-aru / ka-eru、w が落ちた）、<span lang="ja">出る / 出す</span>（d-eru / d-asu）、<span lang="ja">入る / 入れる</span>（hairu / ireru、読みがまったく違う）。これらは「化石」なので覚えておけば十分で、規則には影響しません。</div>
+</div>
+<div class="tbl" style="max-width:980px"><table id="rootTable">
+  <thead><tr><th>グループ</th><th>語根</th><th>自動詞</th><th>他動詞</th><th>意味（自／他）</th></tr></thead>
+  <tbody></tbody>
+</table></div>
+</section>
+
+<!-- ============ exceptions ============ -->
+<section class="panel" id="exceptions" role="tabpanel" aria-labelledby="t-exceptions" hidden>
+<div class="prose">
+  <h2>例外：規則が及ばないところ</h2>
+  <p>この語の作り方は古い日本語では生きていましたが、やがて新しい語を生まなくなり、すでにできた語だけが残りました。千年以上のあいだに音や意味が変わった語もあるため、次のような例外があります。数は多くないので、タイプ別に覚えれば十分です。</p>
+
+  <h3>1. る で終わるのに自動詞ではない</h3>
+  <p>確かな目印は <b class="mono">-aru</b> で、る そのものではありません。次の語は る で終わりますが、すべて他動詞です：</p>
+  <div class="chips" lang="ja"><span class="chip">作る</span><span class="chip">取る</span><span class="chip">送る</span><span class="chip">切る</span><span class="chip">握る</span><span class="chip">売る</span><span class="chip">塗る</span></div>
+
+  <h3>2. -aる で終わるのに他動詞（「受け取る側」の動詞）</h3>
+  <p>これらの -ar- の語は「受け取る」意味なので を をとりますが、やはり「自分の側で起こる」側にあります：</p>
+  <div class="tbl"><table>
+    <tr><th>〜aる（受け取る側）</th><th>〜eる（渡す側）</th><th>例</th></tr>
+    <tr lang="ja"><td>預かる</td><td>預ける</td><td>荷物を預かる<span class="tr tr2"><span lang="zh-CN">帮人保管</span><span lang="en">keep sb’s bags</span></span>荷物を預ける<span class="tr tr2"><span lang="zh-CN">寄存</span><span lang="en">leave one’s bags</span></span></td></tr>
+    <tr lang="ja"><td>教わる</td><td>教える</td><td>先生に日本語を教わる／学生に教える</td></tr>
+    <tr lang="ja"><td>授かる</td><td>授ける</td><td>子どもを授かる／賞を授ける</td></tr>
+  </table></div>
+
+  <h3>3. 他動詞一つに自動詞二つ、または意味の違う二組</h3>
+  <div class="tbl"><table>
+    <tr><th>自動詞</th><th>他動詞</th><th>違い</th></tr>
+    <tr lang="ja"><td>起きる・起こる</td><td>起こす</td><td>起きる＝人が目を覚ます・起床する；起こる＝出来事が生じる</td></tr>
+    <tr lang="ja"><td>冷える／冷める</td><td>冷やす／冷ます</td><td>冷える＝温度が下がる（冷やす）；冷める＝熱いものがぬるくなる</td></tr>
+    <tr lang="ja"><td>直る／治る</td><td>直す／治す</td><td>直＝物を修理する；治＝病気やけがを治療する</td></tr>
+  </table></div>
+
+  <h3>4. 一つの語で自他両用</h3>
+  <p>これらの語は形が変わらず、助詞で区別します：</p>
+  <div class="tbl"><table>
+    <tr><th>語</th><th>自（が）</th><th>他（を）</th></tr>
+    <tr lang="ja"><td>開く（ひらく）</td><td>ドアが開く</td><td>店を開く</td></tr>
+    <tr lang="ja"><td>閉じる</td><td>目が閉じる</td><td>目を閉じる</td></tr>
+    <tr lang="ja"><td>増す</td><td>人気が増す</td><td>速度を増す</td></tr>
+    <tr lang="ja"><td>吹く</td><td>風が吹く</td><td>笛を吹く</td></tr>
+    <tr lang="ja"><td>終わる</td><td>会議が終わる</td><td>これで会議を終わります（改まった場面）</td></tr>
+  </table></div>
+
+  <h3>5. 使役に見える他動詞（-as-e-）</h3>
+  <p>これらの他動詞は させる と同じパーツを使うので使役形に見えますが、独立した語で、意味も違います：</p>
+  <div class="tbl"><table>
+    <tr><th>自動詞</th><th>他動詞</th><th>本当の使役</th><th>違い</th></tr>
+    <tr lang="ja"><td>乗る</td><td>乗せる</td><td>乗らせる</td><td>乗せる＝人や物を乗り物に積む；乗らせる＝（誰かに）乗ることをさせる</td></tr>
+    <tr lang="ja"><td>載る</td><td>載せる</td><td>—</td><td>記事が載る／記事を載せる</td></tr>
+    <tr lang="ja"><td>寄る</td><td>寄せる</td><td>寄らせる</td><td>車を寄せる<span class="tr tr2"><span lang="zh-CN">把车靠边</span><span lang="en">pull the car over</span></span></td></tr>
+    <tr lang="ja"><td>合う</td><td>合わせる</td><td>—</td><td>時間を合わせる<span class="tr tr2"><span lang="zh-CN">对时间</span><span lang="en">synchronize the time</span></span></td></tr>
+    <tr lang="ja"><td>似る</td><td>似せる</td><td>—</td><td>本物に似せる<span class="tr tr2"><span lang="zh-CN">仿造</span><span lang="en">make an imitation</span></span></td></tr>
+  </table></div>
+
+  <h3>6. 読みが変わった</h3>
+  <div class="chips" lang="ja"><span class="chip">入る はいる ／ 入れる いれる</span><span class="chip">出る でる ／ 出す だす</span><span class="chip">消える きえる ／ 消す けす</span></div>
+
+  <h3>7. 意味がずれた</h3>
+  <p><span lang="ja">過ぎる／過ごす</span>：<span class="tr"><span lang="zh-CN">过去／度过（时间）</span> · <span lang="en">pass／spend (time)</span></span>。<span lang="ja">寝る／寝かす</span>：<span class="tr"><span lang="zh-CN">睡／哄睡、放置</span> · <span lang="en">sleep／put to sleep, leave to rest</span></span>（寝かせる もよく使う）。形は規則どおりで、意味だけが別々に発展しました。</p>
+
+  <h3>8. 相手がいない</h3>
+  <div class="tbl"><table>
+    <tr><th>自動詞だけ</th><th>他動詞だけ</th></tr>
+    <tr lang="ja"><td>行く・来る・歩く・ある・いる・降る（雨）・咲く</td><td>食べる・読む・書く・買う・作る・見る</td></tr>
+    <tr><td>「起こさせる」と言うには <b>させる</b> をつける：<span lang="ja">花を咲かせる</span></td><td>「結果」を言うには <b>受身</b> か <b>〜てある</b> を使う：<span lang="ja">本が読まれる・料理が作ってある</span></td></tr>
+  </table></div>
+
+  <h3>9. 見える・聞こえる は受身ではない</h3>
+  <p><span lang="ja">富士山が見える</span><span class="tr"><span lang="zh-CN">看得见</span> · <span lang="en">can be seen</span></span>、<span lang="ja">音が聞こえる</span><span class="tr"><span lang="zh-CN">听得见</span> · <span lang="en">can be heard</span></span> は自発の動詞で、物が自然に視界や耳に入ってくることを表します。<span lang="ja">見られる・聞かれる</span><span class="tr"><span lang="zh-CN">被看、被问</span> · <span lang="en">be seen, be asked</span></span>ではありません。</p>
+</div>
+</section>
+
+<!-- ============ map ============ -->
+<section class="panel" id="map" role="tabpanel" aria-labelledby="t-map" hidden>
+  <div class="mapgrid">
+    <div class="maplist">
+      <label for="mapSearch" class="eyebrow">検索（漢字・仮名）</label>
+      <input id="mapSearch" class="search" type="search" placeholder="例：あげる、焼" autocomplete="off" lang="ja">
+      <div id="mapList"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ drill ============ -->
+<section class="panel" id="drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+  <div class="settings">
+    <div class="srow"><span class="sl">グループ</span><div id="setGroups" class="srow"></div></div>
+    <div class="srow"><span class="sl">出題</span><div id="setTypes" class="srow"></div></div>
+    <div class="srow"><span class="sl">解答</span><div id="setMode" class="srow"></div></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <div id="quiz"></div>
+  <div class="reset" id="resetRow"></div>
+</section>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const RAW = `1|上がる|あがる|上げる|あげる|上升／举起
+1|下がる|さがる|下げる|さげる|下降／降低
+1|始まる|はじまる|始める|はじめる|开始／开始(做)
+1|決まる|きまる|決める|きめる|定下来／决定
+1|変わる|かわる|変える|かえる|变／改变
+1|集まる|あつまる|集める|あつめる|聚集／收集
+1|止まる|とまる|止める|とめる|停下／停住
+1|閉まる|しまる|閉める|しめる|关上了／关上
+1|曲がる|まがる|曲げる|まげる|弯／弄弯
+1|掛かる|かかる|掛ける|かける|挂着／挂上
+1|助かる|たすかる|助ける|たすける|得救／帮助
+1|伝わる|つたわる|伝える|つたえる|传到／传达
+1|加わる|くわわる|加える|くわえる|加入／添加
+1|見つかる|みつかる|見つける|みつける|被找到／找到
+1|儲かる|もうかる|儲ける|もうける|赚到／赚
+1|受かる|うかる|受ける|うける|考上／参加(考试)
+1|当たる|あたる|当てる|あてる|命中／打中
+1|重なる|かさなる|重ねる|かさねる|重叠／叠起
+1|混ざる|まざる|混ぜる|まぜる|混在一起／搅拌
+1|埋まる|うまる|埋める|うめる|填满／填
+1|温まる|あたたまる|温める|あたためる|变暖／加热
+1|固まる|かたまる|固める|かためる|凝固／使凝固
+1|広がる|ひろがる|広げる|ひろげる|扩大／展开
+1|繋がる|つながる|繋げる|つなげる|连上／连接
+2|戻る|もどる|戻す|もどす|回来／放回
+2|直る|なおる|直す|なおす|修好了／修理
+2|治る|なおる|治す|なおす|痊愈／治疗
+2|回る|まわる|回す|まわす|转／转动
+2|残る|のこる|残す|のこす|剩下／留下
+2|返る|かえる|返す|かえす|返回／归还
+2|帰る|かえる|帰す|かえす|回家／让…回去
+2|通る|とおる|通す|とおす|通过／让…通过
+2|移る|うつる|移す|うつす|转移／移动
+2|渡る|わたる|渡す|わたす|渡过／交给
+2|起こる|おこる|起こす|おこす|发生／引起
+2|写る|うつる|写す|うつす|被拍上／拍、抄
+2|映る|うつる|映す|うつす|映出／放映
+2|下る|くだる|下す|くだす|下行／下达
+3|動く|うごく|動かす|うごかす|动／移动
+3|乾く|かわく|乾かす|かわかす|干／弄干
+3|沸く|わく|沸かす|わかす|沸腾／烧开
+3|驚く|おどろく|驚かす|おどろかす|吃惊／使吃惊
+3|飛ぶ|とぶ|飛ばす|とばす|飞／放飞
+3|減る|へる|減らす|へらす|减少／削减
+3|散る|ちる|散らす|ちらす|散落／弄散
+3|鳴る|なる|鳴らす|ならす|响／弄响
+3|照る|てる|照らす|てらす|照耀／照亮
+3|済む|すむ|済ます|すます|结束／办完
+3|冷える|ひえる|冷やす|ひやす|变冷／冰镇
+3|増える|ふえる|増やす|ふやす|增加／增加(某物)
+3|燃える|もえる|燃やす|もやす|燃烧／烧
+3|生える|はえる|生やす|はやす|长出／留(胡子)
+3|伸びる|のびる|伸ばす|のばす|伸长／延长
+3|生きる|いきる|生かす|いかす|活／发挥
+3|濡れる|ぬれる|濡らす|ぬらす|湿／弄湿
+3|焦げる|こげる|焦がす|こがす|烧焦／烤焦
+3|流れる|ながれる|流す|ながす|流／冲走
+3|溶ける|とける|溶かす|とかす|融化／溶解
+3|逃げる|にげる|逃がす|にがす|逃跑／放跑
+3|負ける|まける|負かす|まかす|输／打败
+3|冷める|さめる|冷ます|さます|变凉／放凉
+3|覚める|さめる|覚ます|さます|醒／唤醒
+3|慣れる|なれる|慣らす|ならす|习惯／使习惯
+3|遅れる|おくれる|遅らす|おくらす|迟到／推迟
+3|寝る|ねる|寝かす|ねかす|睡／哄睡
+3|出る|でる|出す|だす|出去／拿出
+3|消える|きえる|消す|けす|消失／关掉
+3|隠れる|かくれる|隠す|かくす|藏起来／隐藏
+3|汚れる|よごれる|汚す|よごす|变脏／弄脏
+3|倒れる|たおれる|倒す|たおす|倒下／推倒
+3|壊れる|こわれる|壊す|こわす|坏了／弄坏
+3|離れる|はなれる|離す|はなす|离开／分开
+3|外れる|はずれる|外す|はずす|脱落／取下
+3|崩れる|くずれる|崩す|くずす|崩塌／弄乱
+4|落ちる|おちる|落とす|おとす|掉落／弄掉
+4|起きる|おきる|起こす|おこす|起床／叫醒
+4|降りる|おりる|降ろす|おろす|下(车)／放下
+4|下りる|おりる|下ろす|おろす|下来／取下
+4|滅びる|ほろびる|滅ぼす|ほろぼす|灭亡／消灭
+4|過ぎる|すぎる|過ごす|すごす|过去／度过
+5A|開く|あく|開ける|あける|开了／打开
+5A|空く|あく|空ける|あける|空出来／腾出
+5A|付く|つく|付ける|つける|附着／装上
+5A|続く|つづく|続ける|つづける|持续／继续
+5A|届く|とどく|届ける|とどける|送到／送达
+5A|向く|むく|向ける|むける|朝向／使朝向
+5A|近づく|ちかづく|近づける|ちかづける|靠近／使靠近
+5A|片付く|かたづく|片付ける|かたづける|收拾好／收拾
+5A|立つ|たつ|立てる|たてる|站立／立起
+5A|建つ|たつ|建てる|たてる|建成／建造
+5A|育つ|そだつ|育てる|そだてる|成长／培养
+5A|進む|すすむ|進める|すすめる|前进／推进
+5A|沈む|しずむ|沈める|しずめる|沉没／弄沉
+5A|縮む|ちぢむ|縮める|ちぢめる|缩小／缩短
+5A|緩む|ゆるむ|緩める|ゆるめる|松弛／放松
+5A|痛む|いたむ|痛める|いためる|疼、受损／弄伤
+5A|並ぶ|ならぶ|並べる|ならべる|排列／摆放
+5A|浮かぶ|うかぶ|浮かべる|うかべる|浮起／浮现
+5A|揃う|そろう|揃える|そろえる|齐全／备齐
+5A|入る|はいる|入れる|いれる|进入／放入
+5B|割れる|われる|割る|わる|碎了／打碎
+5B|切れる|きれる|切る|きる|断了／切
+5B|折れる|おれる|折る|おる|折断了／折
+5B|破れる|やぶれる|破る|やぶる|破了／撕破
+5B|取れる|とれる|取る|とる|脱落／取
+5B|売れる|うれる|売る|うる|畅销／卖
+5B|焼ける|やける|焼く|やく|烤好、烧了／烤
+5B|炊ける|たける|炊く|たく|(饭)煮好／煮饭
+5B|抜ける|ぬける|抜く|ぬく|脱落／拔
+5B|解ける|とける|解く|とく|解开了／解开
+5B|砕ける|くだける|砕く|くだく|碎了／弄碎
+5B|裂ける|さける|裂く|さく|裂开／撕开
+5B|欠ける|かける|欠く|かく|缺损／缺少
+5B|剥ける|むける|剥く|むく|(皮)脱落／剥
+5B|剥げる|はげる|剥ぐ|はぐ|剥落／剥下
+5B|擦れる|すれる|擦る|する|磨损／摩擦
+5B|千切れる|ちぎれる|千切る|ちぎる|扯断了／扯断
+5B|捲れる|めくれる|捲る|めくる|翻起来／翻
+5B|破ける|やぶける|破く|やぶく|破了／撕破
+X|乗る|のる|乗せる|のせる|乘坐／载
+X|載る|のる|載せる|のせる|刊登／登载
+X|寄る|よる|寄せる|よせる|靠近／挪近
+X|合う|あう|合わせる|あわせる|合适／对齐
+X|似る|にる|似せる|にせる|相似／仿造`;
+
+const G = {
+ '1': {name:'第1グループ', formula:'-ar- ↔ -e-', jiEnd:'〜aる', taEnd:'〜eる', ex:0,
+   desc:'語根に -ar-（「ある」から：存在する・なる）がつくのが自動詞、-e- がつくのが他動詞。読みが -aru で終わる語（がる・まる・わる・かる・たる・なる・ざる）は、ほぼこのグループの自動詞です。いちばん大きく、いちばん整ったグループです。',
+   rule:'-aru が自、-eru が他'},
+ '2': {name:'第2グループ', formula:'-r- ↔ -s-', jiEnd:'〜る', taEnd:'〜す', ex:0,
+   desc:'同じ語根で、r と s が対応します。-r- は自然に起こること、-s-（「す」から：する）は人がすることを表します。二つの語は最後の音だけが違います：る ↔ す。',
+   rule:'る が自、す が他'},
+ '3': {name:'第3グループ', formula:'＋ -as- / -yas- / -s-', jiEnd:'〜う・〜える・〜れる', taEnd:'〜かす・〜らす・〜やす・〜す', ex:0,
+   desc:'自動詞の語根の後ろに -as-（または -yas-、-s-）をつけると「そうさせる」の意味になります。だから 〜かす・〜らす・〜やす・〜がす で終わる語はすべて他動詞。自動詞の側は 〜う、〜える、〜れる のどれかです。',
+   rule:'す のつくほうが他'},
+ '4': {name:'第4グループ', formula:'-i- ↔ -os-', jiEnd:'〜iる', taEnd:'〜おす', ex:0,
+   desc:'自動詞は 〜iる（上一段動詞）、他動詞は 〜おす。-os- もやはり s のパーツなので、す のつくほうが他動詞です。',
+   rule:'〜iる が自、〜おす が他'},
+ '5A': {name:'第5Aグループ', formula:'元の語(自) ＋ -e- → 他', jiEnd:'〜う（元の語）', taEnd:'〜える', ex:0,
+   desc:'元の語はひとりでに起こること（開く、付く、続く、立つ、育つ）を表すので、元の語が自動詞。-e- をつけて反転させると、「起こさせる」他動詞になります。',
+   rule:'ひとりでに起こる → 元の語が自、e をつけると他'},
+ '5B': {name:'第5Bグループ', formula:'元の語(他) ＋ -e- → 自', jiEnd:'〜える', taEnd:'〜う（元の語）', ex:0,
+   desc:'元の語は人が手を下すこと（割る、切る、焼く、売る）を表すので、元の語が他動詞。-e- をつけて反転させると、「結果が現れた」自動詞になります。このグループの自動詞は、元の語の可能形とまったく同じ形です。',
+   rule:'人が手を下す → 元の語が他、e をつけると自（＝可能形と同形）'},
+ 'X': {name:'例外グループ', formula:'＋ -as-e-（使役に似る）', jiEnd:'〜う', taEnd:'〜せる', ex:1,
+   desc:'他動詞の側には -as-e- がつきます。使役の させる と同じパーツなので使役形に見えますが、独立した他動詞です。',
+   rule:'〜せる は他（使役ではない）'}
+};
+const GORDER = ['1','2','3','4','5A','5B','X'];
+const GODAN_RU = new Set(['入る','減る','切る','散る','照る','返る','帰る','千切る']);
+
+const PAIRS = RAW.trim().split('\n').map((l,i)=>{const [g,jk,jr,tk,tr,m]=l.split('|');return {id:i,g,ji:{k:jk,r:jr},ta:{k:tk,r:tr},m};});
+/* gloss = 中文 (RAW) · English; MEMO = 使い分けメモ for homophone pairs */
+const GL_EN = ["rise／raise","go down／lower","begin／begin (sth)","be decided／decide","change／change (sth)","gather／collect","stop／stop (sth)","close／close (sth)","bend, turn／bend (sth)","hang／hang (sth)","be saved／save, help","be conveyed／convey","join／add","be found／find","be profitable／make a profit","pass (an exam)／take (an exam)","hit／hit (a target)","overlap／pile up","get mixed／mix, stir","fill up／fill in","warm up／heat","harden／harden (sth)","spread／spread out (sth)","be connected／connect","return／put back","get fixed／fix","heal／cure","turn／turn (sth)","remain／leave (behind)","come back／return (sth)","go home／send home","pass through／let through","move／move (sth)","cross／hand over","happen／cause","appear (in a photo)／photograph, copy","be reflected／project, show","go down／hand down","move／move (sth)","dry／dry (sth)","boil／boil (water)","be surprised／surprise","fly／let fly","decrease／reduce","scatter／scatter (sth)","ring／ring (sth)","shine／light up","be finished／get done","get cold／chill","increase／increase (sth)","burn／burn (sth)","grow (hair, plants)／grow (a beard)","stretch, grow／extend","live／make use of","get wet／wet","get scorched／scorch","flow／wash away","melt／dissolve","escape／let escape","lose／defeat","cool down／let cool","wake up／wake (sb)","get used to／accustom","be late／delay","sleep／put to sleep","go out／take out","vanish／turn off","hide／hide (sth)","get dirty／soil","fall over／knock down","break／break (sth)","move away／separate","come off／remove","collapse／break down, mess up","fall／drop","get up／wake (sb)","get off／let off, unload","come down／take down","perish／destroy","pass／spend (time)","open／open (sth)","become free／clear, vacate","stick／attach","continue／continue (sth)","arrive／deliver","face／turn (sth) toward","approach／bring closer","be tidied／tidy up","stand／stand (sth) up","be built／build","grow up／raise","advance／push forward","sink／sink (sth)","shrink／shorten","loosen／loosen (sth)","hurt, get damaged／injure","line up／line (sth) up","float, come to mind／float (sth), call to mind","be complete／gather, match","enter／put in","break, crack／break","snap, run out／cut","snap／fold, snap","tear／tear (sth)","come off／take","sell (well)／sell","be grilled, burn／grill, bake","(rice) be cooked／cook (rice)","come out／pull out","come undone／untie, solve","shatter／crush","split／rip","chip, be missing／lack","(skin) peel／peel","peel off／strip off","wear, rub／rub","tear off／tear off (sth)","turn up／turn over","tear／tear (sth)","ride／give a ride","be printed／publish","draw near／move (sth) closer","fit, match／match (sth)","resemble／imitate"];
+const MEMO = {"直る":"故障・誤りが／故障・誤りを","治る":"病気・けがが／病気・けがを","写る":"写真に／写真に・書き写す","映る":"鏡・画面に／鏡・画面に","起こる":"出来事が／出来事を","起きる":"人が起床する／人を起こす","降りる":"乗り物から／乗り物から","下りる":"上から下へ／上から下へ","開く":"閉じていたものが／閉じていたものを","空く":"場所・中身が／場所・時間を","立つ":"縦になる／縦にする","建つ":"建物が／建物を","乗る":"人が乗り物に／人を乗り物に","載る":"物・記事が／物・記事を","冷める":"熱いものが／熱いものを","覚める":"目が／目を","炊ける":"ご飯が／ご飯を","剥ける":"皮が／皮を","剥げる":"塗装などが／表面を","冷える":"温度が下がる／温度を下げる","破れる":"紙・布が／紙・布を","破ける":"紙・布が（口語）／紙・布を（口語）"};
+function glossHTML(p, memo){
+  let h = '<span class="tr"><span lang="zh-CN">'+esc(p.m)+'</span> · <span lang="en">'+esc(GL_EN[p.id])+'</span></span>';
+  if (memo && MEMO[p.ji.k]) h += '<span class="tr tr2">'+esc(MEMO[p.ji.k])+'</span>';
+  return h;
+}
+
+/* ---------------- kana / romaji ---------------- */
+const ROWS = {'う':'わいうえお','く':'かきくけこ','ぐ':'がぎぐげご','す':'さしすせそ','つ':'たちつてと','ぬ':'なにぬねの','ぶ':'ばびぶべぼ','む':'まみむめも','る':'らりるれろ'};
+const I_ROW = 'いきしちにひみりぎじぢびぴ', E_ROW = 'えけせてねへめれげぜでべぺ';
+function isIchidan(w){ if(GODAN_RU.has(w.k)) return false; const r=w.r; return r.endsWith('る') && r.length>=2 && (I_ROW.includes(r[r.length-2])||E_ROW.includes(r[r.length-2])); }
+function grade(s,last,idx){ return s.slice(0,-1)+ROWS[last][idx]; }
+function conj(w,kind){
+  const ichi=isIchidan(w);
+  const f=s=>{
+    const last=s[s.length-1], base=s.slice(0,-1);
+    if(ichi){ return {caus:base+'させる',pass:base+'られる',pot:base+'られる',te:base+'て'}[kind]; }
+    if(kind==='caus') return grade(s,last,0)+'せる';
+    if(kind==='pass') return grade(s,last,0)+'れる';
+    if(kind==='pot')  return grade(s,last,3)+'る';
+    if(kind==='te'){ if('うつる'.includes(last)) return base+'って'; if('むぶぬ'.includes(last)) return base+'んで'; if(last==='く') return base+'いて'; if(last==='ぐ') return base+'いで'; if(last==='す') return base+'して'; }
+  };
+  return {k:f(w.k), r:f(w.r)};
+}
+const teAru = w=>{const t=conj(w,'te');return {k:t.k+'ある',r:t.r+'ある'};};
+const teIru = w=>{const t=conj(w,'te');return {k:t.k+'いる',r:t.r+'いる'};};
+
+/* kunrei syllabary */
+const SYL = {}; // kana -> kunrei
+(function(){
+  const rows = {'':'あいうえお',k:'かきくけこ',s:'さしすせそ',t:'たちつてと',n:'なにぬねの',h:'はひふへほ',m:'まみむめも',r:'らりるれろ',g:'がぎぐげご',z:'ざじずぜぞ',d:'だぢづでど',b:'ばびぶべぼ',p:'ぱぴぷぺぽ'};
+  const v='aiueo';
+  for(const c in rows){ [...rows[c]].forEach((k,i)=>SYL[k]=c+v[i]); }
+  Object.assign(SYL,{'や':'ya','ゆ':'yu','よ':'yo','わ':'wa','を':'wo','ん':'n'});
+  const ys={'ゃ':'a','ゅ':'u','ょ':'o'};
+  for(const c of 'kgnhmrbpsztd'){ const ik=rows[c][1]; for(const y in ys) SYL[ik+y]=c+'y'+ys[y]; }
+})();
+function toRomaji(kana){
+  let out='';
+  for(let i=0;i<kana.length;i++){
+    const two=kana.slice(i,i+2);
+    if(SYL[two]&&two.length===2&&'ゃゅょ'.includes(two[1])){ out+=SYL[two]; i++; continue; }
+    const ch=kana[i];
+    if(ch==='っ'){ const nx=kana.slice(i+1,i+3); const r=(SYL[nx]&&'ゃゅょ'.includes(nx[1]))?SYL[nx]:(SYL[kana[i+1]]||''); out+=r[0]||''; continue; }
+    out+=SYL[ch]||ch;
+  }
+  return out;
+}
+/* romaji input -> hiragana (accepts Hepburn and Kunrei) */
+const R2K = {};
+for(const k in SYL){ if(k!=='ん') R2K[SYL[k]]=k; }
+Object.assign(R2K,{shi:'し',chi:'ち',tsu:'つ',fu:'ふ',ji:'じ',sha:'しゃ',shu:'しゅ',sho:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',ja:'じゃ',ju:'じゅ',jo:'じょ',jya:'じゃ',jyu:'じゅ',jyo:'じょ',zi:'じ',di:'ぢ',du:'づ',o:'お'});
+function romajiToKana(s){
+  s=s.toLowerCase(); let out='',i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c==="'"){i++;continue;}
+    if(c==='n'){ const nx=s[i+1]; if(nx==='n'){out+='ん';i+=2;continue;} if(!nx||!'aiueoy'.includes(nx)){out+='ん';i++;continue;} }
+    if(c===s[i+1] && /[bcdfghjkmprstwz]/.test(c)){ out+='っ'; i++; continue; }
+    let hit=false;
+    for(const L of [3,2,1]){ const p=s.slice(i,i+L); if(R2K[p]){ out+=R2K[p]; i+=L; hit=true; break; } }
+    if(!hit){ out+=c; i++; }
+  }
+  return out;
+}
+const kataToHira = s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+
+function splitRoot(p){
+  const a=toRomaji(p.ji.r), b=toRomaji(p.ta.r);
+  let n=0; while(n<a.length&&n<b.length&&a[n]===b[n]) n++;
+  return {root:a.slice(0,n), jiSuf:a.slice(n), taSuf:b.slice(n)};
+}
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- storage ---------------- */
+const KEY='jita-v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(STORE)); }catch(e){} }
+const STORE = Object.assign({boxes:{}, set:{groups:['1','2','3','4','5A','5B'], types:['toTa','toJi'], mode:'choice'}}, load());
+
+/* ---------------- tabs ---------------- */
+const TABS=['principle','roots','exceptions','map','drill'];
+function showTab(id){
+  if(!TABS.includes(id)) id='principle';
+  TABS.forEach(t=>{ document.getElementById(t).hidden = t!==id; document.getElementById('t-'+t).setAttribute('aria-selected', t===id?'true':'false'); });
+  if(id==='drill' && !CUR) nextQ();
+}
+TABS.forEach(t=>document.getElementById('t-'+t).addEventListener('click',()=>{ showTab(t); try{ history.replaceState(null,'','#'+t); }catch(e){} }));
+
+/* ---------------- principle: group blocks ---------------- */
+function chipHTML(p){ return `<button class="chip" data-pid="${p.id}" lang="ja">${esc(p.ji.k)}<span class="s">／</span>${esc(p.ta.k)}</button>`; }
+(function(){
+  const host=document.getElementById('groupBlocks');
+  host.innerHTML = GORDER.filter(g=>g!=='X').map(g=>{
+    const meta=G[g], list=PAIRS.filter(p=>p.g===g), p0=list[0], sp=splitRoot(p0);
+    const jiSide = g==='5B' ? 'eru' : '';
+    return `<div class="gblock">
+      <div class="ghead"><h3>${meta.name}</h3><span class="mono">${esc(meta.formula)}</span></div>
+      <p>${meta.desc}</p>
+      <div class="formula">${esc(sp.root)}- + <span class="ji">${esc(sp.jiSuf)}</span>  →  ${esc(toRomaji(p0.ji.r))}  ${esc(p0.ji.k)}   <span class="ji">自</span>
+${esc(sp.root)}- + <span class="ta">${esc(sp.taSuf)}</span>  →  ${esc(toRomaji(p0.ta.r))}  ${esc(p0.ta.k)}   <span class="ta">他</span></div>
+      <p><span class="tag ji">自 ${esc(meta.jiEnd)}</span> <span class="tag ta">他 ${esc(meta.taEnd)}</span> 全 ${list.length} 組：</p>
+      <div class="chips">${list.map(chipHTML).join('')}</div>
+    </div>`;
+  }).join('');
+})();
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-pid]'); if(!c) return;
+  const inMap = c.closest('#map');
+  selectPair(+c.dataset.pid);
+  if(!inMap){ showTab('map'); try{ history.replaceState(null,'','#map'); }catch(err){} window.scrollTo({top:0}); }
+});
+
+/* ---------------- roots table ---------------- */
+(function(){
+  const tb=document.querySelector('#rootTable tbody');
+  tb.innerHTML = PAIRS.map(p=>{
+    const sp=splitRoot(p);
+    const root = sp.root ? `<span class="rt">${esc(sp.root)}-</span>` : '<span class="ee">（音変化）</span>';
+    return `<tr data-pid="${p.id}" style="cursor:pointer">
+      <td>${G[p.g].name.replace('第','').replace('グループ','')}</td>
+      <td class="rootcell">${root}</td>
+      <td><span lang="ja">${esc(p.ji.k)}</span> <span class="mono ji">${esc(sp.root)}<b>${esc(sp.jiSuf)}</b></span></td>
+      <td><span lang="ja">${esc(p.ta.k)}</span> <span class="mono ta">${esc(sp.root)}<b>${esc(sp.taSuf)}</b></span></td>
+      <td>${glossHTML(p, true)}</td></tr>`;
+  }).join('');
+})();
+
+/* ---------------- map ---------------- */
+let SEL = 0;
+function renderMapList(q=''){
+  q=kataToHira(q.trim());
+  const host=document.getElementById('mapList');
+  const html = GORDER.map(g=>{
+    const list=PAIRS.filter(p=>p.g===g && (!q || [p.ji.k,p.ji.r,p.ta.k,p.ta.r].some(s=>s.includes(q))));
+    if(!list.length) return '';
+    return `<h4>${G[g].name} <span class="mono">${esc(G[g].formula)}</span></h4><div class="chips">${list.map(p=>chipHTML(p).replace('class="chip"',`class="chip" aria-pressed="${p.id===SEL}"`)).join('')}</div>`;
+  }).join('');
+  host.innerHTML = html || '<p class="empty">見つかりませんでした。仮名や漢字の一部を入力してみてください。</p>';
+}
+document.getElementById('mapSearch').addEventListener('input',e=>renderMapList(e.target.value));
+function cell(lab,sub,w,cls=''){ return `<div class="cell ${cls}"><div class="cl">${lab}</div><div class="cs">${sub}</div><div class="cw" lang="ja">${esc(w.k)}</div><div class="ck" lang="ja">${esc(w.r)}</div></div>`; }
+function selectPair(id){
+  SEL=id; const p=PAIRS[id], sp=splitRoot(p), meta=G[p.g];
+  const rm=(suf)=>`<span class="root">${esc(sp.root)}</span><span class="suf">${esc(suf)}</span>`;
+  let note = meta.rule;
+  if(p.g==='5B'){ note += `。可能形：${p.ta.k} → ${conj(p.ta,'pot').k}（〜できる）、自動詞と同じ形。`; }
+  document.getElementById('detail').innerHTML = `
+    <div class="eyebrow">${meta.name} · <span class="mono">${esc(meta.formula)}</span> · ${glossHTML(p, false)}</div>
+    <div class="pairhead" style="margin-top:8px">
+      <div class="side ji"><div class="lab">自動詞</div><div class="w" lang="ja">${esc(p.ji.k)}</div><div class="kana" lang="ja">${esc(p.ji.r)}</div><div class="rm">${rm(sp.jiSuf)}</div></div>
+      <div class="side ta"><div class="lab">他動詞</div><div class="w" lang="ja">${esc(p.ta.k)}</div><div class="kana" lang="ja">${esc(p.ta.r)}</div><div class="rm">${rm(sp.taSuf)}</div></div>
+    </div>
+    <div class="axis">
+      <div class="ends"><span>◀ 人がいる</span><span>人がいない ▶</span></div>
+      <div class="cells">
+        ${cell('使役','他人にさせる',conj(p.ta,'caus'))}
+        ${cell('他動詞','人がする',p.ta,'ta')}
+        ${cell('〜てある','人が意図してしておいた',teAru(p.ta))}
+        ${cell('受身','人にされた',conj(p.ta,'pass'))}
+        ${cell('自動詞','自然に起こる',p.ji,'ji')}
+        ${cell('〜ている','変化後の状態',teIru(p.ji))}
+      </div>
+    </div>
+    <p class="gnote">${esc(note)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="drillGroup" data-g="${p.g}">${meta.name}だけ練習</button></div>`;
+  renderMapList(document.getElementById('mapSearch').value);
+}
+document.getElementById('detail').addEventListener('click',e=>{
+  const b=e.target.closest('#drillGroup'); if(!b) return;
+  STORE.set.groups=[b.dataset.g]; save(); renderSettings(); CUR=null; showTab('drill'); try{ history.replaceState(null,'','#drill'); }catch(err){}
+});
+
+/* ---------------- drill ---------------- */
+const TYPES = {
+  toTa:{label:'自 → 他', ask:'対になる <b class="ta">他動詞</b> は？', cls:'ta', from:p=>p.ji, ans:p=>p.ta,
+        pool:p=>[conj(p.ji,'caus'), conj(p.ta,'pass'), p.ji, teIru(p.ji)]},
+  toJi:{label:'他 → 自', ask:'対になる <b class="ji">自動詞</b> は？', cls:'ji', from:p=>p.ta, ans:p=>p.ji,
+        pool:p=>[conj(p.ta,'pass'), p.ta, conj(p.ji,'caus'), conj(p.ta,'caus')]},
+  ukemi:{label:'他 → 受身', ask:'<b>受身形</b> は？', cls:'', from:p=>p.ta, ans:p=>conj(p.ta,'pass'),
+        pool:p=>[p.ji, conj(p.ta,'caus'), conj(p.ji,'pass'), conj(p.ta,'pot')]},
+  shieki:{label:'自 → 使役', ask:'<b>使役形</b> は？', cls:'', from:p=>p.ji, ans:p=>conj(p.ji,'caus'),
+        pool:p=>[p.ta, conj(p.ta,'caus'), conj(p.ta,'pass'), conj(p.ji,'pass')]}
+};
+const MODES = {choice:'選択', type:'仮名入力'};
+const W = [10,7,4,2,1,.5];
+let CUR=null, QN=0, RECENT=[], REQ=[], SES={n:0,ok:0,streak:0};
+
+function renderSettings(){
+  const s=STORE.set;
+  document.getElementById('setGroups').innerHTML = GORDER.map(g=>`<button class="tog" data-kind="groups" data-v="${g}" aria-pressed="${s.groups.includes(g)}">${G[g].name.replace('第','').replace('グループ','')}</button>`).join('');
+  document.getElementById('setTypes').innerHTML = Object.keys(TYPES).map(t=>`<button class="tog" data-kind="types" data-v="${t}" aria-pressed="${s.types.includes(t)}">${TYPES[t].label}</button>`).join('');
+  document.getElementById('setMode').innerHTML = Object.keys(MODES).map(m=>`<button class="tog" data-kind="mode" data-v="${m}" aria-pressed="${s.mode===m}">${MODES[m]}</button>`).join('');
+}
+document.querySelector('#drill .settings').addEventListener('click',e=>{
+  const b=e.target.closest('.tog'); if(!b) return;
+  const {kind,v}=b.dataset, s=STORE.set;
+  if(kind==='mode') s.mode=v;
+  else { const arr=s[kind]; const i=arr.indexOf(v); if(i>=0){ if(arr.length>1) arr.splice(i,1); } else arr.push(v); }
+  save(); renderSettings(); CUR=null; REQ=[]; nextQ();
+});
+
+function items(){ const s=STORE.set, out=[]; PAIRS.forEach(p=>{ if(s.groups.includes(p.g)) s.types.forEach(t=>out.push(p.id+':'+t)); }); return out; }
+function pick(){
+  const all=items(); if(!all.length) return null;
+  const due=REQ.findIndex(r=>r.due<=QN && all.includes(r.key));
+  if(due>=0){ return REQ.splice(due,1)[0].key; }
+  const cand=all.filter(k=>!RECENT.includes(k)); const pool=cand.length?cand:all;
+  let tot=0; const ws=pool.map(k=>{ const b=STORE.boxes[k]; const w=b===undefined?5:W[Math.min(b,5)]; tot+=w; return w; });
+  let r=Math.random()*tot; for(let i=0;i<pool.length;i++){ r-=ws[i]; if(r<=0) return pool[i]; }
+  return pool[pool.length-1];
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function renderStats(){
+  const all=items(); const m=all.filter(k=>(STORE.boxes[k]||0)>=3).length;
+  const acc = SES.n? Math.round(SES.ok/SES.n*100)+'%' : '—';
+  document.getElementById('stats').innerHTML = `<span>今回 <b>${SES.ok}</b> / ${SES.n}（${acc}）</span><span>連続正解 <b>${SES.streak}</b></span><span>習得済み <b>${m}</b> / ${all.length}</span>`;
+  document.getElementById('barFill').style.width = all.length? (m/all.length*100)+'%' : '0';
+}
+function nextQ(){
+  const key=pick(); const host=document.getElementById('quiz');
+  renderStats();
+  if(!key){ host.innerHTML='<p class="empty">グループと出題形式を一つ以上選んでください。</p>'; CUR=null; return; }
+  QN++; RECENT.push(key); if(RECENT.length>4) RECENT.shift();
+  const [pid,t]=key.split(':'); const p=PAIRS[+pid], T=TYPES[t];
+  const q=T.from(p), a=T.ans(p);
+  CUR={key,p,t,a,done:false};
+  let opts=null;
+  if(STORE.set.mode==='choice'){
+    const seen=new Set([a.r]); const ds=[];
+    for(const w of T.pool(p)){ if(!seen.has(w.r)){ seen.add(w.r); ds.push(w); } if(ds.length===3) break; }
+    opts=shuffle([a,...ds]); CUR.opts=opts;
+  }
+  host.innerHTML = `<div class="qcard">
+    <div class="qtype ${T.cls}">${T.label} · ${G[p.g].name}</div>
+    <div class="qword" lang="ja"><ruby>${esc(q.k)}<rt>${esc(q.r)}</rt></ruby></div>
+    <div class="qask">${T.ask}</div>
+    ${opts ? `<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="n">${i+1}</span><span><span class="ow" lang="ja">${esc(o.k)}</span> <span class="ok" lang="ja">${esc(o.r)}</span></span></button>`).join('')}</div>`
+      : `<form class="typerow" id="typeForm" autocomplete="off"><input id="typeIn" lang="ja" placeholder="仮名かローマ字　例：ageru" aria-label="解答"><button class="btn" type="submit">決定</button></form><div class="typehint">ひらがな・カタカナ・漢字・ローマ字で入力できます（agaru / あがる）。</div>`}
+    <div id="fb"></div>
+  </div>`;
+  if(opts){ host.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i))); }
+  else { const f=document.getElementById('typeForm'); f.addEventListener('submit',ev=>{ev.preventDefault(); answerTyped(document.getElementById('typeIn').value);}); document.getElementById('typeIn').focus({preventScroll:true}); }
+}
+function grade_(ok){
+  const k=CUR.key; const b=STORE.boxes[k];
+  if(ok){ STORE.boxes[k]=Math.min(5,(b===undefined?1:b+1)); SES.ok++; SES.streak++; }
+  else { STORE.boxes[k]=0; SES.streak=0; REQ.push({key:k,due:QN+3}); }
+  SES.n++; save(); CUR.done=true; renderStats();
+}
+function feedback(ok, given){
+  const p=CUR.p, sp=splitRoot(p), meta=G[p.g], a=CUR.a;
+  let why = `${meta.name}（<span class="mono">${esc(meta.formula)}</span>）：${esc(meta.rule)}。`;
+  if(CUR.t==='ukemi') why += ` 受身は他動詞に（ら）れる をつけたもの。自動詞 ${esc(p.ji.k)} と混同しないこと。`;
+  if(CUR.t==='shieki') why += ` 使役は自動詞に（さ）せる をつけたもの。対になる他動詞は ${esc(p.ta.k)}。`;
+  if(CUR.t==='toJi' && given && given.r===conj(p.ta,'pass').r) why += ' 選んだのは受身形（背後に人がいる）。自動詞の背後には人がいません。';
+  if(CUR.t==='toTa' && given && given.r===conj(p.ji,'caus').r) why += ' 選んだのは使役形（他人にさせる）。対になる他動詞は独立した語です。';
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok?'good':'bad'}">
+    <div class="v">${ok?'正解':'正解は '+esc(a.k)+'（'+esc(a.r)+'）'}</div>
+    <div class="pair" lang="ja"><span class="ji">${esc(p.ji.k)}</span> <span class="mono ji">${esc(sp.root)}·${esc(sp.jiSuf)}</span>　↔　<span class="ta">${esc(p.ta.k)}</span> <span class="mono ta">${esc(sp.root)}·${esc(sp.taSuf)}</span></div>
+    <div class="why">${why}</div>
+  </div>
+  <div class="next"><button class="btn" id="nextBtn">次へ</button><span class="kbd">Enter で次へ${STORE.set.mode==='choice'?'、数字キー 1–4 で選択':''}</span></div>`;
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',nextQ); nb.focus({preventScroll:true});
+}
+function answer(i){
+  if(!CUR||CUR.done) return;
+  const o=CUR.opts[i], ok=o.r===CUR.a.r;
+  document.querySelectorAll('.opt').forEach((b,j)=>{ b.disabled=true; const w=CUR.opts[j]; if(w.r===CUR.a.r) b.classList.add('right'); else if(j===i) b.classList.add('wrong'); });
+  grade_(ok); feedback(ok,o);
+}
+function answerTyped(v){
+  if(!CUR||CUR.done) return;
+  v=v.trim(); if(!v) return;
+  let norm=kataToHira(v); if(/^[a-z' ]+$/i.test(norm)) norm=romajiToKana(norm.replace(/\s/g,''));
+  const zd = s=>s.replace(/づ/g,'ず').replace(/ぢ/g,'じ');
+  const ok = zd(norm)===zd(CUR.a.r) || v===CUR.a.k;
+  document.getElementById('typeIn').disabled=true;
+  grade_(ok); feedback(ok,null);
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('drill').hidden||!CUR) return;
+  if(CUR.done && (e.key==='Enter')){ if(document.activeElement && document.activeElement.id==='nextBtn') return; e.preventDefault(); nextQ(); return; }
+  if(!CUR.done && STORE.set.mode==='choice' && /^[1-4]$/.test(e.key) && CUR.opts[+e.key-1]){ answer(+e.key-1); }
+});
+/* reset with in-page confirm */
+function renderReset(confirming){
+  const r=document.getElementById('resetRow');
+  r.innerHTML = confirming
+    ? `<span>練習記録をすべて消去しますか？</span><button class="btn" id="rsYes">消去</button><button class="btn ghost" id="rsNo">キャンセル</button>`
+    : `<span>進み具合はこのブラウザにだけ保存されます。</span><button class="btn ghost" id="rsAsk">練習記録を消去</button>`;
+  if(confirming){ document.getElementById('rsYes').onclick=()=>{ STORE.boxes={}; SES={n:0,ok:0,streak:0}; REQ=[]; save(); renderReset(false); renderStats(); }; document.getElementById('rsNo').onclick=()=>renderReset(false); }
+  else document.getElementById('rsAsk').onclick=()=>renderReset(true);
+}
+
+/* ---------------- boot ---------------- */
+renderSettings(); renderReset(false); renderMapList(); selectPair(0);
+showTab((location.hash||'').slice(1)||'principle');
+</script>
+
+</html>

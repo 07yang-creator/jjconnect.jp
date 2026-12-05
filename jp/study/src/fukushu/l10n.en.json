@@ -1,0 +1,13 @@
+{
+ "<title>日语文型・語彙 復習ノート</title>": "<title>Japanese Grammar &amp; Vocabulary Review Notes</title>",
+ "<h1>日语文型・語彙　復習ノート</h1>": "<h1>Japanese Grammar &amp; Vocabulary Review Notes</h1>",
+ "<p>把提问过的表达全部归类整理：第一部是有接续・连接作用的文型 23 组，第二部是一般词汇 18 组。每组是「区别表 → ○ × 例句 → 一句记法」，× 例句多是语法没错但场合或逻辑不对的说法。</p>": "<p>Every expression asked about so far, sorted into groups: Part 1 has 23 groups of sentence patterns that connect or link clauses, Part 2 has 18 groups of general vocabulary. Each group runs “comparison table → ○ × examples → one-line memory aid”; most × examples are grammatically correct but wrong for the situation or the logic.</p>",
+ "配套练习：<a href=\"/v/300/jp-setsuzoku-quiz2.html\" target=\"_top\">日语接续表达 400题（在线测验・第三套为本页内容）</a>　|　<a href=\"/v/t260924-h8rz/benseki.html\" target=\"_top\">接续表达 易混辨析</a>": "Practice: <a href=\"/v/300/jp-setsuzoku-quiz2.html\" target=\"_top\">Japanese Connectives: 400 Questions (online quiz · set 3 covers this page)</a>　|　<a href=\"/v/t260924-h8rz/benseki.html\" target=\"_top\">Connectives: Easily Confused Pairs</a>",
+ "<span>第一部 文型 23 组・第二部 語彙 18 组・120 个对照例句</span>": "<span>Part 1: 23 grammar groups · Part 2: 18 vocabulary groups · 120 contrasting examples</span>",
+ "<p class=\"nt\">第一部　文型</p>": "<p class=\"nt\">Part 1　Grammar</p>",
+ "<p class=\"nt\">第二部　語彙</p>": "<p class=\"nt\">Part 2　Vocabulary</p>",
+ "<div class=\"partbar\">第一部　文型編</div>": "<div class=\"partbar\">PART 1　GRAMMAR</div>",
+ "<div class=\"partbar\">第二部　語彙編</div>": "<div class=\"partbar\">PART 2　VOCABULARY</div>",
+ "<button class=\"top\" id=\"top\" aria-label=\"回到顶部\">": "<button class=\"top\" id=\"top\" aria-label=\"Back to top\">",
+ "<b>记法　</b>": "<b>Tip&nbsp;&nbsp;</b>"
+}

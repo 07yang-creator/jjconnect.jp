@@ -36,12 +36,18 @@ button{font:inherit;color:inherit}
 .nav .mark{width:30px;height:30px;border-radius:7px;background:var(--ai);color:var(--card);display:grid;place-items:center;font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;font-weight:700}
 .nav .brand small{font-weight:400;color:var(--sub);font-size:12px;margin-left:2px}
 .nav .links{display:flex;gap:2px;margin-left:6px}
-.nav .links a{padding:6px 11px;border-radius:7px;color:var(--sub);font-size:14px}
+.nav .links a{padding:6px 11px;border-radius:7px;color:var(--sub);font-size:14px;white-space:nowrap}
 .nav .links a:hover{background:var(--rule-soft);color:var(--ink);text-decoration:none}
 .nav .links a[aria-current=page]{color:var(--ink);font-weight:500;background:var(--rule-soft)}
 .nav .sp{flex:1}
 .nav .new{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ai);color:var(--card);padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
 .nav .new:hover{filter:brightness(1.08)}
+.nav .lang{position:relative;display:inline-flex;align-items:center;flex:none}
+.nav .lang .ico{position:absolute;left:9px;font-size:13px;opacity:.7;pointer-events:none;line-height:1}
+.nav .lang select{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:7px;height:36px;padding:0 10px 0 28px;cursor:pointer}
+.nav .lang select:hover{background:var(--rule-soft)}
+.nav .lang select option{color:#1C2A30;background:#fff}
+html[lang=ja] body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
 .nav .burger,.nav .searchbtn{display:none;border:1px solid var(--rule);background:transparent;border-radius:7px;width:36px;height:36px;cursor:pointer;font-size:16px;line-height:1}
 
 /* ---------- navbar search ---------- */
@@ -84,6 +90,8 @@ mark{background:var(--kin-soft);color:inherit;border-radius:2px;padding:0 1px}
   .nav.searching .links{top:calc(var(--nav-h) + 53px)}
   .nav .burger{display:inline-grid;place-items:center}
   .nav .new span{display:none}
+  .nav .lang select{width:36px;padding:0;color:transparent}
+  .nav .lang .ico{left:50%;transform:translateX(-50%)}
 }
 
 /* ---------- layout ---------- */
@@ -156,7 +164,7 @@ a.card:hover{text-decoration:none;border-color:var(--ai)}
 .topic-head h1{margin:0 0 8px;font-size:28px;line-height:1.2}
 .topic-head p{margin:10px 0 0;color:var(--sub);max-width:70ch}
 .topic-head .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 .two h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 

@@ -51,4 +51,25 @@ node tools/gen_onbin.cjs > /dev/null
 O=src/onbin-quiz/data
 node tools/assemble.cjs src/onbin-quiz/meta.json ../content/onbin/quiz.html $O/shurui.js $O/te.js $O/ta.js $O/n.js $O/ndesu.js $O/sougou.js src/onbin-quiz/config.js
 
+# English / Japanese editions of the lectures (讲义). Each lecture has src/<page>/l10n.<lang>.json
+# (UI strings in shell/render, keyed by the Chinese) + a translated data file; the site's viewer
+# opens <name>.<lang>.html when the visitor picked that language (content/i18n.json → url).
+# Pages without a translation yet are skipped. l10n.cjs fails on stale keys or leftover Chinese.
+mkdir -p ../content/300 ../content/t260924-h8rz
+for L in en ja; do
+  [ -f src/onbin/l10n.$L.json ] && node tools/l10n.cjs $L src/onbin/l10n.$L.json ../content/onbin/material.$L.html \
+    ~src/onbin/shell.html src/onbin/data.$L.js ~src/onbin/render.js src/onbin/footer.html
+  [ -f src/doushi/l10n.$L.json ] && node tools/l10n.cjs $L src/doushi/l10n.$L.json ../content/doushi/material.$L.html \
+    ~src/doushi/shell.html src/doushi/data.$L.js src/doushi/jita_index.js ~src/doushi/render.js src/doushi/footer.html
+  [ -f src/benseki/l10n.$L.json ] && node tools/l10n.cjs $L src/benseki/l10n.$L.json ../content/t260924-h8rz/benseki.$L.html \
+    ~src/benseki/shell.html src/benseki/sec.$L.js ~src/benseki/render.js src/benseki/footer.html
+  [ -f src/fukushu/l10n.$L.json ] && node tools/l10n.cjs $L src/fukushu/l10n.$L.json ../content/300/fukushu.$L.html \
+    ~src/fukushu/shell.html src/fukushu/sec.$L.js ~src/fukushu/render.js src/fukushu/footer.html
+  # 自他動詞マップ: the owner's artifact stays verbatim; its editions are whole translated copies
+  [ -f src/jita/map.$L.html ] && node tools/l10n.cjs $L tools/l10n.none.json ../content/jita/map.$L.html src/jita/map.$L.html
+  # 接续表达一览 has no source split (content/setsuzoku/material.html is the source): same as the map
+  [ -f src/setsuzoku/material.$L.html ] && node tools/l10n.cjs $L tools/l10n.none.json ../content/setsuzoku/material.$L.html src/setsuzoku/material.$L.html
+  true
+done
+
 echo "built:"; ls -l dist/*.html ../content/doushi/*.html ../content/goi/*.html ../content/jita/*.html ../content/onbin/*.html | awk '{print "  "$9" "$5" bytes"}'

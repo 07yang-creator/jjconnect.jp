@@ -1,0 +1,283 @@
+{
+  "_note": "English / Japanese titles and summaries per topic slug (static and Blob topics alike). Items are keyed by file name. Anything missing falls back to the Chinese original. Category names are translated in assets/i18n.js. An item's \"url\" points at the translated edition of the page itself (built by jp/study/build.sh, see jp/study/docs/L10N.md).",
+  "300": {
+    "en": {
+      "title": "Japanese Connectives: 400 Questions",
+      "summary": "400 questions on connective expressions in four sets: Basics (rising difficulty), Advanced (by type of connection), Grammar & Vocabulary (from the review notes) and Overview Practice (one question per entry across the ten categories of the connectives overview). Each set has five levels of 20 questions. Practice mode marks each answer at once; exam mode scores the whole set when you submit. Comes with Grammar & Vocabulary review notes (41 groups).",
+      "items": {
+        "fukushu.html": {
+          "title": "Japanese Grammar & Vocabulary Review Notes",
+          "note": "23 grammar groups · 18 vocabulary groups · comparison tables / ○× examples / one-line memory aids",
+          "url": "/content/300/fukushu.en.html"
+        },
+        "jp-setsuzoku-quiz2.html": {
+          "title": "Japanese Connectives: 400 Questions",
+          "note": "400 questions · 4 sets · practice / shuffle / exam modes"
+        }
+      }
+    },
+    "ja": {
+      "title": "日本語の接続表現 400問",
+      "summary": "接続表現の 400 問。基礎（難易度順）・応用（接続関係別）・文型・語彙（復習ノート準拠）・一覧実戦（「接続表現一覧」の 10 分類から 1 項目ずつ出題）の 4 セットで、各セット 5 段階×20 問。練習モードは 1 問ごとに即時判定、テストモードは提出後に自動採点。文型・語彙 復習ノート（41 グループ）付き。",
+      "items": {
+        "fukushu.html": {
+          "title": "日本語 文型・語彙 復習ノート",
+          "note": "文型 23 グループ・語彙 18 グループ・比較表／○×例文／ひと言で覚えるコツ",
+          "url": "/content/300/fukushu.ja.html"
+        },
+        "jp-setsuzoku-quiz2.html": {
+          "title": "日本語の接続表現 400問",
+          "note": "400 問・4 セット・練習／シャッフル／テストモード"
+        }
+      }
+    }
+  },
+  "doushi": {
+    "en": {
+      "title": "Japanese Verbs: Conjugation, Passive, Intransitive & Transitive",
+      "summary": "Built from a 50-verb conjugation chart and a 46-pair frequency list of intransitive/transitive verbs: a searchable conjugation table (93 common verbs in 7 groups); the four uses of the passive (direct, possessor, adversative, inanimate) and how to tell it apart from the honorific, potential and spontaneous forms; the causative-passive; intransitive/transitive pair patterns, ている / てある, viewpoint and responsibility. 280 questions (conjugation 80 · passive 120 · intransitive/transitive 80) in 14 groups test every verb in both tables, with practice and exam modes. Also: “Verbs in Practice” (continuative form, commands, negatives & special forms, tense, conditionals) and two conjugation drills (7 basic forms, 4 derived forms) covering every verb in the table and the pairs; missed items come back until all are right.",
+      "items": {
+        "material.html": {
+          "title": "Japanese Verbs: Lecture Notes (Conjugation Table, Passive, Intransitive & Transitive)",
+          "note": "Part 1 in six chapters (structure → rows → godan & ichidan → rules → continuative → special) · 10-form godan table, 93 verbs · 46 pairs · 24 explanations · searchable",
+          "url": "/content/doushi/material.en.html"
+        },
+        "godan.html": {
+          "title": "Godan Verbs by Frequency",
+          "note": "BCCWJ word list + UniDic · every godan verb ranked by frequency · filter by row · searchable"
+        },
+        "quiz.html": {
+          "title": "Japanese Verbs: 280 Questions",
+          "note": "Conjugation 80 · passive 120 · intransitive/transitive 80 · 14 groups · practice / exam modes"
+        },
+        "quiz2.html": {
+          "title": "Verbs in Practice: 200 Questions",
+          "note": "5 grammar sets (continuative, commands, negatives, tense, conditionals, 20 each) + 5 high-frequency verb sets (50 verbs from the BCCWJ top 100) · missed items repeat until all correct"
+        },
+        "drill1.html": {
+          "title": "Conjugation Drill ① Basic Forms",
+          "note": "ます · ない · て · た · volitional · imperative · conditional · 300+ verbs · missed items repeat until all correct"
+        },
+        "drill2.html": {
+          "title": "Conjugation Drill ② Derived Forms",
+          "note": "Potential · passive · causative · causative-passive · 300+ verbs · missed items repeat until all correct"
+        },
+        "drill3.html": {
+          "title": "Frequency Drill: Top 100 Godan Verbs",
+          "note": "The 100 most common godan verbs · repeated by frequency (ranks 1–20 all 11 forms, 21–50 7 forms, 51–100 4 forms) · 625 questions · missed items repeat until all correct"
+        }
+      }
+    },
+    "ja": {
+      "title": "日本語の動詞：活用・受身形・自他動詞",
+      "summary": "「動詞変形表」50 語と「自動詞・他動詞 分類頻度リスト」46 組をもとに構成。検索できる活用表（よく使う動詞 93 語・7 グループ）、受身形の 4 用法（直接／持ち主／迷惑／非情）と尊敬・可能・自発との見分け方、使役受身、自動詞・他動詞の対応パターン、ている／てある、視点と責任を解説。280 問（活用 80・受身形 120・自他 80）・14 グループで、活用表と自他表の全動詞を出題。練習モードとテストモードに対応。ほかに「動詞 実務」（連用形・命令・否定／特殊・時制・条件）と活用ドリル 2 種（基本活用 7 形・派生形 4 形）があり、活用表と自他ペアの全動詞をカバー。間違えた問題は全問正解まで繰り返し出題。",
+      "items": {
+        "material.html": {
+          "title": "日本語の動詞 講義（活用表・受身形・自他動詞）",
+          "note": "第 1 部 6 章（構造→段→五段と一段→規則→連用→特殊）・五段 10 形活用表 93 語・自他 46 組・解説 24 項目・検索可",
+          "url": "/content/doushi/material.ja.html"
+        },
+        "godan.html": {
+          "title": "五段動詞一覧（頻度順）",
+          "note": "BCCWJ 語彙表＋UniDic・五段動詞を頻度順に全掲載・行で絞り込み・検索可"
+        },
+        "quiz.html": {
+          "title": "日本語の動詞 280問",
+          "note": "活用 80・受身形 120・自他 80・14 グループ・練習／テストモード"
+        },
+        "quiz2.html": {
+          "title": "動詞 実務 200問",
+          "note": "文法軸 5 セット（連用形・命令・否定・時制・条件 各 20）＋頻出動詞 5 セット（BCCWJ 上位 100 位から 50 語）・間違えた問題は全問正解まで繰り返し"
+        },
+        "drill1.html": {
+          "title": "動詞活用ドリル① 基本活用",
+          "note": "ます・ない・て・た・意志・命令・仮定・300 語以上・間違えた問題は全問正解まで繰り返し"
+        },
+        "drill2.html": {
+          "title": "動詞活用ドリル② 派生形",
+          "note": "可能・受身・使役・使役受身・300 語以上・間違えた問題は全問正解まで繰り返し"
+        },
+        "drill3.html": {
+          "title": "頻度順ドリル 五段 100",
+          "note": "最頻出の五段動詞 100 語・頻度に応じて出題（1〜20 位は全 11 形、21〜50 位は 7 形、51〜100 位は 4 形）・625 問・間違えた問題は全問正解まで繰り返し"
+        }
+      }
+    }
+  },
+  "onbin": {
+    "en": {
+      "title": "Sound Changes (音便): How the て/た Forms Change, and Where 「ん」 Comes From",
+      "summary": "Starting from the mistake 「飛び込みて」: the four sound changes of godan verbs before て/た (i, geminate, nasal, u), the full て-form rules by verb ending, exceptions such as 行く and 問う, the three kinds of words that don't change, and how た, たら, たり and ちゃう follow along. Part 2 covers the four sources of 「ん」 (nasal sound change, the contraction of のです, a variant of ない, and colloquial ら/り/る → ん) and how 〜んです attaches. Includes a 98-word sound-change table (filterable, searchable). 348 questions: sound-change type, て-form and た/たら/たり/ちゃう cover every word in the table; 20 each on the origin of 「ん」, 〜んです and mixed practice. Missed items repeat until all are right.",
+      "items": {
+        "material.html": {
+          "title": "Sound Changes: Lecture Notes (four sound changes, full て-form rules, the origin of 「ん」, 〜んです)",
+          "note": "13 explanations · 98-word table (5 groups by sound change) · filter and search",
+          "url": "/content/onbin/material.en.html"
+        },
+        "quiz.html": {
+          "title": "Sound Changes: 348 Questions",
+          "note": "Sound-change type 98 · て-form 95 · た/たら/たり/ちゃう 95 · origin of 「ん」 20 · 〜んです 20 · mixed 20 · missed items repeat until all correct"
+        }
+      }
+    },
+    "ja": {
+      "title": "音便：て形・た形の変化と「ん」の正体",
+      "summary": "「飛び込みて」という誤りを出発点に、五段動詞が て・た の前で起こす 4 種類の音便（イ・促・撥・ウ）、語尾別の て形の全規則、行く・問う などの例外、音便を起こさない 3 種類の語、た・たら・たり・ちゃう への波及を解説。第 2 部では「ん」の 4 つの由来（撥音便、のです の縮約、ない の変形、口語の ら・り・る→ん）と 〜んです の接続を扱います。98 語の音便一覧表付き（絞り込み・検索可）。全 348 問：音便の種類・て形・た形／たら／たり／ちゃう で一覧表の全語を出題、「ん」の正体・〜んです の接続・実戦は各 20 問。間違えた問題は全問正解まで繰り返し出題。",
+      "items": {
+        "material.html": {
+          "title": "音便 講義（4 種の音便・て形の全規則・「ん」の正体・〜んです）",
+          "note": "解説 13 項目・98 語の一覧表（音便別 5 グループ）・絞り込み・検索可",
+          "url": "/content/onbin/material.ja.html"
+        },
+        "quiz.html": {
+          "title": "音便 348問",
+          "note": "音便の種類 98・て形 95・た形／たら／たり／ちゃう 95・「ん」の正体 20・〜んです 20・実戦 20・間違えた問題は全問正解まで繰り返し"
+        }
+      }
+    }
+  },
+  "jita": {
+    "en": {
+      "title": "Intransitive/Transitive Verb Map: Roots and Parts",
+      "summary": "Paired intransitive and transitive verbs seen as “one root + different parts”: -ar- for becoming, -s- for doing, -e- for flipping. 124 pairs in 7 groups. Click any pair on the interactive map to see the whole row of forms (causative → transitive → てある → passive → intransitive → ている) with the root and parts marked. Also covers the principle, a root list, nine kinds of exceptions and built-in spaced-repetition practice. A fixed bank of 744 questions (intransitive→transitive / transitive→intransitive / passive / causative / ている・てある / which is which, 124 each, in 7 groups) with a mistake log, review and export.",
+      "items": {
+        "map.html": {
+          "title": "Intransitive/Transitive Verb Map (interactive map, principle, roots, exceptions, practice)",
+          "note": "124 pairs · 7 groups · clickable map · built-in conjugation practice",
+          "url": "/content/jita/map.en.html"
+        },
+        "quiz.html": {
+          "title": "Intransitive/Transitive Verbs: 744 Questions",
+          "note": "6 question types × 124 pairs · 7 groups · mistake log / review / export · practice / exam modes"
+        }
+      }
+    },
+    "ja": {
+      "title": "自他動詞マップ：語根とパーツ",
+      "summary": "対になる自動詞・他動詞を「同じ語根＋異なるパーツ」として捉えます。-ar- は「なる」、-s- は「する」、-e- は反転。124 組を 7 グループに分類。インタラクティブマップでペアをクリックすると、使役→他動詞→てある→受身→自動詞→ている の全形を語根・パーツ付きで表示。原理・語根一覧・9 種類の例外・間隔反復の練習機能も搭載。744 問の固定問題集（自→他／他→自／受身／使役／ている・てある／自他判定 各 124 問、7 グループ）で、間違いノート・復習・エクスポートに対応。",
+      "items": {
+        "map.html": {
+          "title": "自他動詞マップ（インタラクティブマップ・原理・語根・例外・練習）",
+          "note": "124 組・7 グループ・マップはクリック可・変形練習内蔵",
+          "url": "/content/jita/map.ja.html"
+        },
+        "quiz.html": {
+          "title": "自他動詞 744問",
+          "note": "6 問題形式 × 124 組・7 グループ・間違いノート／復習／エクスポート・練習／テストモード"
+        }
+      }
+    }
+  },
+  "goi": {
+    "en": {
+      "title": "N2 Vocabulary: Nouns, Verbs, Adjectives, Adverbs",
+      "summary": "320 common N2 words in four banks (nouns, verbs, adjectives, adverbs / conjunctions / other), 16 groups of 20, as quick four-choice questions. A wrong answer shows a one-line explanation and goes into the mistake log; redo mistakes (a correct answer removes them), export them as Markdown or copy them. Clearing your record reshuffles the options. Includes a word list grouped by bank (word, reading, meaning, example).",
+      "items": {
+        "list.html": {
+          "title": "N2 Vocabulary: Word List",
+          "note": "320 words · 16 groups · word / reading / meaning / example · searchable"
+        },
+        "quiz.html": {
+          "title": "N2 Vocabulary: 320 Questions",
+          "note": "4 banks · 16 groups · mistake log / review / export · practice / exam modes"
+        }
+      }
+    },
+    "ja": {
+      "title": "N2 語彙：名詞・動詞・形容詞・副詞",
+      "summary": "N2 レベルの頻出語 320 語を、名詞・動詞・形容詞・副詞／接続詞／その他 の 4 問題集、16 グループ×20 問の 4 択クイズで確認。不正解の問題は一行解説を表示して間違いノートに自動登録。間違えた問題の解き直し（正解すると自動で削除）、Markdown でのエクスポート、コピーに対応。記録をクリアすると選択肢を並べ替えます。問題集別の単語表（単語・読み・意味・例文）付き。",
+      "items": {
+        "list.html": {
+          "title": "N2 語彙 単語表",
+          "note": "320 語・16 グループ・単語／読み／意味／例文・検索可"
+        },
+        "quiz.html": {
+          "title": "N2 語彙 320問",
+          "note": "4 問題集・16 グループ・間違いノート／復習／エクスポート・練習／テストモード"
+        }
+      }
+    }
+  },
+  "t260924-h8rz": {
+    "en": {
+      "title": "Japanese Connectives: Easily Confused Pairs",
+      "summary": "The 16 groups of connectives most often misused: comparison table → ○× examples → a one-line memory aid. Most × examples are grammatically fine but wrong for the situation or the logic.",
+      "items": {
+        "benseki.html": {
+          "title": "Japanese Connectives: Easily Confused Pairs",
+          "note": "16 groups · 73 examples",
+          "url": "/content/t260924-h8rz/benseki.en.html"
+        }
+      }
+    },
+    "ja": {
+      "title": "日本語の接続表現 紛らわしい表現の使い分け",
+      "summary": "特に間違えやすい接続表現 16 組を、比較表 → ○×例文 → ひと言で覚えるコツ の順に整理。×例文の多くは文法的には正しいものの、場面や論理が合わない言い方です。",
+      "items": {
+        "benseki.html": {
+          "title": "日本語の接続表現 紛らわしい表現の使い分け",
+          "note": "16 組・例文 73",
+          "url": "/content/t260924-h8rz/benseki.ja.html"
+        }
+      }
+    }
+  },
+  "200": {
+    "en": {
+      "title": "Japanese Connectives: 200 Questions",
+      "items": {
+        "index.html": {
+          "title": "Japanese Connectives: 200 Questions"
+        }
+      }
+    },
+    "ja": {
+      "title": "日本語の接続表現 200問",
+      "items": {
+        "index.html": {
+          "title": "日本語の接続表現 200問"
+        }
+      }
+    }
+  },
+  "setsuzoku": {
+    "en": {
+      "title": "Japanese Connectives",
+      "summary": "121 common connective expressions on three levels (conjunctions, conjunctive particles, sentence patterns), sorted into ten types: parallel, additive, contrastive, cause & effect, sequence, conditional, choice, explanation, topic change and purpose. Each has an example with a Chinese translation. Comes with 100 practice questions in five rising levels, with practice and exam modes.",
+      "items": {
+        "material.html": {
+          "title": "Japanese Connectives: Overview",
+          "note": "10 types · 121 entries · searchable, translations can be hidden",
+          "url": "/content/setsuzoku/material.en.html"
+        },
+        "setsuzoku-ichiran.pdf": {
+          "title": "Japanese Connectives: Overview (original PDF)",
+          "note": "7 pages · for printing"
+        },
+        "quiz.html": {
+          "title": "Japanese Connectives: 100 Questions",
+          "note": "100 questions · 5 levels from beginner to advanced · practice / exam modes"
+        }
+      }
+    },
+    "ja": {
+      "title": "日本語の接続表現",
+      "summary": "接続詞・接続助詞・文型の 3 階層で、よく使う接続表現 121 項目を 並列／添加／逆接／因果／順序／条件／選択／説明／転換／目的 の 10 分類に整理。各項目に例文と中国語訳付き。5 段階で難しくなる練習問題 100 問付きで、練習モードとテストモードに対応。",
+      "items": {
+        "material.html": {
+          "title": "日本語の接続表現一覧",
+          "note": "10 分類・121 項目・検索可、訳文の表示切替可",
+          "url": "/content/setsuzoku/material.ja.html"
+        },
+        "setsuzoku-ichiran.pdf": {
+          "title": "日本語の接続表現一覧（PDF 原本）",
+          "note": "7 ページ・印刷用"
+        },
+        "quiz.html": {
+          "title": "日本語の接続表現 100問",
+          "note": "100 問・初級→上級の 5 段階・練習／テストモード"
+        }
+      }
+    }
+  }
+}

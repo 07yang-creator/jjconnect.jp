@@ -1,0 +1,17 @@
+{
+ "<title>音便 て形・た形の変化と「ん」の正体</title>": "<title>音便: how the て-form and た-form change, and what 「ん」 really is</title>",
+ "<h1>音便　て形・た形の変化と「ん」の正体</h1>": "<h1>音便: how the て-form and た-form change, and what 「ん」 really is</h1>",
+ "<p>从「飛び込みて」这一个错误出发：五段动词在 て・た 前面的四种音便（イ・促・撥・ウ）、按词尾的て形全规则、不音便的三类词，以及 た・たら・たり・ちゃう 怎么跟着走。第二部专讲「ん」：撥音便、のです 的缩读、ない 的变体、口语的 ら・り・る→ん，四种 ん 怎么分，〜んです 的接法。附 98 词的音便一览表，可按类别筛选、检索。</p>": "<p>Starting from one mistake, 「飛び込みて」: the four kinds of 音便 (イ・促・撥・ウ) that godan verbs undergo before て・た, the complete te-form rules by verb ending, the three groups that never change, and how た・たら・たり・ちゃう follow along. Part 2 is all about 「ん」: 撥音便, the contracted のです, the variant of ない, and casual ら・り・る→ん — how to tell the four ん apart, and how to attach 〜んです. Includes a 98-word 音便 table you can filter by type and search.</p>",
+ "配套练习：": "Practice: ",
+ "音便 348题（音便の種類・て形・た形／たら／たり／ちゃう・「ん」の正体・〜んです・実戦）": "音便 quiz, 348 questions (音便の種類・て形・た形／たら／たり／ちゃう・「ん」の正体・〜んです・実戦)",
+ ">动词讲义<": ">Verb lecture<",
+ "aria-label=\"回到顶部\"": "aria-label=\"Back to top\"",
+ "<b>记法　</b>": "<b>Remember　</b>",
+ "<p class=\"lead\">按音便的种类分五组，每组按词尾排。配套测验的全部动词都在这张表里；可按类别筛选，或输入辞書形・読み・て形・意思检索。</p>": "<p class=\"lead\">Five groups by type of 音便, each sorted by verb ending. Every verb in the companion quiz is in this table; filter by type, or search by dictionary form, reading, te-form or meaning.</p>",
+ "placeholder=\"検索：読む・よんで・read…\" aria-label=\"一覧表检索\"": "placeholder=\"Search: 読む・よんで・read…\" aria-label=\"Search the table\"",
+ "<th>語</th><th>語尾</th><th>て形</th><th>た形</th><th>備考</th>": "<th>Word</th><th>Ending</th><th>て形</th><th>た形</th><th>Notes</th>",
+ "<span class=\"yomi imi\">${hl(r[6])} · ${hl(r[7])}</span>": "<span class=\"yomi imi\">${hl(r[7])}</span>",
+ "没有匹配的词": "No matching words",
+ "`音便一覧 ${VERBS.length} 語・讲解 ${SEC.length} 组`": "`音便一覧: ${VERBS.length} words · ${SEC.length} sections`",
+ "全部": "All"
+}

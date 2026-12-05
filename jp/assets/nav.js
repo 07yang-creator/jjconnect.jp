@@ -1,11 +1,13 @@
 /* Navbar + search + footer, injected on every page. Site name lives here only. */
 (function () {
-  const SITE = { name: '日语学习', mark: '日', host: 'jp.jjconnect.jp' };
+  const { t, lang, LANGS } = window.I18N;
+  const LANG_LABEL = lang === 'en' ? 'Language' : `${t('语言')} / Language`;
+  const SITE = { name: t('日语学习'), mark: '日', host: 'jp.jjconnect.jp' };
   const LINKS = [
-    ['/', '首页'],
-    ['/#topics', '专题'],
-    ['/#tests', '在线测试'],
-    ['/#materials', '学习资料'],
+    ['/', t('首页')],
+    ['/#topics', t('专题')],
+    ['/#tests', t('在线测试')],
+    ['/#materials', t('学习资料')],
   ];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const path = location.pathname.replace(/\/index\.html$/, '/');
@@ -24,16 +26,19 @@
       <form class="search" id="navSearch" role="search" action="/s" method="get" autocomplete="off">
         <span class="ico" aria-hidden="true">🔍</span>
         <input type="search" name="q" id="navQ" value="${esc(onSearchPage ? here : '')}"
-               placeholder="搜索单词・例句・题目" aria-label="搜索站内内容"
+               placeholder="${t('搜索单词・例句・题目')}" aria-label="${t('搜索站内内容')}"
                aria-autocomplete="list" aria-expanded="false" aria-controls="navSx" role="combobox">
-        <button class="clear" type="button" aria-label="清空" hidden>×</button>
-        <div class="sx" id="navSx" role="listbox" aria-label="搜索建议" hidden></div>
+        <button class="clear" type="button" aria-label="${t('清空')}" hidden>×</button>
+        <div class="sx" id="navSx" role="listbox" aria-label="${t('搜索建议')}" hidden></div>
       </form>
-      <button class="searchbtn" type="button" aria-label="搜索" aria-expanded="false">🔍</button>
-      <button class="new" type="button" data-wizard title="新建专题 / 上传资料">＋<span>新建</span></button>
-      <button class="burger" type="button" aria-label="菜单" aria-expanded="false">☰</button>
+      <button class="searchbtn" type="button" aria-label="${t('搜索')}" aria-expanded="false">🔍</button>
+      <button class="new" type="button" data-wizard title="${t('新建专题 / 上传资料')}">＋<span>${t('新建')}</span></button>
+      <label class="lang" title="${LANG_LABEL}"><span class="ico" aria-hidden="true">🌐</span>
+        <select id="navLang" aria-label="${LANG_LABEL}">${LANGS.map(([v, n]) => `<option value="${v}"${v === lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <button class="burger" type="button" aria-label="${t('菜单')}" aria-expanded="false">☰</button>
     </div>`;
   document.body.prepend(nav);
+  nav.querySelector('#navLang').addEventListener('change', (e) => window.I18N.setLang(e.target.value));
 
   const burger = nav.querySelector('.burger');
   const links = nav.querySelector('#navLinks');
@@ -85,7 +90,7 @@
   function render(d) {
     const parts = [];
     if (d.words.length) {
-      parts.push('<div class="sx-h">词条</div>');
+      parts.push(`<div class="sx-h">${t('词条')}</div>`);
       for (const w of d.words.slice(0, 4)) {
         parts.push(`<a class="sx-i word" role="option" aria-selected="false" href="${esc(viewHref(w.view, w.term || d.q, w.link))}">
           <b class="ja" lang="ja">${mark(w.key, d.terms)}</b>
@@ -96,19 +101,19 @@
     }
     const rest = d.results.filter((r) => !d.words.some((w) => w.view === r.view && w.key && r.hits[0]?.key === w.key)).slice(0, 5);
     if (rest.length) {
-      parts.push('<div class="sx-h">内容</div>');
+      parts.push(`<div class="sx-h">${t('内容')}</div>`);
       for (const r of rest) {
         const h = r.hits[0];
         parts.push(`<a class="sx-i" role="option" aria-selected="false" href="${esc(viewHref(r.view, h?.term || d.q, h?.link || ''))}">
-          <b>${esc(r.itemTitle)} <span class="chip ${esc(r.type)}">${r.type === 'test' ? '测试' : '资料'}</span></b>
+          <b>${esc(r.itemTitle)} <span class="chip ${esc(r.type)}">${r.type === 'test' ? t('测试') : t('资料')}</span></b>
           ${h ? `<span class="ja" lang="ja">${h.snippet.head ? '…' : ''}${mark(h.snippet.text, d.terms)}${h.snippet.tail ? '…' : ''}</span>` : ''}
-          <em>${esc(r.topicTitle)}${h?.label ? ' · ' + esc(h.label) : ''}${r.total > 1 ? ` · ${r.total} 处` : ''}</em></a>`);
+          <em>${esc(r.topicTitle)}${h?.label ? ' · ' + esc(h.label) : ''}${r.total > 1 ? ' · ' + t('{n} 处', { n: r.total }) : ''}</em></a>`);
       }
     }
     if (!parts.length) {
-      box.innerHTML = `<div class="sx-none">没有找到「${esc(d.q)}」<a href="/s?q=${encodeURIComponent(d.q)}">打开搜索页 →</a></div>`;
+      box.innerHTML = `<div class="sx-none">${t('没有找到「{q}」', { q: esc(d.q) })}<a href="/s?q=${encodeURIComponent(d.q)}">${t('打开搜索页 →')}</a></div>`;
     } else {
-      parts.push(`<a class="sx-all" role="option" aria-selected="false" href="/s?q=${encodeURIComponent(d.q)}">查看全部结果（${d.counts.hits} 处 · ${d.counts.items} 个文件）→</a>`);
+      parts.push(`<a class="sx-all" role="option" aria-selected="false" href="/s?q=${encodeURIComponent(d.q)}">${t('查看全部结果（{hits} 处 · {items} 个文件）→', d.counts)}</a>`);
       box.innerHTML = parts.join('');
     }
     items = [...box.querySelectorAll('a')];
@@ -125,11 +130,14 @@
       const r = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=12`, { cache: 'no-store' });
       if (my !== seq) return;
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      render(await r.json());
+      const d = await r.json();
+      const data = window.JP.lang === 'zh' ? null : await window.JP.load().catch(() => null);
+      if (my !== seq) return;
+      render(window.JP.localizeSearch(d, data));
     } catch (e) {
       if (my !== seq) return;
       lastQ = null;                       // let the same query be retried
-      box.innerHTML = `<div class="sx-none">搜索暂时不可用<a href="/s?q=${encodeURIComponent(q)}">在搜索页重试 →</a></div>`;
+      box.innerHTML = `<div class="sx-none">${t('搜索暂时不可用')}<a href="/s?q=${encodeURIComponent(q)}">${t('在搜索页重试 →')}</a></div>`;
       items = [...box.querySelectorAll('a')];
       openPanel();
     }
@@ -205,7 +213,7 @@
   if (!document.body.dataset.nofoot) {
     const f = document.createElement('footer');
     f.className = 'foot';
-    f.innerHTML = `<span>${SITE.name} · ${SITE.host}</span><span><a href="/s">搜索</a> · <a href="/">首页</a> · <a href="/new/">新建专题</a> · <a href="https://www.jjconnect.jp/">jjconnect.jp</a></span>`;
+    f.innerHTML = `<span>${SITE.name} · ${SITE.host}</span><span><a href="/s">${t('搜索')}</a> · <a href="/">${t('首页')}</a> · <a href="/new/">${t('新建专题')}</a> · <a href="https://www.jjconnect.jp/">jjconnect.jp</a></span>`;
     document.body.append(f);
   }
 })();
