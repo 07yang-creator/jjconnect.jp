@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Am I safe using AI? | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.03 — AI safety has three layers: the technology, how you use it, and your data. Professional developers and self-builders are two different things — and there is one threshold everyone has to cross.">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-03.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.03</div>
+    <h1>Am I safe<br>using AI?</h1>
+    <p class="lead">Three layers, two kinds of user, and one threshold.</p>
+    <p class="ak-byline">9 December 2026 · Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/en/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#tech">The technology</a>
+        <a href="#use">How you use it</a>
+        <a href="#data">Data</a>
+        <a href="#sovereignty">Data sovereignty</a>
+        <a href="#threshold">The threshold</a>
+        <a href="#baseline">The minimum</a>
+        <a href="#reading">Further reading</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section">
+        <div class="section-num">01</div>
+        <h2>The answer first</h2>
+
+        <p>No — unless you really know how to use it.</p>
+
+        <p>Safety, as we mean it here, has three layers:</p>
+
+        <ul class="points">
+            <li><strong>The technology itself.</strong> Is it a danger to each of us, or to our business? Can it cause harm?</li>
+            <li><strong>How we use it.</strong> Even safe technology creates risk and damage when it is used the wrong way.</li>
+            <li><strong>Data and information.</strong> Will what we hand to AI leak out?</li>
+        </ul>
+
+        <p>All three questions have clear answers. In short: the technology itself is broadly safe, and data can be protected according to its importance. <strong>The real risk lies in how you use it.</strong> So whether you are safe depends on you.</p>
+
+        <p>Before going further, we need to separate two kinds of user:</p>
+
+        <ul class="points">
+            <li><strong>Professional developers.</strong> They use AI to build large-scale services for thousands or millions of users. That calls for full security design, which is a profession in itself.</li>
+            <li><strong>Self-builders.</strong> They use AI to build tools for themselves, their team or their own company. Most readers of AIかつよ are here.</li>
+        </ul>
+
+        <p>The risks the two face are entirely different. This article is mainly about the second.</p>
+    </section>
+
+    <section class="section" id="tech">
+        <div class="section-num">02</div>
+        <h2>The technology: choose the right service</h2>
+
+        <p>The services we use most — Claude, ChatGPT, Gemini, Grok — are backed by a handful of the world's leading companies, investing tens to hundreds of billions of dollars a year in AI. Their models and services are built for billions of users worldwide, with security designed into both the technology and the service architecture. The technology moves fast, but when it comes to serving customers, these companies act carefully and responsibly.</p>
+
+        <p>Their safety is relative, not absolute. But the problems that have occurred so far have caused limited damage, and there is no need to over-read them. <strong>When we use these services, we carry exactly the same risk as the billions of other people using them.</strong> The technology is not the main source of risk.</p>
+
+        <p>The market is also full of newer products from much smaller companies and open-source communities. Open source and closed source are two different ecosystems. For developers who already have the skills and knowledge, open-source projects are genuinely valuable. For most non-professional users, though, open source often means exposure to risk they do not need.</p>
+
+        <p>OpenClaw, the open-source AI agent that went viral in early 2026, is a case in point. It could carry out tasks autonomously on the user's own computer, and the problem was its openness: <strong>the platform's basic design left security out of the autonomous workflow.</strong> Anyone could publish "skills" for it — think of add-on apps on a phone — and security researchers found hundreds of malicious skills in its marketplace, posing as useful tools while stealing passwords and data.</p>
+
+        <p>Responsible platforms, by contrast, build safeguards into the workflow. Claude, which we use every day, stops and asks the user to confirm before risky actions such as deleting files or running commands.</p>
+
+        <p>If you are serious about using AI in your work and business, choose services that the best companies offer to most people with a responsible attitude. Do not jump to an unknown new product for a novel feature or to save a little on a subscription.</p>
+
+        <div class="pull">Knowing how to choose a service is the first thing to understand.</div>
+    </section>
+
+    <section class="section" id="use">
+        <div class="section-num">03</div>
+        <h2>How you use it: where the real risk is</h2>
+
+        <p>An experienced professional developer builds services and products with complete, systematic thinking, and can use AI models to produce things that meet a proper security standard.</p>
+
+        <p>Self-builders usually work differently. When we build tools with AI, we mostly learn as we go, think in fragments and try things out. What comes out of that often carries flaws we cannot see: passwords and keys written into the code, permissions set too wide, no backups, things published to the outside world without testing.</p>
+
+        <p>People who build nothing and only use AI in a chat window have risks of their own:</p>
+
+        <ul class="points">
+            <li><strong>Pasting in what should not be given.</strong> Customer data, full contracts, internal financial figures.</li>
+            <li><strong>Trusting the output blindly.</strong> However confident the AI sounds, it can be wrong — or simply agreeing with you (see <a href="/en/ai-katsuyo-02.html">No.02</a>).</li>
+            <li><strong>Being steered by hidden instructions.</strong> When an AI agent reads web pages or emails for you, others can hide instructions inside that content and lead the AI to do things you never asked for. This is called prompt injection.</li>
+        </ul>
+
+        <p>Japan's security authorities see this too. Each year the Information-technology Promotion Agency (IPA) selects the "10 Major Security Threats". In the 2026 edition for organisations, "cyber risks surrounding the use of AI" appeared for the first time, at number 3. IPA puts it plainly: AI is a useful tool, but using it without enough understanding can lead to rights infringements and data leaks. <strong>What was named was not AI itself, but how AI is used.</strong></p>
+
+        <p>The good news is that AI models are improving very fast — every month, every week, sometimes every day. Even self-builders will make better and better tools as the models improve. That trend will not change.</p>
+
+        <p>But unless you truly understand what you are doing and can build with systematic thinking, the risk is always there, and it may be hard to remove.</p>
+
+        <div class="pull">Knowing how to build is the second thing to understand.</div>
+    </section>
+
+    <section class="section" id="data">
+        <div class="section-num">04</div>
+        <h2>Data and information: protect by importance</h2>
+
+        <p>Protecting data and privacy has run through the whole history of the internet. In the second half of this year, one large Japanese company after another announced a data leak. In November 2026, Rakuten Securities disclosed unauthorised access to a test environment, with the names, addresses and other personal details of about 4.41 million people possibly leaked. From October, Daiwa Securities and Monex Securities also reported breaches at contractors, and the furniture retailer Nitori said up to 37.62 million records of personal information may have been exposed. These are regrettable events.</p>
+
+        <p>The longer view is the same. According to Tokyo Shoko Research (TSR), listed Japanese companies and their subsidiaries announced 180 incidents of leaked or lost personal information in 2025, affecting about 30.63 million people in total. Nearly two-thirds (64.4%) were caused by malware infections and unauthorised access. In the Daiwa and Monex cases, the way in was a contractor's system. <strong>Most of these events have nothing to do with AI.</strong></p>
+
+        <p>The cause at Rakuten Securities is worth noting: according to the company, unmasked real customer data was being used in the test environment. Even a large financial institution can get "how it is used" wrong — exactly the risk described in section 03.</p>
+
+        <p>Lately there has also been a lot of talk about bitcoin being "cracked". In fact, no one has broken a bitcoin private key. The debate is about the threat future quantum computers might pose. Still, it shows something: even the encryption considered strongest is having its limits seriously discussed.</p>
+
+        <p>So we need to stay calm about this. The security of data and information has never been absolute, now or before. The task has never been to remove data from the internet, but to <strong>protect information differently according to how important it is</strong>.</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>Level</th><th>Examples</th><th>How to treat it</th></tr></thead>
+                <tbody>
+                    <tr><td>Public</td><td>Website content, published material</td><td>Free to give to AI</td></tr>
+                    <tr><td>Internal</td><td>Meeting notes, workflows, drafts</td><td>Use a paid or business plan where "use for training" can be turned off</td></tr>
+                    <tr><td>Confidential</td><td>Financial figures, contracts, technical documents</td><td>Handle only in business environments or APIs with clear data terms, and limit who can access it</td></tr>
+                    <tr><td>Other people's personal information</td><td>Customer lists, employee data</td><td>As a rule, do not give it to chat services. Japan's Personal Information Protection Commission advises checking, before input, that it is within the purpose of use, and that the data will not be used for machine learning</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>With protection by level in place, a self-builder's position on data is much simpler than a large company's:</p>
+
+        <ul class="points">
+            <li><strong>You are unlikely to be a target.</strong> Tools we build for ourselves stay within ourselves and a limited circle. Attackers go after systems like Rakuten Securities, with more than ten million accounts.</li>
+            <li><strong>Even if something leaks, the damage is small.</strong> These tools handle relatively small value. Even if data gets out, it will not hurt us much.</li>
+        </ul>
+
+        <p>But to be clear: if what you are building with AI is a large-scale service for many users, that is a different matter. That is the professional developer's territory, and it needs professional security design.</p>
+    </section>
+
+    <section class="section" id="sovereignty">
+        <div class="section-num">05</div>
+        <h2>A bigger question than leaks: data sovereignty</h2>
+
+        <p>The more important question, in our view, is not only privacy, theft and leaks, but <strong>who our data actually belongs to</strong>. That is data sovereignty. The term usually refers to a nation's jurisdiction over data; here we mean the autonomy each person and each company has over its own data.</p>
+
+        <p>When we use AI models and all kinds of apps, we hand large amounts of data to the people providing the service. Unfortunately, from the moment we hand it over, that data is essentially no longer ours. What I intend to do, what I have finished, what I have learned, who I have dealt with — all of it is stored with the provider. If one day we want to leave that provider or switch to another product, we often cannot get it back; and even when we get some of it back, it is usually no longer usable.</p>
+
+        <p>We believe the real solution to this will only appear once AI reaches a certain level — and we may now be very close. Data sovereignty will ultimately be achieved when every person and every company can build their own apps and AI services whenever they need them; only then can data stay in our own hands. Even when we do need a provider, we exchange data with them through our own apps and AI, and so remain sovereign.</p>
+
+        <p>For more on this, see our other article, "Data Sovereignty".</p>
+    </section>
+
+    <section class="section" id="threshold">
+        <div class="section-num">06</div>
+        <h2>The threshold</h2>
+
+        <p>By now you may have noticed two things that look like contradictions.</p>
+
+        <ul class="points">
+            <li>Section 02 says to trust your work to the best large companies; section 05 says that data handed to a provider is no longer yours.</li>
+            <li>Section 03 says that tools self-builders make tend to have flaws; section 05 says that everyone should build their own apps.</li>
+        </ul>
+
+        <p>Both contradictions are real. What resolves them is the phrase at the very start of this article: "know how to use it".</p>
+
+        <p>People who know how to choose services know this: use the best companies' models, but keep the data and the apps in your own hands — call the model from your own app, through an API with clear data terms. People who know how to build know this: a tool used only by yourself or inside your company, not published, and not handling other people's personal information, does limited harm even if it has flaws; only services for many users need professional, systematic building. <strong>Once you know which kind of user you are, the size of the risk becomes clear.</strong></p>
+
+        <p>That is the threshold. Cross it, and using AI is broadly safe, and your data can gradually stay in your own hands. Fail to cross it, and the same tools become dangerous.</p>
+
+        <div class="pull amber">The threshold will not disappear on its own.<br>It takes learning — and someone can cross it with you.</div>
+    </section>
+
+    <section class="section" id="baseline">
+        <div class="section-num">07</div>
+        <h2>The minimum to do before you cross it</h2>
+
+        <ol class="ak-ol">
+            <li><strong>Do not paste confidential information or other people's personal information into chat services.</strong></li>
+            <li><strong>Check your settings.</strong> Find out whether your conversations are used for training; turn it off if needed, or move to a business plan.</li>
+            <li><strong>Never write passwords or API keys into code</strong>, and never paste them to an AI.</li>
+            <li><strong>Give AI agents the smallest permissions possible.</strong> If it only needs to read one folder, do not hand it the whole computer.</li>
+            <li><strong>Use the tools you build yourself and inside your company first.</strong> Only once you are sure they work should you think about going outside.</li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <div class="section-num">08</div>
+        <h2>Closing</h2>
+
+        <p>In the era that is coming, every person and every company will build new products and services for their own needs whenever they need them. Those tools will bring immediate efficiency and benefit to our lives, our work and our businesses.</p>
+
+        <p>If we hold back for fear of security gaps, or spend huge amounts of time making things more secure, our overall return may well be negative.</p>
+
+        <p>Japan is already behind here. According to the Ministry of Internal Affairs and Communications' 2026 White Paper on Information and Communications, 58.8% of people in Japan had used generative AI in fiscal 2025 — a big jump from 26.7% the year before — compared with 75.6% in both the United States and Germany, and 93.6% in China. The gap is closing, but it has not closed.</p>
+
+        <div class="pull">What we need to do is learn alongside the technology of the AI era and sharpen our own thinking,<br>then use the best AI products on the market to build the most effective tools for ourselves.<br><strong>Security will be ever better assured as the technology as a whole moves forward.</strong></div>
+    </section>
+
+    <section class="section" id="reading">
+        <div class="section-num">Further reading</div>
+        <h2>AI use and data protection in Japan</h2>
+
+        <p>If you want to go further, start with these Japanese public sources. All are free to read; most are available in Japanese only.</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>Source</th><th>Published by</th><th>Why read it</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111120.html" target="_blank" rel="noopener">White Paper on Information and Communications, 2026 edition</a></td><td>Ministry of Internal Affairs and Communications</td><td>Compares generative AI use in Japan, the US, Germany and China — shows where Japan stands</td></tr>
+                    <tr><td><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html" target="_blank" rel="noopener">10 Major Security Threats 2026</a></td><td>Information-technology Promotion Agency (IPA)</td><td>"Cyber risks surrounding the use of AI" makes the list for the first time. Plain-language guides for both individuals and organisations</td></tr>
+                    <tr><td><a href="https://www.tsr-net.co.jp/data/detail/1202348_1527.html" target="_blank" rel="noopener">2025 survey of personal information leaks at listed companies</a></td><td>Tokyo Shoko Research</td><td>Annual statistics on data leaks at Japanese companies: their scale and main causes</td></tr>
+                    <tr><td><a href="https://www8.cao.go.jp/cstp/ai/ai_senryaku/3kai/kojinjouhou.pdf" target="_blank" rel="noopener">Alert on the use of generative AI services</a> (2023)</td><td>Personal Information Protection Commission</td><td>What to check before putting personal information into generative AI. Short, and essential for business users</td></tr>
+                    <tr><td><a href="https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html" target="_blank" rel="noopener">AI Guidelines for Business, version 1.2</a> (2026)</td><td>MIC and Ministry of Economy, Trade and Industry</td><td>Japan's unified guidance on AI governance. The latest version covers AI agent risks, and its "AI user" part applies to ordinary companies</td></tr>
+                    <tr><td><a href="https://www.cao.go.jp/press/new_wave/20251003.html" target="_blank" rel="noopener">AI Act in full force</a> (2025) and the <a href="https://www.cao.go.jp/press/new_wave/20260206.html" target="_blank" rel="noopener">AI Basic Plan</a></td><td>Cabinet Office</td><td>Japan's first AI law is about promotion, with no penalties. Shows which direction the country is heading</td></tr>
+                    <tr><td><a href="https://www.digital.go.jp/resources/generalitve-ai-guidebook" target="_blank" rel="noopener">Guidebook on countermeasures for text-generation AI risks (alpha)</a></td><td>Digital Agency</td><td>Written for developers, organising risks and countermeasures by project stage. Shows what the professional-developer side is expected to do</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>One question to keep in mind as you read: <strong>which kind of user is this written for?</strong></p>
+
+        <h3>Sources</h3>
+        <ul class="ak-sources">
+            <li><a href="https://www.rakuten-sec.co.jp/web/info/info20261117-02.html" target="_blank" rel="noopener">Rakuten Securities: notice on possible leak of customer information (17 November 2026, Japanese)</a></li>
+            <li><a href="https://xtech.nikkei.com/atcl/nxt/news/24/03495/" target="_blank" rel="noopener">Nikkei xTECH: Rakuten Securities discloses cause of data leak (Japanese)</a></li>
+            <li><a href="https://westeria.jp/security-incidents/2026/" target="_blank" rel="noopener">Westeria: list of data leak, unauthorised access and ransomware incidents in Japan, 2026 (Japanese)</a></li>
+            <li><a href="https://www.coindesk.com/tech/2026/12/04/could-someone-steal-your-bitcoin-without-your-keys-the-math-behind-the-nsa-warning" target="_blank" rel="noopener">CoinDesk: Could someone steal your bitcoin without your keys?</a></li>
+            <li><a href="https://www.kaspersky.com/blog/openclaw-vulnerabilities-exposed/55263/" target="_blank" rel="noopener">Kaspersky: Don’t get pinched: the OpenClaw vulnerabilities</a></li>
+            <li><a href="https://iclr.cc/virtual/2026/10016269" target="_blank" rel="noopener">ClawdPwned: Malicious Instructions in the OpenClaw AI Agent Skills repository (ICLR 2026)</a></li>
+        </ul>
+    </section>
+
+    <div class="cta-band" id="contact">
+        <h3>Cross the threshold together?</h3>
+        <p>Which service to choose, where to keep your data, how to put your own tools together.<br>We think it through with you, as fellow members of AIかつよ.</p>
+        <a href="/feedback.html" class="cta-btn">Contact us</a>
+    </div>
+
+</div>
+</body>
+</html>

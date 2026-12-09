@@ -79,7 +79,7 @@
 - [ ] 在 Neon 的 SQL Editor 里运行 `db/schema.sql`
 - [ ] Vercel 环境变量：`AUTH_SECRET`、`RESEND_API_KEY`、`ADMIN_EMAILS`
 - [ ] Google OAuth 凭据加上两条 redirect URI（`https://www.jjconnect.jp/api/auth/callback/google` 和 `http://localhost:3100/api/auth/callback/google`）
-- [ ] Neon 断开 ym 和 jjcashflowdiary 的连接（误连）
+- [x] Neon 断开 ym 和 jjcashflowdiary 的连接（误连；2026-12-05 已用命令行断开并核实）
 
 以下为当时的分析：
 

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用 AI，我安全嗎？ | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.03 — AI 安全的三個層面：技術本身、使用方式、資料與資訊。專業開發者與自己動手的使用者，是兩回事；以及每個人都要跨過的那道門檻。">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-03.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-03.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.03</div>
+    <h1>用 AI，<br>我安全嗎？</h1>
+    <p class="lead">三個層面，兩類使用者，和一道門檻。</p>
+    <p class="ak-byline">2026 年 12 月 9 日 ・ Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/zh-tw/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#tech">技術本身</a>
+        <a href="#use">使用方式</a>
+        <a href="#data">資料</a>
+        <a href="#sovereignty">資料主權</a>
+        <a href="#threshold">門檻</a>
+        <a href="#baseline">基本清單</a>
+        <a href="#reading">延伸閱讀</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section">
+        <div class="section-num">01</div>
+        <h2>先說答案</h2>
+
+        <p>不安全——除非你真的懂得怎麼用。</p>
+
+        <p>我們說的安全，包括三個層面：</p>
+
+        <ul class="points">
+            <li><strong>AI 技術本身。</strong>它會不會對我們每個人、對我們的經營構成危險，造成傷害？</li>
+            <li><strong>我們的使用方式。</strong>即使技術是安全的，用法不對，同樣會帶來風險和損害。</li>
+            <li><strong>資料與資訊。</strong>我們交給 AI 的東西，會不會洩露出去？</li>
+        </ul>
+
+        <p>這三個問題都有清楚的答案。先講結論：AI 技術本身大致是安全的，資料也可以分級保護，<strong>真正的風險在於你怎麼用</strong>。所以「安全嗎」的答案，取決於你自己。</p>
+
+        <p>在展開之前，要先分清楚兩類使用者：</p>
+
+        <ul class="points">
+            <li><strong>專業開發者。</strong>用 AI 為成千上萬的使用者構建大規模的服務。他們需要完整的安全設計，這是一門專業。</li>
+            <li><strong>自己動手的使用者。</strong>用 AI 為自己、為自己的團隊或公司內部構建工具。這是 AIかつよ 的大多數讀者。</li>
+        </ul>
+
+        <p>兩者面對的風險完全不同。本文談的，主要是第二類。</p>
+    </section>
+
+    <section class="section" id="tech">
+        <div class="section-num">02</div>
+        <h2>技術本身：選對服務</h2>
+
+        <p>我們最常用的 Claude、ChatGPT、Gemini、Grok，背後是世界上屈指可數的企業，每年在 AI 上的投入以數百億至上千億美元計。他們的模型和服務面向全球數十億使用者，在技術構建和服務架構上都充分考慮了安全。技術變化雖然很快，但在向客戶提供服務時，他們是慎重、負責的。</p>
+
+        <p>它們的安全是相對的，不是絕對的；到目前為止發生過的問題，造成的損害都很有限，不必過度解讀。<strong>當我們使用這些服務時，承擔的風險和同時在用的數十億人完全相同。</strong>技術本身不是首要的風險來源。</p>
+
+        <p>市場上同時還有大量新興產品，來自規模小得多的公司或開源社群。開源和閉源是兩種不同的生態。對技術和知識都已充分具備的開發者來說，開源專案很有價值；但對大多數非專業使用者來說，開源專案往往意味著不必要的風險暴露。</p>
+
+        <p>2026 年初爆紅的開源 AI 代理 OpenClaw 就是一例。它可以在使用者的電腦上自主執行任務，問題在於它的開放性：<strong>在自主執行任務的流程中，平台的基礎設計沒有把安全放進去。</strong>任何人都可以為它上架「技能」——類似手機上的外掛 App——而資安研究者在它的技能市集裡，找到了數以百計偽裝成實用工具、實際上會竊取密碼和資料的惡意技能。</p>
+
+        <p>相比之下，負責任的平台會把防範機制做在流程裡。以我們日常使用的 Claude 為例，在刪除檔案、執行指令這類有風險的操作之前，它會先停下來，請使用者確認。</p>
+
+        <p>如果要認真地把 AI 用在工作和經營上，就應該選擇最好的公司以負責任的態度、為大多數人提供的服務，不要為了新奇的功能或一點訂閱費，輕易採用來歷不明的新產品。</p>
+
+        <div class="pull">選對服務，是第一個需要懂的事。</div>
+    </section>
+
+    <section class="section" id="use">
+        <div class="section-num">03</div>
+        <h2>使用方式：真正的風險所在</h2>
+
+        <p>經驗豐富的專業開發者，會用完整、系統化的思維去構建服務和產品，能夠妥善地利用 AI 模型，做出安全性合格的東西。</p>
+
+        <p>自己動手的使用者通常不是這樣。用 AI 做工具時，我們多半是邊做邊學、零碎地思考、一次次嘗試。這樣做出來的東西，往往帶著自己看不見的缺陷：密碼和金鑰寫在程式碼裡、權限開得太大、沒有備份、沒有測試就直接對外公開。</p>
+
+        <p>不做工具、只在對話框裡用 AI 的人，也有自己的風險：</p>
+
+        <ul class="points">
+            <li><strong>把不該給的東西貼進去。</strong>客戶資料、合約全文、內部財務數字。</li>
+            <li><strong>盲信輸出。</strong>AI 說得再肯定，也可能是錯的，甚至只是在附和你（見 <a href="/zh-tw/ai-katsuyo-02.html">No.02</a>）。</li>
+            <li><strong>被藏起來的指令操縱。</strong>讓 AI 代理替你讀網頁、讀郵件時，對方可以在內容裡藏入指令，誘導 AI 做你沒有要求的事。這叫「提示注入」。</li>
+        </ul>
+
+        <p>日本的資安主管機關也看到了這一點。資訊處理推進機構（IPA）每年選出「資訊安全十大威脅」，2026 年版的組織篇裡，「圍繞 AI 使用的網路風險」首次入選，就排在第 3 名。IPA 的說明很直接：AI 是有用的工具，但在理解不足的情況下使用，可能導致侵權和資料外洩。<strong>被點名的不是 AI 本身，而是使用 AI 的方式。</strong></p>
+
+        <p>好消息是，AI 模型進步得非常快，每個月、每週，甚至每天都在變好。即使是自己動手的使用者，也會隨著模型進步，做出越來越完善的工具。這個趨勢不會改變。</p>
+
+        <p>但除非真正懂得、並且有能力用系統化的思維去構建，否則風險始終存在，而且很可能難以消除。</p>
+
+        <div class="pull">懂得怎麼構建，是第二個需要懂的事。</div>
+    </section>
+
+    <section class="section" id="data">
+        <div class="section-num">04</div>
+        <h2>資料與資訊：分級保護</h2>
+
+        <p>資料隱私的保護，貫穿了整個網際網路發展的過程。今年下半年，日本的大企業接連公布資料外洩：2026 年 11 月，樂天證券公布測試環境遭到入侵，約 441 萬人的姓名、地址等個人資訊可能外洩；10 月起，大和證券、Monex 證券也相繼公布委託廠商遭到入侵；家具零售的 NITORI 公布可能外洩的個人資訊最多達 3,762 萬筆。這些事件令人遺憾。</p>
+
+        <p>把時間拉長來看也是一樣。根據東京商工調查（TSR）的統計，2025 年日本上市公司及其子公司公布的個人資訊外洩・遺失事故有 180 件，外洩人數合計約 3,063 萬人；其中將近三分之二（64.4%）的原因是病毒感染和非法存取。大和證券、Monex 證券的案例則是從委託廠商的系統被攻破。這些事件<strong>大多和 AI 無關</strong>。</p>
+
+        <p>樂天證券的原因也值得一提：根據公司的說明，測試環境裡用的是未經處理的真實客戶資料。連大型金融機構也會在「使用方式」上出錯——這正是第 03 節講的風險。</p>
+
+        <p>最近還有大量關於比特幣「被破解」的議論。實際上目前沒有任何人破解過比特幣的私鑰，討論的是未來的量子電腦可能帶來的威脅。但這說明了一件事：連被認為最牢固的加密，人們也在認真討論它的極限。</p>
+
+        <p>所以我們需要對這個問題保持冷靜。資料和資訊的安全從來都不是絕對的，現在不是，以前也不是。要解決的問題從來不是把資料從網路上移除，而是<strong>對不同重要性的資訊，採取不同的保護措施</strong>。</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>等級</th><th>例子</th><th>怎麼對待</th></tr></thead>
+                <tbody>
+                    <tr><td>公開</td><td>官網內容、已發表的資料</td><td>可以自由交給 AI</td></tr>
+                    <tr><td>內部</td><td>會議紀錄、工作流程、草稿</td><td>使用可關閉「用於訓練」的付費方案或商用方案</td></tr>
+                    <tr><td>機密</td><td>財務數字、合約、技術資料</td><td>只在資料條款明確的商用環境或 API 中處理，並限制能接觸的人</td></tr>
+                    <tr><td>他人的個人資訊</td><td>客戶名單、員工資料</td><td>原則上不交給聊天服務。日本個人資訊保護委員會提醒：輸入前要確認在利用目的的範圍內，並確認資料不會被用於機器學習</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>做好了分級保護，自己動手的使用者在資料上的處境，其實比大企業單純得多：</p>
+
+        <ul class="points">
+            <li><strong>不容易成為攻擊目標。</strong>我們為自己構建的工具，規模只限於自己和有限的範圍。攻擊者瞄準的，是像樂天證券那樣擁有上千萬帳戶的系統。</li>
+            <li><strong>即使外洩，損害也不大。</strong>我們用這些工具處理的，是相對小的價值。就算資料流出，也不會對我們造成太大的傷害。</li>
+        </ul>
+
+        <p>但要說清楚：如果你用 AI 構建的是面向大量使用者的大規模服務，那就是另一回事了。那是專業開發者的領域，需要專業的安全設計。</p>
+    </section>
+
+    <section class="section" id="sovereignty">
+        <div class="section-num">05</div>
+        <h2>比外洩更重要的問題：資料主權</h2>
+
+        <p>我們認為，更重要的問題不只是隱私保護、不被竊取和外洩，而是<strong>我們的資料到底屬於誰</strong>。這就是資料主權（data sovereignty）。這個詞通常指國家對資料的管轄權；我們在這裡說的，是每個人、每家企業對自己資料的自主權。</p>
+
+        <p>使用 AI 模型和各種 App 時，我們把大量資料交給了提供服務的一方。遺憾的是，這些資料從交出去的那一刻起，基本上就不再屬於我們了。我要做什麼、完成了什麼、得到了什麼經驗、與誰互動過——這些全都保存在服務商那裡。哪天想離開那個服務商、改用別的產品，常常沒有辦法拿回來；即使拿回了一部分，也往往無法再使用。</p>
+
+        <p>我們認為，這個問題的最終解決，恰恰要等 AI 進步到某個程度之後才會出現，而現在可能已經非常接近了。資料主權最終要靠每個人、每家企業隨時構建屬於自己的 App 和 AI 服務來實現，資料才能留在自己手裡。即使需要使用服務商，我們也透過自己的 App 和 AI 與對方交換資料，在主權上實現自主。</p>
+
+        <p>關於這個主題，請參閱我們的另一篇文章〈Data Sovereignty〉。</p>
+    </section>
+
+    <section class="section" id="threshold">
+        <div class="section-num">06</div>
+        <h2>門檻</h2>
+
+        <p>讀到這裡，你也許已經發現兩個看似矛盾的地方。</p>
+
+        <ul class="points">
+            <li>第 02 節說要把工作交給最好的大公司；第 05 節又說，資料交給服務商就不再屬於自己。</li>
+            <li>第 03 節說自己動手做的工具往往有缺陷；第 05 節又說，每個人都要構建自己的 App。</li>
+        </ul>
+
+        <p>這兩個矛盾是真實存在的，而解開它們的，正是本文開頭那句話裡的「懂得怎麼用」。</p>
+
+        <p>懂得選擇服務的人知道：模型可以用最好的公司提供的，但資料和應用要留在自己手裡——用自己的 App，透過資料條款明確的 API 去呼叫模型。懂得構建的人知道：只給自己或公司內部用、不對外公開、不處理他人個人資訊的工具，即使有缺陷，傷害也有限；面向大量使用者的服務，才需要專業的系統化構建。<strong>知道自己站在哪一類，風險的大小也就清楚了。</strong></p>
+
+        <p>這就是門檻。跨過了它，用 AI 大致是安全的，資料也能逐步留在自己手裡；沒有跨過，同樣的工具就是危險的。</p>
+
+        <div class="pull amber">門檻不會自己消失。<br>它需要學習，也可以有人陪你一起跨過去。</div>
+    </section>
+
+    <section class="section" id="baseline">
+        <div class="section-num">07</div>
+        <h2>跨過門檻之前，最低限度要做的事</h2>
+
+        <ol class="ak-ol">
+            <li><strong>機密資訊和他人的個人資訊，不貼進聊天服務。</strong></li>
+            <li><strong>檢查設定。</strong>確認你的對話是否被用於訓練，需要的話關掉，或改用商用方案。</li>
+            <li><strong>密碼和 API 金鑰不寫進程式碼</strong>，也不貼給 AI。</li>
+            <li><strong>給 AI 代理最小的權限。</strong>它只需要讀一個資料夾，就不要給它整台電腦。</li>
+            <li><strong>自建的工具，先在自己和內部使用。</strong>確定沒有問題，再考慮對外。</li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <div class="section-num">08</div>
+        <h2>結語</h2>
+
+        <p>在即將到來的時代，每個人、每家企業都會隨時為自己的需要構建新的產品和服務。它們會為我們的生活、工作和經營帶來立即的效率和好處。</p>
+
+        <p>如果因為擔心安全上的漏洞而裹足不前，或者花費大量時間去提升安全性，我們的總收益可能是負的。</p>
+
+        <p>日本在這方面已經落後了。總務省《資訊通信白皮書》（令和 8 年版）的調查顯示，2025 年度用過生成式 AI 的人，日本是 58.8%，比前一年的 26.7% 大幅增加，但美國和德國都是 75.6%，中國是 93.6%。差距在縮小，但還沒有追上。</p>
+
+        <div class="pull">我們要做的，是跟著 AI 時代的技術一起，學習和提升自己的思維，<br>然後用這個市場上最好的 AI 產品，為自己構建最有效的工具。<br><strong>安全性，會隨著整體技術的進步得到越來越好的保障。</strong></div>
+    </section>
+
+    <section class="section" id="reading">
+        <div class="section-num">延伸閱讀</div>
+        <h2>日本的 AI 使用與資料保護</h2>
+
+        <p>想進一步了解的讀者，可以從下面這些日本的公開資料讀起。都可以免費閱讀，大部分只有日文版。</p>
+
+        <div class="ak-table">
+            <table>
+                <thead><tr><th>資料</th><th>發布者</th><th>值得讀的理由</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111120.html" target="_blank" rel="noopener">情報通信白書 令和 8 年版</a></td><td>總務省</td><td>日本與美國、德國、中國的生成式 AI 使用率比較，看清日本所處的位置</td></tr>
+                    <tr><td><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html" target="_blank" rel="noopener">情報セキュリティ 10 大脅威 2026</a></td><td>資訊處理推進機構（IPA）</td><td>「圍繞 AI 使用的網路風險」首次入選。個人篇、組織篇各有淺顯的解說書</td></tr>
+                    <tr><td><a href="https://www.tsr-net.co.jp/data/detail/1202348_1527.html" target="_blank" rel="noopener">2025 年 上場企業の個人情報漏えい・紛失事故調査</a></td><td>東京商工調查（TSR）</td><td>日本企業資料外洩的年度統計，了解外洩的規模和主要原因</td></tr>
+                    <tr><td><a href="https://www8.cao.go.jp/cstp/ai/ai_senryaku/3kai/kojinjouhou.pdf" target="_blank" rel="noopener">生成 AI サービスの利用に関する注意喚起等</a>（2023）</td><td>個人資訊保護委員會</td><td>把個人資訊輸入生成式 AI 之前要確認什麼，篇幅短，企業使用者必讀</td></tr>
+                    <tr><td><a href="https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html" target="_blank" rel="noopener">AI 事業者ガイドライン 第 1.2 版</a>（2026）</td><td>總務省・經濟產業省</td><td>日本 AI 治理的統一指引。最新版加入了 AI 代理的風險，「AI 使用者」的部分也適用於一般企業</td></tr>
+                    <tr><td><a href="https://www.cao.go.jp/press/new_wave/20251003.html" target="_blank" rel="noopener">AI 法 全面施行</a>（2025）與<a href="https://www.cao.go.jp/press/new_wave/20260206.html" target="_blank" rel="noopener">人工知能基本計画</a></td><td>內閣府</td><td>日本第一部 AI 法律以「推進」為主，沒有罰則。了解國家要往哪個方向走</td></tr>
+                    <tr><td><a href="https://www.digital.go.jp/resources/generalitve-ai-guidebook" target="_blank" rel="noopener">テキスト生成 AI 利活用におけるリスクへの対策ガイドブック（α 版）</a></td><td>數位廳</td><td>寫給開發者的指南，按工程階段整理風險與對策。可以看到「專業開發者」那一側需要做到什麼</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>閱讀時可以帶著一個問題：<strong>這份資料是寫給哪一類使用者的？</strong></p>
+
+        <h3>資料來源</h3>
+        <ul class="ak-sources">
+            <li><a href="https://www.rakuten-sec.co.jp/web/info/info20261117-02.html" target="_blank" rel="noopener">樂天證券：當社お客様の情報漏えいの可能性に関するお詫びとお知らせ（2026 年 11 月 17 日）</a></li>
+            <li><a href="https://xtech.nikkei.com/atcl/nxt/news/24/03495/" target="_blank" rel="noopener">日經 xTECH：樂天證券公布資料外洩原因</a></li>
+            <li><a href="https://westeria.jp/security-incidents/2026/" target="_blank" rel="noopener">Westeria：2026 年日本資料外洩・不正存取事件一覽</a></li>
+            <li><a href="https://www.coindesk.com/tech/2026/12/04/could-someone-steal-your-bitcoin-without-your-keys-the-math-behind-the-nsa-warning" target="_blank" rel="noopener">CoinDesk：Could someone steal your bitcoin without your keys?</a></li>
+            <li><a href="https://www.kaspersky.com/blog/openclaw-vulnerabilities-exposed/55263/" target="_blank" rel="noopener">Kaspersky: Don’t get pinched: the OpenClaw vulnerabilities</a></li>
+            <li><a href="https://iclr.cc/virtual/2026/10016269" target="_blank" rel="noopener">ClawdPwned: Malicious Instructions in the OpenClaw AI Agent Skills repository（ICLR 2026）</a></li>
+        </ul>
+    </section>
+
+    <div class="cta-band" id="contact">
+        <h3>一起跨過那道門檻？</h3>
+        <p>該選哪個服務、資料該放在哪裡、自己的工具該怎麼搭。<br>我們以 AIかつよ 一員的身分，和你一起想。</p>
+        <a href="/feedback.html" class="cta-btn">諮詢・聯絡我們</a>
+    </div>
+
+</div>
+</body>
+</html>
