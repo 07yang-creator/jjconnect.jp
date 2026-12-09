@@ -779,3 +779,35 @@ html[lang^="zh"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFan
 /* 每篇文章的版权声明（放在 cta-band 前） */
 .ak-copyright { margin: 2.5rem 0 2rem; padding-top: 1.25rem; border-top: 1px solid #E2E8F0; font-size: 0.8125rem; line-height: 1.8; color: #718096; }
 .hero .ak-copyright { max-width: 620px; margin: 1.75rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.78); }
+
+/* ---------- article footer: share + comments (ai-katsuyo.js) ---------- */
+.ak-share { margin: 3rem 0 0; padding: 1.5rem; border: 1px solid #E2E8F0; border-radius: 14px; background: #F7FAFC; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.ak-share-btn { background: #2B6CB0; color: #fff; border: 0; border-radius: 999px; padding: 0.7rem 1.5rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.ak-share-btn:hover { background: #215387; }
+.ak-share-note { margin: 0; flex: 1 1 260px; font-size: 0.85rem; line-height: 1.7; color: #718096; }
+.ak-share-note.is-ok { color: #2F855A; font-weight: 600; }
+
+.ak-comments { margin: 3rem 0 3.5rem; }
+.ak-comments-title { font-size: 1.375rem; font-weight: 700; color: #1A202C; margin-bottom: 1.25rem; }
+.ak-comments-count { color: #A0AEC0; font-weight: 600; }
+.ak-comment-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+.ak-comment { border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; background: #fff; }
+.ak-comment.is-hidden { opacity: 0.55; border-style: dashed; }
+.ak-comment-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; font-size: 0.85rem; color: #718096; margin-bottom: 0.4rem; }
+.ak-comment-meta strong { color: #2D3748; font-size: 0.95rem; }
+.ak-comment-tag { background: #FED7D7; color: #9B2C2C; border-radius: 999px; padding: 0 0.6rem; font-size: 0.75rem; }
+.ak-comment-body { margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.8; color: #2D3748; }
+.ak-comment-tools { margin-top: 0.6rem; display: flex; gap: 0.5rem; }
+.ak-comment-tools button { font-size: 0.8rem; border: 1px solid #CBD5E0; background: #fff; border-radius: 6px; padding: 0.2rem 0.7rem; cursor: pointer; color: #4A5568; }
+.ak-comment-tools button.is-danger { border-color: #FEB2B2; color: #C53030; }
+.ak-comment-empty { color: #A0AEC0; font-size: 0.9rem; margin: 0; }
+.ak-comment-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.ak-comment-form input, .ak-comment-form textarea { width: 100%; border: 1px solid #CBD5E0; border-radius: 10px; padding: 0.7rem 0.9rem; font: inherit; font-size: 0.95rem; background: #fff; box-sizing: border-box; }
+.ak-comment-form textarea { resize: vertical; min-height: 6rem; }
+.ak-comment-form input:focus, .ak-comment-form textarea:focus { outline: 2px solid #90CDF4; border-color: #3182CE; }
+.ak-comment-form .ak-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ak-comment-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.ak-comment-note { margin: 0; flex: 1 1 260px; font-size: 0.8rem; color: #718096; line-height: 1.7; }
+.ak-comment-note.is-err { color: #C53030; }
+.ak-comment-post { background: #F6AD55; color: #1A202C; border: 0; border-radius: 999px; padding: 0.65rem 1.5rem; font-weight: 700; cursor: pointer; }
+.ak-comment-post:disabled { opacity: 0.6; cursor: default; }

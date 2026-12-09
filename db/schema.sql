@@ -100,3 +100,19 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'read', 'replied', 'spam'))
 );
 CREATE INDEX IF NOT EXISTS contact_messages_created_idx ON contact_messages (created_at DESC);
+
+-- ── Article comments (AIかつよ; app/api/comments, also created there on first use) ──
+-- One thread per article (`page` = 'ai-katsuyo-01' …), shared by its ja / zh-tw / en versions.
+-- Comments show at once; admins hide (status) or delete them.
+CREATE TABLE IF NOT EXISTS article_comments (
+  id SERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  page TEXT NOT NULL,
+  lang TEXT,
+  user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  name TEXT,                    -- NULL = anonymous
+  body TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'visible' CHECK (status IN ('visible', 'hidden')),
+  ip_hash TEXT                  -- salted hash, for the per-IP posting limit only
+);
+CREATE INDEX IF NOT EXISTS article_comments_page_idx ON article_comments (page, created_at);
