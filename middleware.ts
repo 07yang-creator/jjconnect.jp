@@ -8,12 +8,27 @@ import type { NextRequest } from 'next/server';
  *    the choice they made in the navbar (cookie jjc_lang) first, otherwise the browser's languages.
  *    Chinese of any kind goes to 繁體中文 (the site has no Simplified version). Links straight to
  *    /zh-tw/… or /en/… are always honored.
+ *    Two exceptions, so that a shared link always shows the card of the language it was shared in:
+ *    - link-preview crawlers (X, Facebook, Threads, LinkedIn, LINE, …) are never redirected: they get the
+ *      page at the address they were given, whatever Accept-Language they send;
+ *    - a link can pin its language with ?lang=ja | zh-tw | en. ?lang=ja serves the Japanese page as is;
+ *      ?lang=zh-tw / ?lang=en go to that version. The pin does not touch the visitor's jjc_lang cookie.
  * Pages that need a member check it themselves with `auth()`.
  */
 
 /** Root pages with all three versions; keep in step with site/pages.json and public/navbar.js. */
 const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-03.html', '/ai-katsuyo-04.html', '/ai-katsuyo-05.html', '/ai-katsuyo-qa.html'];
 const PREFIX: Record<string, string> = { 'zh-tw': '/zh-tw', en: '/en' };
+
+/**
+ * Fetchers that build link previews (and LINE's crawler). Matched on the user agent, case-insensitive.
+ * Meta (Facebook, Instagram, Threads, Messenger): facebookexternalhit, Facebot, meta-externalagent,
+ * meta-externalfetcher. LINE: line-poker (sent as "facebookexternalhit/1.1;line-poker/1.0"), Line-Crawler,
+ * Linespider. In-app browsers (FBAN/FBAV, Instagram, Barcelona, "Line/x.y", "Twitter for iPhone") are people
+ * and do not match, so they keep the language redirect.
+ */
+const PREVIEW_BOT =
+  /facebookexternalhit|facebot|meta-external(agent|fetcher)|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|pinterest|line-poker|line-crawler|linespider|skypeuripreview|redditbot|embedly|iframely|bufferlinkpreviewbot|mastodon|bluesky|cardyb|kakaotalk-scrap|google-inspectiontool/i;
 
 function fromBrowser(header: string | null): string {
   const ranked = (header || '')
@@ -45,14 +60,22 @@ export function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname === '/index.html' ? '/' : request.nextUrl.pathname;
   if (request.method === 'GET' && LOCALIZED.includes(path)) {
+    const pinned = request.nextUrl.searchParams.get('lang')?.toLowerCase();
+    const isPin = pinned === 'ja' || (pinned !== undefined && pinned in PREFIX);
+    if (!isPin && PREVIEW_BOT.test(request.headers.get('user-agent') || '')) return NextResponse.next();
     const chosen = request.cookies.get('jjc_lang')?.value;
-    const lang = chosen && (chosen === 'ja' || chosen in PREFIX) ? chosen : fromBrowser(request.headers.get('accept-language'));
+    const lang = isPin
+      ? (pinned as string)
+      : chosen && (chosen === 'ja' || chosen in PREFIX)
+        ? chosen
+        : fromBrowser(request.headers.get('accept-language'));
     const prefix = PREFIX[lang];
     if (prefix) {
       const url = request.nextUrl.clone();
       url.pathname = path === '/' ? prefix : prefix + path;
+      url.searchParams.delete('lang');
       const res = NextResponse.redirect(url, 307);
-      res.headers.set('Vary', 'Accept-Language, Cookie');
+      res.headers.set('Vary', 'Accept-Language, Cookie, User-Agent');
       return res;
     }
   }

@@ -3,16 +3,19 @@
     {
       "code": "ja",
       "htmlLang": "ja",
+      "ogLocale": "ja_JP",
       "prefix": ""
     },
     {
       "code": "zh-tw",
       "htmlLang": "zh-Hant-TW",
+      "ogLocale": "zh_TW",
       "prefix": "/zh-tw"
     },
     {
       "code": "en",
       "htmlLang": "en",
+      "ogLocale": "en_US",
       "prefix": "/en"
     }
   ],
@@ -52,7 +55,8 @@
   "static": [
     {
       "path": "/ai-katsuyo.html",
-      "file": "ai-katsuyo.html"
+      "file": "ai-katsuyo.html",
+      "ogType": "website"
     },
     {
       "path": "/ai-katsuyo-01.html",
@@ -78,5 +82,40 @@
       "path": "/ai-katsuyo-qa.html",
       "file": "ai-katsuyo-qa.html"
     }
-  ]
+  ],
+  "_single_note": "Hand-written pages that exist in one language only (their <html lang> says which). They get a share card and nothing else. product.html is left out: it only redirects to services.html.",
+  "single": [
+    {
+      "path": "/feedback.html",
+      "file": "feedback.html"
+    },
+    {
+      "path": "/gettingready.html",
+      "file": "gettingready.html"
+    },
+    {
+      "path": "/joint-mamori-submission.html",
+      "file": "joint-mamori-submission.html"
+    },
+    {
+      "path": "/privacy.html",
+      "file": "privacy.html"
+    },
+    {
+      "path": "/raft_home.html",
+      "file": "raft_home.html"
+    },
+    {
+      "path": "/terms.html",
+      "file": "terms.html"
+    }
+  ],
+  "share": {
+    "_note": "Share-card tags (Open Graph + X) that build-site writes into every page above. og:title / og:description / og:url come from each page's own <title>, description and address. og:type is article for static pages unless the entry sets ogType, website otherwise. One image for all pages; imageAlt is the approved text shown on it (page.home.description, the same in every language).",
+    "siteName": "JJCONNECT",
+    "image": "/brand/jjconnect-share.png",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "JJCONNECT — GET CONNECTED, GET BEYOND."
+  }
 }

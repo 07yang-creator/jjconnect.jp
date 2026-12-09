@@ -26,6 +26,9 @@ Lives in the `jp/` folder of the `07yang-creator/jjconnect.jp` repo. Vercel proj
 | `api/publish.js` | POST create/update topic + upload files (base64 JSON, ≤ 3.5 MB/file) |
 | `api/delete.js` | POST delete the Blob part of a topic |
 | `api/c.js` | GET `/c/<slug>/<file>` → serves a Blob file on our origin |
+| `api/t.js` | GET `/t/<slug>` → `t/index.html` with that topic's title and summary in `<title>` and the share-card (og:/twitter:) tags, because link-preview crawlers don't run the page script |
+| `api/v.js` | GET `/v/<slug>/<file>` → `v/index.html` the same way, with the item's title and note |
+| `lib/card.js` | Shared by those two: topic lookup (static ⊕ Blob, as `/api/topics`), escaping, og:url only for links without a query (so `?q=`, `?n=`, `utm_…` survive a click on Facebook/LinkedIn). Edge-cached 5 min; any failure serves the plain shell |
 | `lib/store.js` | Blob layout + merge rules |
 | `lib/extract.js` | Content file → search records |
 | `lib/search.js` | Normalizing, scoring, snippets, self-healing index |

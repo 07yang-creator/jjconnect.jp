@@ -8,8 +8,8 @@
   },
   "rewrites": [
     { "source": "/s", "destination": "/s/index.html" },
-    { "source": "/t/:slug", "destination": "/t/index.html" },
-    { "source": "/v/:slug/:file", "destination": "/v/index.html" },
+    { "source": "/t/:slug", "destination": "/api/t?slug=:slug" },
+    { "source": "/v/:slug/:file", "destination": "/api/v?slug=:slug&file=:file" },
     { "source": "/c/:slug/:file", "destination": "/api/c?slug=:slug&file=:file" }
   ],
   "headers": [
