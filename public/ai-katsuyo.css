@@ -775,3 +775,6 @@ html { scroll-behavior: smooth; }
     .ak-ol li, .points li { font-size: 1rem; }
 }
 html[lang^="zh"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif; }
+
+/* 每篇文章的版权声明（放在 cta-band 前） */
+.ak-copyright { margin: 2.5rem 0 2rem; padding-top: 1.25rem; border-top: 1px solid #E2E8F0; font-size: 0.8125rem; line-height: 1.8; color: #718096; }
