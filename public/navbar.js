@@ -37,7 +37,7 @@
         { code: 'zh-tw', label: '繁體中文', short: '繁中', prefix: '/zh-tw' },
         { code: 'en', label: 'English', short: 'EN', prefix: '/en' },
     ];
-    const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-03.html', '/ai-katsuyo-04.html', '/ai-katsuyo-qa.html'];
+    const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-03.html', '/ai-katsuyo-04.html', '/ai-katsuyo-05.html', '/ai-katsuyo-qa.html'];
     const LANG_COOKIE = 'jjc_lang';
 
     function currentLang() {

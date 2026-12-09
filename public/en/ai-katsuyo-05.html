@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI threshold: have you crossed it? | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.05 — a 30-second, six-question test: what you spend, which accounts you have, where you publish, how you use AI, what you aim for and how you treat your data. How far are you from the threshold?">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.05</div>
+    <h1>The AI threshold:<br>have you crossed it?</h1>
+    <p class="lead">Six questions, thirty seconds. Just tap.</p>
+    <p class="ak-byline">9 December 2026 · Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/en/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#before">Before you start</a>
+        <a href="#test">The test</a>
+        <a href="#after">Afterword</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section" id="before">
+        <div class="section-num">01</div>
+        <h2>Before you start</h2>
+
+        <p>There is no precise line that marks the threshold of making real use of AI. But anyone who has used AI for a while can feel it. Some people chat with AI and ask it questions. Others already have AI working for them, building their own tools and content. <strong>Between the two lies a threshold.</strong></p>
+
+        <p>So which side of it are you on?</p>
+
+        <ul class="points">
+            <li><strong>About 30 seconds.</strong> Six questions; just tap your answers.</li>
+            <li><strong>No right or wrong.</strong> Answer as things are. If nothing applies, choose “None of these”.</li>
+            <li><strong>Nothing is recorded.</strong> The result is worked out in your browser and never sent to us.</li>
+        </ul>
+    </section>
+
+    <section class="section" id="test">
+        <div class="section-num">02</div>
+        <h2>The test</h2>
+
+        <div class="th-test" data-pass="0.7" data-near="0.3" data-tips="4">
+            <div class="th-progress" aria-live="polite"><span class="th-step">1</span> / <span class="th-total">6</span></div>
+
+            <fieldset class="th-q">
+                <legend>1. Roughly how much do you spend on AI each month?</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="0" data-flag="lowspend"><span>$0 — free plans only</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="1" data-flag="lowspend"><span>About $20</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="2"><span>$100 or more</span></label>
+                </div>
+                <p class="th-sub">Which do you subscribe to? (choose any)</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Others (Copilot, Grok, Perplexity…)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="2" data-tip="tokens"><span>Extra API credit (tokens) bought separately</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="subs" data-none><span>None of these</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>2. Which of these services do you have an account with? (choose any)</legend>
+                <p class="th-sub">AI chat and creation</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Midjourney</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Suno</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>ElevenLabs</span></label>
+                </div>
+                <p class="th-sub">Developer favourites</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1.5" data-tip="github"><span>GitHub</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Vercel</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Cloudflare</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="db"><span>Supabase</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Fireworks AI</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Hugging Face</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="tokens"><span>OpenAI Platform / Claude Console (API)</span></label>
+                </div>
+                <div class="th-opts">
+                    <label class="th-opt th-none"><input type="checkbox" name="acct" data-none><span>None of these</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>3. Do you have a website or somewhere you publish? (choose any)</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="site"><span>My own website (my own domain)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1" data-tip="site"><span>I manage my company’s website</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>A page of my own on another service (Medium, a public Notion page…)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>A social media profile I actively run</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="publish"><span>I make and publish my own content on a regular, planned schedule</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="site" data-none><span>None of these</span></label>
+                </div>
+                <p class="th-note">“Regular” means planned and sustained — not the occasional post when the mood strikes.</p>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>4. How do you use AI now? (choose any)</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="0"><span>Questions and looking things up</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>Work plans and solutions</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="2" data-tip="design"><span>Designing complex products or systems</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>Making images, text, video or audio</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>5. What are your goals with AI? (choose any)</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="0.5"><span>Learning and improving myself</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>Making polished content to share</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>Raising the level of my work and management</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2" data-tip="build"><span>Building my own website and apps</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2"><span>Going professional and working as a developer</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>6. About AI and your data — which sounds most like you?</legend>
+                <div class="th-opts th-opts--col">
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0"><span>I don’t give my private or important data to AI.</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="1"><span>I hand over some, when work or study needs it.</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0.5"><span>I hand over most of it; I’m not too worried.</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="3" data-tip="ownapp"><span>I already manage my private and work data in my own app.</span></label>
+                </div>
+            </fieldset>
+
+            <div class="th-nav">
+                <button type="button" class="th-back" hidden>← Back</button>
+                <button type="button" class="th-next" disabled>Next</button>
+                <button type="button" class="th-done" hidden disabled>See my result</button>
+            </div>
+
+            <div class="th-result" hidden>
+                <div class="th-verdict" data-tier="pass" hidden>
+                    <h3>You have crossed the threshold.</h3>
+                    <p>You are an advanced AI user. You pay to have AI work for you, you have your own developer tools and places to publish, and you know where your data belongs. For you, the next question is no longer “how to use it” but “what to use it for”.</p>
+                </div>
+                <div class="th-verdict" data-tier="near" hidden>
+                    <h3>You know AI quite well — the threshold is close.</h3>
+                    <p>You are interested, and you already use it. To cross the threshold you need a few more skills. Here is, briefly, what the items you didn’t choose are for:</p>
+                </div>
+                <div class="th-verdict" data-tier="start" hidden>
+                    <h3>You are keen on AI — the threshold is still ahead.</h3>
+                    <p>For now, you mostly talk with AI. To have AI really work for you, you need a few more skills. These are good places to start:</p>
+                </div>
+                <ul class="th-tips">
+                    <li data-tip="tokens"><strong>API credit (tokens)</strong>: a subscription lets you chat with AI; buying tokens lets AI work for you inside your own tools. You pay for what you use, and the data terms are clearer than for chat services.</li>
+                    <li data-tip="github"><strong>GitHub</strong>: where your code and every change to it are kept. Code that AI writes leaves a record here, so you can always get back what you broke.</li>
+                    <li data-tip="deploy"><strong>Vercel, Cloudflare</strong>: turn a program into an address anyone can open. From “made it” to “people use it” is just this one step.</li>
+                    <li data-tip="db"><strong>Supabase</strong>: gives your app a database and sign-in, so your data lives somewhere of your own.</li>
+                    <li data-tip="ownapp"><strong>Managing your data in your own app</strong>: the “own it, and entrust it” of <a href="/en/ai-katsuyo-04.html">No.04</a> — the data is yours, the security is left to the provider.</li>
+                    <li data-tip="site"><strong>A website of your own</strong>: what you make with AI needs a place of its own.</li>
+                    <li data-tip="design"><strong>Designing with AI</strong>: not just asking questions, but sketching products and systems together with it. It is the step from user to builder.</li>
+                    <li data-tip="build"><strong>Making building the goal</strong>: set your goal here, and the tools above come into use one by one.</li>
+                    <li data-tip="models"><strong>Fireworks, Hugging Face</strong>: gateways to open models. The same job can go to a cheaper model, or one that fits it better.</li>
+                    <li data-tip="publish"><strong>Publishing regularly</strong>: AI has made making things cheap. What is truly scarce is a steady rhythm.</li>
+                </ul>
+                <button type="button" class="th-more" hidden>More ▾</button>
+                <div class="th-advice" data-if="lowspend" hidden>
+                    <h4>A small suggestion about spending on AI</h4>
+                    <p>Please don’t be stingy. The money is small, but the value and potential it brings — and the future it stands for — are large.</p>
+                    <p>We don’t recommend spending blindly. But if you do plan to spend, <strong>buy the best model.</strong> And if you already feel your subscription’s limits holding you back, that in itself is a very good sign: AI is already creating real value for you.</p>
+                </div>
+                <button type="button" class="th-retry">Take the test again</button>
+            </div>
+        </div>
+
+        <p class="th-skip"><a href="#after" data-th-skip>Skip the test and read the afterword →</a></p>
+    </section>
+
+    <section class="section th-after" id="after" hidden>
+        <div class="section-num">03</div>
+        <h2>Afterword: a little secret about this test</h2>
+
+        <p>Here is a little secret: the answer to this test was written before you opened it.</p>
+
+        <p>People who have really crossed the threshold see the title, “The AI threshold: have you crossed it?”, smile, and close the page — they don’t need thirty seconds to check. If you took the time to answer all six questions, you are most likely still standing before the threshold, or have just set foot on it.</p>
+
+        <p>That is nothing to worry about. The threshold is not a talent but <strong>a handful of skills you can learn</strong>. Nearly every tool in the test has a free plan to start with, and behind every option you didn’t choose is a path you can actually walk.</p>
+
+        <p>It doesn’t matter at all if you have never heard of the tools in the test. AI today is powerful enough to let us deal easily with tools that used to be strictly for professionals: how to open an account, how to set it up, which option to pick — AI can walk you through all of it, step by step. <strong>Usually all it takes is a few minutes of clicking.</strong></p>
+
+        <div class="pull amber">If you’re still not sure whether you “really know AI”,<br>the answer is probably: there are a few more things worth learning.</div>
+
+        <p>Helping AI work better for you is exactly what AIかつよ wants to do with you. Whether you have something to build, or are simply curious and want to talk about using AI, leave us a message below and we will get in touch.</p>
+
+        <form class="th-contact" novalidate data-lang="en" data-kind="AIかつよ No.05 test">
+            <div class="th-contact-grid">
+                <input type="text" name="name" maxlength="100" placeholder="Your name" aria-label="Your name" required>
+                <input type="email" name="email" maxlength="200" placeholder="Email (for our reply)" aria-label="Email" required>
+            </div>
+            <textarea name="message" rows="4" maxlength="5000" placeholder="What you’d like to build, or what you’d like to talk about" aria-label="Message" required></textarea>
+            <label class="th-check th-with-result" hidden><input type="checkbox" name="with_result" checked><span>Include my test result, so you know where I stand</span></label>
+            <label class="th-check"><input type="checkbox" name="agreed"><span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">privacy policy</a> and to being contacted at this email address.</span></label>
+            <input type="text" name="website" class="th-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="th-contact-row">
+                <p class="th-contact-msg" role="status" data-need="Please fill in your name, email and message." data-agree="Please agree to the privacy policy." data-ok="Got it — thank you! We’ll be in touch soon." data-fail="Your message was not sent. Please try again later, or use the contact page."></p>
+                <button type="submit" class="th-contact-send">Send</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="ak-after" data-page="ai-katsuyo-05"></div>
+
+    <div class="cta-band" id="contact">
+        <h3>Cross the threshold together?</h3>
+        <p>Which service to choose, where to keep your data, how to put your own tools together.<br>We think it through with you, as fellow members of AIかつよ.</p>
+        <a href="/feedback.html" class="cta-btn">Contact us</a>
+    </div>
+
+</div>
+
+<script src="/ai-katsuyo.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ import type { NextRequest } from 'next/server';
  */
 
 /** Root pages with all three versions; keep in step with site/pages.json and public/navbar.js. */
-const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-03.html', '/ai-katsuyo-04.html', '/ai-katsuyo-qa.html'];
+const LOCALIZED = ['/', '/about.html', '/raft_info.html', '/services.html', '/rakusalab.html', '/ai-apps.html', '/ai-katsuyo.html', '/ai-katsuyo-01.html', '/ai-katsuyo-02.html', '/ai-katsuyo-03.html', '/ai-katsuyo-04.html', '/ai-katsuyo-05.html', '/ai-katsuyo-qa.html'];
 const PREFIX: Record<string, string> = { 'zh-tw': '/zh-tw', en: '/en' };
 
 function fromBrowser(header: string | null): string {

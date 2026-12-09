@@ -52,7 +52,7 @@
     function sync() {
         var line = window.innerHeight * 0.35, current = -1;
         targets.forEach(function (el, i) {
-            if (el && el.getBoundingClientRect().top <= line) { current = i; }
+            if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= line) { current = i; }
         });
         links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
     }
@@ -113,7 +113,7 @@
     // ---- 1. share ---------------------------------------------------------
     var JOIN = lang === 'en' ? ' ' : '';
     var BLOCK = /^(DIV|P|H1|H2|H3|H4|H5|LI|UL|OL|TABLE|THEAD|TBODY|TR|SECTION|DETAILS|SUMMARY|BLOCKQUOTE|PRE|NAV)$/;
-    var SKIP = '.lp-nav, .cta-band, .ak-after, .ak-copyright, .quiz, .section-num, .ak-deco, script, style, svg, button';
+    var SKIP = '.lp-nav, .cta-band, .ak-after, .ak-copyright, .quiz, .th-test, .th-skip, .th-contact, .section-num, .ak-deco, script, style, svg, button';
     function textOf(node) {
         var c = node.cloneNode(true);
         Array.prototype.forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); });
@@ -307,4 +307,155 @@
 
     render();
     load();
+})();
+
+// threshold test (No.05): one question at a time, score in the browser only, then reveal #after.
+// Markup carries everything language-specific: data-pts per option, data-tip links an option to the
+// tip shown when it is NOT chosen, data-none = "none of these" in a checkbox group.
+(function () {
+    var test = document.querySelector('.th-test');
+    if (!test) { return; }
+    var qs = Array.prototype.slice.call(test.querySelectorAll('.th-q'));
+    var stepEl = test.querySelector('.th-step');
+    var progress = test.querySelector('.th-progress');
+    var nav = test.querySelector('.th-nav');
+    var back = test.querySelector('.th-back');
+    var next = test.querySelector('.th-next');
+    var done = test.querySelector('.th-done');
+    var result = test.querySelector('.th-result');
+    var after = document.querySelector('.th-after');
+    var skip = document.querySelector('[data-th-skip]');
+    var contact = document.querySelector('.th-contact');
+    var withResult = contact && contact.querySelector('.th-with-result');
+    var more = test.querySelector('.th-more');
+    var idx = 0;
+    var summary = '';
+    if (more) {
+        more.addEventListener('click', function () {
+            Array.prototype.forEach.call(test.querySelectorAll('.th-tips .th-extra'), function (li) { li.hidden = false; });
+            more.hidden = true;
+        });
+    }
+    test.querySelector('.th-total').textContent = qs.length;
+
+    function inputs(scope) { return Array.prototype.slice.call((scope || test).querySelectorAll('.th-q input')); }
+    function groups(q) {
+        var names = [];
+        inputs(q).forEach(function (i) { if (names.indexOf(i.name) < 0) { names.push(i.name); } });
+        return names;
+    }
+    function answered(q) {
+        return groups(q).every(function (n) { return q.querySelector('input[name="' + n + '"]:checked'); });
+    }
+    function sync() {
+        qs.forEach(function (q, i) { q.hidden = i !== idx; });
+        stepEl.textContent = idx + 1;
+        back.hidden = idx === 0;
+        var last = idx === qs.length - 1;
+        next.hidden = last; done.hidden = !last;
+        next.disabled = done.disabled = !answered(qs[idx]);
+        inputs().forEach(function (i) { i.closest('.th-opt').classList.toggle('is-on', i.checked); });
+    }
+    function revealAfter() {
+        if (after) { after.hidden = false; }
+        if (skip) { skip.parentNode.hidden = true; }
+    }
+
+    test.addEventListener('change', function (e) {
+        var i = e.target;
+        if (i.type === 'checkbox') {
+            Array.prototype.forEach.call(test.querySelectorAll('input[name="' + i.name + '"]'), function (o) {
+                if (o !== i && i.checked && (i.hasAttribute('data-none') || o.hasAttribute('data-none'))) { o.checked = false; }
+            });
+        }
+        sync();
+    });
+    next.addEventListener('click', function () { idx++; sync(); qs[idx].scrollIntoView({ block: 'nearest' }); });
+    back.addEventListener('click', function () { idx--; sync(); });
+
+    done.addEventListener('click', function () {
+        var score = 0, max = 0;
+        qs.forEach(function (q) {
+            groups(q).forEach(function (n) {
+                var opts = Array.prototype.slice.call(q.querySelectorAll('input[name="' + n + '"]'));
+                var pts = opts.map(function (o) { return Number(o.getAttribute('data-pts') || 0); });
+                max += opts[0].type === 'radio' ? Math.max.apply(null, pts) : pts.reduce(function (a, b) { return a + b; }, 0);
+                opts.forEach(function (o, k) { if (o.checked) { score += pts[k]; } });
+            });
+        });
+        var ratio = max ? score / max : 0;
+        var tier = ratio >= Number(test.getAttribute('data-pass')) ? 'pass' : ratio >= Number(test.getAttribute('data-near')) ? 'near' : 'start';
+        Array.prototype.forEach.call(result.querySelectorAll('.th-verdict'), function (v) { v.hidden = v.getAttribute('data-tier') !== tier; });
+
+        var chosen = {};
+        inputs().forEach(function (i) { if (i.checked && i.getAttribute('data-tip')) { chosen[i.getAttribute('data-tip')] = true; } });
+        var room = Number(test.getAttribute('data-tips') || 4);
+        var tips = result.querySelector('.th-tips');
+        var extra = 0;
+        Array.prototype.forEach.call(tips.children, function (li) {
+            var missing = !chosen[li.getAttribute('data-tip')];
+            li.hidden = !missing || room <= 0;
+            li.classList.toggle('th-extra', missing && room <= 0);
+            if (missing) { if (room > 0) { room--; } else { extra++; } }
+        });
+        tips.hidden = tier === 'pass';
+        if (more) { more.hidden = tier === 'pass' || !extra; }
+        // blocks shown only for some answers: data-if="flag" <- an input with data-flag="flag" is checked
+        var flags = {};
+        inputs().forEach(function (i) { if (i.checked && i.getAttribute('data-flag')) { flags[i.getAttribute('data-flag')] = true; } });
+        Array.prototype.forEach.call(result.querySelectorAll('[data-if]'), function (b) { b.hidden = !flags[b.getAttribute('data-if')]; });
+
+        summary = '[' + document.title.split(' | ')[0] + '] ' + tier + '\n' + qs.map(function (q) {
+            var picked = inputs(q).filter(function (i) { return i.checked; }).map(function (i) { return i.nextElementSibling.textContent.trim(); });
+            return q.querySelector('legend').textContent.trim() + '\n  → ' + picked.join(' / ');
+        }).join('\n');
+
+        qs.forEach(function (q) { q.hidden = true; });
+        nav.hidden = true; progress.hidden = true; result.hidden = false;
+        if (withResult) { withResult.hidden = false; }
+        revealAfter();
+        result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    test.querySelector('.th-retry').addEventListener('click', function () {
+        inputs().forEach(function (i) { i.checked = false; });
+        idx = 0; summary = '';
+        nav.hidden = false; progress.hidden = false; result.hidden = true;
+        if (withResult) { withResult.hidden = true; }
+        sync();
+        test.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (skip) { skip.addEventListener('click', revealAfter); }
+    sync();
+
+    // contact form at the end -> /api/contact (form 'feedback'), test result appended if allowed
+    if (!contact) { return; }
+    var opened = Date.now();
+    var msg = contact.querySelector('.th-contact-msg');
+    var send = contact.querySelector('.th-contact-send');
+    function say(key, ok) {
+        msg.textContent = msg.getAttribute('data-' + key);
+        msg.classList.toggle('is-ok', !!ok); msg.classList.toggle('is-err', !ok);
+    }
+    contact.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = contact.elements;
+        var name = f.name.value.trim(), email = f.email.value.trim(), text = f.message.value.trim();
+        if (!name || !email || !text) { return say('need'); }
+        if (!f.agreed.checked) { return say('agree'); }
+        if (summary && f.with_result.checked) { text += '\n\n——\n' + summary; }
+        send.disabled = true;
+        fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                form: 'feedback', lang: contact.getAttribute('data-lang'), kind: contact.getAttribute('data-kind'),
+                name: name, email: email, message: text, may_contact: true, agreed: true,
+                page_url: location.href, website: f.website.value, t: Date.now() - opened
+            })
+        }).then(function (r) { return r.json().then(function (d) { return r.ok && d.ok; }); })
+          .then(function (ok) {
+              if (ok) { say('ok', true); contact.reset(); } else { say('fail'); send.disabled = false; }
+          }, function () { say('fail'); send.disabled = false; });
+    });
 })();

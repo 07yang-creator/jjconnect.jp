@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI活用の敷居、越えましたか？ | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.05 — 6つの質問、30秒のミニテスト。費用、アカウント、サイト、使い方、目標、データへの考え方から、AI活用の敷居までの距離を確かめます。">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.05</div>
+    <h1>AI活用の敷居、<br>越えましたか？</h1>
+    <p class="lead">6つの質問、30秒。タップするだけです。</p>
+    <p class="ak-byline">2026年12月9日 ・ Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#before">はじめる前に</a>
+        <a href="#test">テスト</a>
+        <a href="#after">むすび</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section" id="before">
+        <div class="section-num">01</div>
+        <h2>はじめる前に</h2>
+
+        <p>AI活用の敷居に、はっきりした境界線はありません。それでも、しばらく使っている人なら感じているはずです。AIと話し、質問する人がいる。AIに仕事をさせ、自分の道具やコンテンツをつくっている人もいる。<strong>その間には、一本の敷居があります。</strong></p>
+
+        <p>では、あなたは敷居のどちら側にいるでしょうか。</p>
+
+        <ul class="points">
+            <li><strong>約30秒。</strong>質問は全部で6つ。選ぶだけです。</li>
+            <li><strong>正解はありません。</strong>いまの状態のまま選んでください。当てはまらなければ「どれもない」を。</li>
+            <li><strong>記録しません。</strong>結果はあなたのブラウザの中だけで計算され、私たちには送られません。</li>
+        </ul>
+    </section>
+
+    <section class="section" id="test">
+        <div class="section-num">02</div>
+        <h2>テスト</h2>
+
+        <div class="th-test" data-pass="0.7" data-near="0.3" data-tips="4">
+            <div class="th-progress" aria-live="polite"><span class="th-step">1</span> / <span class="th-total">6</span></div>
+
+            <fieldset class="th-q">
+                <legend>1. AIに使っているお金は、毎月どのくらいですか？</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="0" data-flag="lowspend"><span>0ドル（無料版のみ）</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="1" data-flag="lowspend"><span>約20ドル</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="2"><span>100ドル以上</span></label>
+                </div>
+                <p class="th-sub">どれを契約していますか？（複数選択可）</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>その他（Copilot、Grok、Perplexity…）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="2" data-tip="tokens"><span>API利用枠（トークン）を別途購入</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="subs" data-none><span>どれもない</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>2. 次のサービスのうち、アカウントを持っているものは？（複数選択可）</legend>
+                <p class="th-sub">AIとの対話・制作</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Midjourney</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Suno</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>ElevenLabs</span></label>
+                </div>
+                <p class="th-sub">開発者がよく使うもの</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1.5" data-tip="github"><span>GitHub</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Vercel</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Cloudflare</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="db"><span>Supabase</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Fireworks AI</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Hugging Face</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="tokens"><span>OpenAI Platform／Claude Console（API）</span></label>
+                </div>
+                <div class="th-opts">
+                    <label class="th-opt th-none"><input type="checkbox" name="acct" data-none><span>どれもない</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>3. 自分のサイトや発信の場はありますか？（複数選択可）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="site"><span>自分のサイトがある（独自ドメイン）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1" data-tip="site"><span>会社のサイトを管理している</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>他社のサービス上に自分のページがある（note、Notionの公開ページなど）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>SNSで運営しているプロフィールページがある</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="publish"><span>計画的に、定期的にコンテンツを制作・発信している</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="site" data-none><span>どれもない</span></label>
+                </div>
+                <p class="th-note">「定期的」とは、計画を立てて続けていること。気が向いたときにたまに投稿する、という意味ではありません。</p>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>4. いま、AIをどう使っていますか？（複数選択可）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="0"><span>質問・調べもの</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>仕事の計画や解決策づくり</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="2" data-tip="design"><span>複雑な製品やシステムの設計</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>画像・文章・動画・音声の制作</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>5. AIを使う目標は何ですか？（複数選択可）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="0.5"><span>知識を学び、自分を高める</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>質の高いコンテンツをつくって発信する</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>仕事とマネジメントの質を上げる</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2" data-tip="build"><span>自分のサイトやアプリをつくる</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2"><span>プロになり、開発の仕事をする</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>6. AIと自分のデータについて、いちばん近いのは？</legend>
+                <div class="th-opts th-opts--col">
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0"><span>プライバシーや大事なデータは、AIに渡さない。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="1"><span>仕事や学習に必要な分だけ、一部を渡す。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0.5"><span>ほとんど渡している。あまり心配していない。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="3" data-tip="ownapp"><span>プライバシーのデータも仕事のデータも、すでに自分のアプリで管理している。</span></label>
+                </div>
+            </fieldset>
+
+            <div class="th-nav">
+                <button type="button" class="th-back" hidden>← 前へ</button>
+                <button type="button" class="th-next" disabled>次へ</button>
+                <button type="button" class="th-done" hidden disabled>結果を見る</button>
+            </div>
+
+            <div class="th-result" hidden>
+                <div class="th-verdict" data-tier="pass" hidden>
+                    <h3>あなたは、もう敷居を越えています。</h3>
+                    <p>あなたは上級のAIユーザーです。お金を払ってAIに仕事をさせ、自分の開発ツールと発信の場を持ち、データをどこに置くべきかも分かっています。あなたにとっての次の問いは、「どう使うか」ではなく「何に使うか」です。</p>
+                </div>
+                <div class="th-verdict" data-tier="near" hidden>
+                    <h3>AIのことは、かなり分かっています。敷居はもうすぐです。</h3>
+                    <p>関心があり、すでに使ってもいる。敷居を越えるには、あといくつかのスキルを身につける必要があります。選ばなかった項目が何の役に立つのか、簡単に紹介します。</p>
+                </div>
+                <div class="th-verdict" data-tier="start" hidden>
+                    <h3>AIへの関心は十分。敷居は、まだ少し先です。</h3>
+                    <p>いまのあなたは、主にAIと対話しています。AIに本当に仕事をさせるには、いくつかのスキルを身につける必要があります。まずは、このあたりから知っておきましょう。</p>
+                </div>
+                <ul class="th-tips">
+                    <li data-tip="tokens"><strong>API利用枠（トークン）</strong>：サブスクはAIと話すためのもの。トークンを買うのは、自分の道具の中でAIに働いてもらうためです。使った分だけの支払いで、データの扱いもチャットサービスより明確です。</li>
+                    <li data-tip="github"><strong>GitHub</strong>：プログラムと、その変更履歴を置いておく場所。AIが書いたコードもここに記録が残り、壊しても元に戻せます。</li>
+                    <li data-tip="deploy"><strong>Vercel・Cloudflare</strong>：プログラムを、誰でも開けるURLに変えてくれます。「つくった」から「使える」まで、残るのはこの一歩です。</li>
+                    <li data-tip="db"><strong>Supabase</strong>：あなたのアプリに、データベースとログイン機能を。データを自分の場所に置けます。</li>
+                    <li data-tip="ownapp"><strong>自分のアプリでデータを管理する</strong>：<a href="/ai-katsuyo-04.html">No.04</a>でいう「持ち、そして預ける」。データはあなたのもの、安全はサービス事業者に任せます。</li>
+                    <li data-tip="site"><strong>自分のサイト</strong>：AIでつくったものには、自分の置き場所が必要です。</li>
+                    <li data-tip="design"><strong>AIと一緒に設計する</strong>：質問するだけでなく、製品やシステムの姿をAIと一緒に描く。「使う人」から「つくる人」への一歩です。</li>
+                    <li data-tip="build"><strong>つくることを目標にする</strong>：目標をここに置くと、ここまでの道具が一つずつ使えるようになります。</li>
+                    <li data-tip="models"><strong>Fireworks・Hugging Face</strong>：オープンなモデルの入り口。同じ仕事を、もっと安い、あるいはもっと合ったモデルに任せられます。</li>
+                    <li data-tip="publish"><strong>定期的な発信</strong>：AIでつくるのは安くなりました。本当に足りないのは、続けるリズムです。</li>
+                </ul>
+                <button type="button" class="th-more" hidden>もっと見る ▾</button>
+                <div class="th-advice" data-if="lowspend" hidden>
+                    <h4>AIにかけるお金について、ひとつ提案です</h4>
+                    <p>出し惜しみしないでください。金額はわずかでも、それがもたらす価値と可能性、そしてその先にある未来は大きなものです。</p>
+                    <p>やみくもにお金を使うことはおすすめしません。でも、お金をかけるつもりなら、<strong>いちばん良いモデルを選んでください。</strong>もしサブスクの上限が使い方の妨げになっていると感じているなら、それ自体がとても良いサインです。AIが、すでに確かな価値を生み出しているということですから。</p>
+                </div>
+                <button type="button" class="th-retry">もう一度テストする</button>
+            </div>
+        </div>
+
+        <p class="th-skip"><a href="#after" data-th-skip>テストは飛ばして、むすびを読む →</a></p>
+    </section>
+
+    <section class="section th-after" id="after" hidden>
+        <div class="section-num">03</div>
+        <h2>むすび：このテストの、ちょっとした秘密</h2>
+
+        <p>ちょっとした秘密をお話しします。このテストの答えは、実はあなたが開く前から決まっていました。</p>
+
+        <p>本当に敷居を越えている人は、「AI活用の敷居、越えましたか？」というタイトルを見て、ちょっと笑ってページを閉じるでしょう。30秒かけて確かめる必要がないからです。6つの質問に最後まで答えてくれたあなたは、おそらくまだ敷居の手前にいるか、片足をかけたところです。</p>
+
+        <p>悪いことではありません。敷居は才能ではなく、<strong>身につけられるいくつかのスキル</strong>です。テストに出てきた道具には、ほとんど無料で始められるプランがあります。選ばなかった項目の一つひとつの先に、ちゃんと歩ける道があります。</p>
+
+        <p>テストに出てきた道具を一つも知らなくても、まったく問題ありません。いまのAIは、もともと専門家向けだった道具とも、私たちが気軽に付き合えるようにしてくれるほど強力です。アカウントのつくり方も、設定のしかたも、どの項目をどう選ぶかも、AIが一歩ずつ手伝ってくれます。<strong>必要なのは、たいてい数分間のクリックだけです。</strong></p>
+
+        <div class="pull amber">自分が「AIをよく分かっている人」なのか、まだ自信がないなら、<br>答えはたぶん、「あと少し学べることがある」です。</div>
+
+        <p>AIにもっと上手に働いてもらう。それこそが、AIかつよがあなたと一緒にやりたいことです。開発のご相談でも、AI活用について話してみたいという興味からでも構いません。下にメッセージを残してください。こちらからご連絡します。</p>
+
+        <form class="th-contact" novalidate data-lang="ja" data-kind="AIかつよ No.05 テスト">
+            <div class="th-contact-grid">
+                <input type="text" name="name" maxlength="100" placeholder="お名前" aria-label="お名前" required>
+                <input type="email" name="email" maxlength="200" placeholder="メールアドレス（返信用）" aria-label="メールアドレス" required>
+            </div>
+            <textarea name="message" rows="4" maxlength="5000" placeholder="つくりたいもの、話してみたいこと、何でもどうぞ" aria-label="メッセージ" required></textarea>
+            <label class="th-check th-with-result" hidden><input type="checkbox" name="with_result" checked><span>テストの結果も一緒に送る（私のことを知ってもらうため）</span></label>
+            <label class="th-check"><input type="checkbox" name="agreed"><span><a href="/terms.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意し、このメールアドレスへの連絡を了承します。</span></label>
+            <input type="text" name="website" class="th-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="th-contact-row">
+                <p class="th-contact-msg" role="status" data-need="お名前、メールアドレス、メッセージを入力してください。" data-agree="プライバシーポリシーへの同意が必要です。" data-ok="受け取りました。ありがとうございます。追ってご連絡します。" data-fail="送信できませんでした。時間をおいて再度お試しいただくか、お問い合わせページをご利用ください。"></p>
+                <button type="submit" class="th-contact-send">送信する</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="ak-after" data-page="ai-katsuyo-05"></div>
+
+    <div class="cta-band" id="contact">
+        <h3>その敷居、一緒に越えませんか。</h3>
+        <p>どのサービスを選ぶか、データをどこに置くか、自分の道具をどう組むか。<br>私たちも、AIかつよの一人として一緒に考えます。</p>
+        <a href="/feedback.html" class="cta-btn">ご相談・お問い合わせ</a>
+    </div>
+
+</div>
+
+<script src="/ai-katsuyo.js"></script>
+</body>
+</html>

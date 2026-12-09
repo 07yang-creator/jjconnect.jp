@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 應用的門檻，你過了嗎？ | AIかつよ | JJConnect</title>
+    <meta name="description" content="AIかつよ No.05 — 6 個問題、30 秒的小測驗：你的花費、帳號、網站、用法、目標和對安全的看法，離 AI 應用的門檻還有多遠。">
+    <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
+    <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="en" href="https://www.jjconnect.jp/en/ai-katsuyo-05.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/ai-katsuyo.css">
+</head>
+<body>
+<script src="/navbar.js"></script>
+
+<div class="hero">
+    <div class="eyebrow">AIかつよ ／ No.05</div>
+    <h1>AI 應用的門檻，<br>你過了嗎？</h1>
+    <p class="lead">6 個問題，30 秒。點一點就好。</p>
+    <p class="ak-byline">2026 年 12 月 9 日 ・ Jin</p>
+</div>
+<nav class="lp-nav">
+    <div class="lp-nav-inner">
+        <a href="/zh-tw/ai-katsuyo.html" class="back">← AIかつよ</a>
+        <a href="#before">開始之前</a>
+        <a href="#test">測驗</a>
+        <a href="#after">結語</a>
+    </div>
+</nav>
+<div class="container">
+
+    <section class="section" id="before">
+        <div class="section-num">01</div>
+        <h2>開始之前</h2>
+
+        <p>AI 活用的門檻，並沒有一條精確的分界線。但用過一段時間的人都感覺得到：有的人和 AI 聊天、問問題；有的人已經讓 AI 替自己工作，做出自己的工具和內容。<strong>兩者之間，隔著一道門檻。</strong></p>
+
+        <p>那麼，你在門檻的哪一邊？</p>
+
+        <ul class="points">
+            <li><strong>大約 30 秒。</strong>一共 6 個問題，每題只要點選。</li>
+            <li><strong>沒有對錯。</strong>照實際情況選就好；沒有的，就選「都沒有」。</li>
+            <li><strong>不會記錄。</strong>結果只在你的瀏覽器裡計算，不會傳送給我們。</li>
+        </ul>
+    </section>
+
+    <section class="section" id="test">
+        <div class="section-num">02</div>
+        <h2>測驗</h2>
+
+        <div class="th-test" data-pass="0.7" data-near="0.3" data-tips="4">
+            <div class="th-progress" aria-live="polite"><span class="th-step">1</span> / <span class="th-total">6</span></div>
+
+            <fieldset class="th-q">
+                <legend>1. 你每個月花在 AI 上的錢，大約是多少？</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="0" data-flag="lowspend"><span>0 美元，只用免費版</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="1" data-flag="lowspend"><span>約 20 美元</span></label>
+                    <label class="th-opt"><input type="radio" name="spend" data-pts="2"><span>100 美元以上</span></label>
+                </div>
+                <p class="th-sub">訂閱了哪些？（可複選）</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="0.5"><span>其他（Copilot、Grok、Perplexity…）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="subs" data-pts="2" data-tip="tokens"><span>另外購買 API 額度（token）</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="subs" data-none><span>都沒有</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>2. 下面這些服務，你有帳號的是？（可複選）</legend>
+                <p class="th-sub">AI 對話與創作</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>ChatGPT</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Claude</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>Gemini</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Midjourney</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>Suno</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="0.5"><span>ElevenLabs</span></label>
+                </div>
+                <p class="th-sub">開發者常用</p>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1.5" data-tip="github"><span>GitHub</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Vercel</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Cloudflare</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="db"><span>Supabase</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Fireworks AI</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Hugging Face</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="tokens"><span>OpenAI Platform／Claude Console（API）</span></label>
+                </div>
+                <div class="th-opts">
+                    <label class="th-opt th-none"><input type="checkbox" name="acct" data-none><span>都沒有</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>3. 你有自己的網站或發布管道嗎？（可複選）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="site"><span>有自己的網站（自己的網域）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1" data-tip="site"><span>負責管理公司的網站</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>在其他服務上有獨立頁面（note、Notion 公開頁等）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="0.5"><span>在社群媒體上有經營中的個人主頁</span></label>
+                    <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5" data-tip="publish"><span>有計畫、定期地製作和發布自己的內容</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="site" data-none><span>都沒有</span></label>
+                </div>
+                <p class="th-note">「定期」指有計畫的經營，不是興致來了偶爾發一篇。</p>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>4. 你現在怎麼用 AI？（可複選）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="0"><span>問答、查資料</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>制定工作計畫、解決方案</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="2" data-tip="design"><span>完成複雜的產品或系統設計</span></label>
+                    <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>製作圖文、影音內容</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>5. 你用 AI 的目標是？（可複選）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="0.5"><span>學習知識，提升自己</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>製作精美的內容，分享發布</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>提高工作和管理的水準</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2" data-tip="build"><span>構建自己的網站和 App</span></label>
+                    <label class="th-opt"><input type="checkbox" name="goal" data-pts="2"><span>成為專業人士，從事開發工作</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>6. 關於 AI 和你的資料，哪一句最接近你？</legend>
+                <div class="th-opts th-opts--col">
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0"><span>我不會把隱私和重要資料交給 AI。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="1"><span>為了工作和學習需要，我會交出一部分。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="0.5"><span>我會交出大部分，我不太擔心。</span></label>
+                    <label class="th-opt"><input type="radio" name="safe" data-pts="3" data-tip="ownapp"><span>我已經在用自己的 App 管理隱私資料和工作資料。</span></label>
+                </div>
+            </fieldset>
+
+            <div class="th-nav">
+                <button type="button" class="th-back" hidden>← 上一題</button>
+                <button type="button" class="th-next" disabled>下一題</button>
+                <button type="button" class="th-done" hidden disabled>看結果</button>
+            </div>
+
+            <div class="th-result" hidden>
+                <div class="th-verdict" data-tier="pass" hidden>
+                    <h3>你已經跨過了門檻。</h3>
+                    <p>你屬於高級 AI 使用者：你付費讓 AI 為你工作，有自己的開發工具和發布管道，也清楚資料該放在哪裡。對你來說，接下來的問題已經不是「怎麼用」，而是「用來做什麼」。</p>
+                </div>
+                <div class="th-verdict" data-tier="near" hidden>
+                    <h3>你對 AI 已經相當了解，離門檻不遠了。</h3>
+                    <p>你有興趣，也已經在用。要跨過門檻，還需要為自己加上幾項技能。下面是你沒有選的幾項，簡單說說它們有什麼用：</p>
+                </div>
+                <div class="th-verdict" data-tier="start" hidden>
+                    <h3>你對 AI 很有興趣，門檻還在前面。</h3>
+                    <p>現在的你，主要是在和 AI 對話。要讓 AI 真正替你工作，還需要為自己加上幾項技能。可以先從這幾樣了解起：</p>
+                </div>
+                <ul class="th-tips">
+                    <li data-tip="tokens"><strong>API 額度（token）</strong>：訂閱，是你和 AI 聊天；買 token，是讓 AI 在你自己的工具裡替你工作。按用量付費，資料條款也比聊天服務清楚。</li>
+                    <li data-tip="github"><strong>GitHub</strong>：存放程式碼和每一次修改的地方。AI 寫的程式在這裡留下紀錄，改壞了也找得回來。</li>
+                    <li data-tip="deploy"><strong>Vercel、Cloudflare</strong>：把程式變成一個誰都能打開的網址。從「做出來」到「用起來」，就差這一步。</li>
+                    <li data-tip="db"><strong>Supabase</strong>：給你的 App 一個資料庫和登入功能，讓資料放在你自己的地方。</li>
+                    <li data-tip="ownapp"><strong>用自己的 App 管理資料</strong>：就是 <a href="/zh-tw/ai-katsuyo-04.html">No.04</a> 說的「擁有，並託付」——資料歸你，安全交給服務商。</li>
+                    <li data-tip="site"><strong>自己的網站</strong>：用 AI 做出來的東西，要有一個屬於你的地方放。</li>
+                    <li data-tip="design"><strong>讓 AI 參與設計</strong>：不只問問題，而是和它一起畫出產品和系統的樣子。這是從「使用者」走向「構建者」的一步。</li>
+                    <li data-tip="build"><strong>以構建為目標</strong>：目標定在這裡，前面那些工具才會一個個用上。</li>
+                    <li data-tip="models"><strong>Fireworks、Hugging Face</strong>：開放模型的入口。同一件事，可以換一個更便宜、或更合適的模型來做。</li>
+                    <li data-tip="publish"><strong>定期發布</strong>：AI 讓製作變得便宜，真正稀缺的是持續的節奏。</li>
+                </ul>
+                <button type="button" class="th-more" hidden>更多 ▾</button>
+                <div class="th-advice" data-if="lowspend" hidden>
+                    <h4>關於在 AI 上的花費，一個小建議</h4>
+                    <p>請不要太吝嗇。這筆錢並不多，但它能帶來的價值和潛力，以及它所代表的未來，卻很大。</p>
+                    <p>我們不建議盲目開支；但如果你打算花錢，<strong>就買最好的模型。</strong>如果你已經感到訂閱的額度限制了你的使用，這本身就是一個非常積極的信號：AI 已經在實實在在地為你創造價值。</p>
+                </div>
+                <button type="button" class="th-retry">重新測驗</button>
+            </div>
+        </div>
+
+        <p class="th-skip"><a href="#after" data-th-skip>不想測？直接看結語 →</a></p>
+    </section>
+
+    <section class="section th-after" id="after" hidden>
+        <div class="section-num">03</div>
+        <h2>結語：關於這個測驗的小祕密</h2>
+
+        <p>說一個小祕密：這個測驗的答案，其實在你點開它之前，就已經寫好了。</p>
+
+        <p>真正跨過門檻的人，看到題目「AI 應用的門檻，你過了嗎？」，大概會笑一笑就關掉頁面——他們不需要花 30 秒來確認。願意認真把 6 個問題點完的你，多半還站在門檻前面，或者剛剛踏上去。</p>
+
+        <p>這不是壞事。門檻不是天分，而是<strong>幾項可以學會的技能</strong>。測驗裡出現的每一個工具，幾乎都有免費的起步方案；每一個你沒有選的選項，背後都是一段走得通的路。</p>
+
+        <p>題目裡提到的那些工具，即使你一個都不熟悉，也完全不要緊。現在的 AI 已經強大到，可以帶著我們輕鬆地和這些原本非常專業的工具打交道：帳號怎麼開、要怎麼設定、哪個選項該怎麼選，AI 都能一步一步幫你完成。<strong>你需要付出的，往往只是幾分鐘的點擊。</strong></p>
+
+        <div class="pull amber">如果你還不確定自己是不是一個「很懂 AI」的人，<br>那答案大概是：還可以再多學幾樣。</div>
+
+        <p>讓 AI 更有效地為你工作，正是 AIかつよ 想陪你一起做的事。無論是開發的需求，還是出於興趣、想聊聊 AI 的應用，都歡迎在下面給我們留言，我們會和你聯絡。</p>
+
+        <form class="th-contact" novalidate data-lang="zh-tw" data-kind="AIかつよ No.05 測驗">
+            <div class="th-contact-grid">
+                <input type="text" name="name" maxlength="100" placeholder="怎麼稱呼你" aria-label="怎麼稱呼你" required>
+                <input type="email" name="email" maxlength="200" placeholder="Email（我們回覆用）" aria-label="Email" required>
+            </div>
+            <textarea name="message" rows="4" maxlength="5000" placeholder="想做的東西、想聊的話題，都可以寫在這裡" aria-label="留言內容" required></textarea>
+            <label class="th-check th-with-result" hidden><input type="checkbox" name="with_result" checked><span>附上我的測驗結果，方便你們了解我</span></label>
+            <label class="th-check"><input type="checkbox" name="agreed"><span>我同意<a href="/terms.html" target="_blank" rel="noopener">隱私權政策</a>，並同意你們用這個 Email 和我聯絡。</span></label>
+            <input type="text" name="website" class="th-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="th-contact-row">
+                <p class="th-contact-msg" role="status" data-need="請填寫稱呼、Email 和留言內容。" data-agree="請勾選同意隱私權政策。" data-ok="收到了，謝謝你！我們會盡快和你聯絡。" data-fail="沒有送出成功，請稍後再試，或改用聯絡頁面。"></p>
+                <button type="submit" class="th-contact-send">送出</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="ak-after" data-page="ai-katsuyo-05"></div>
+
+    <div class="cta-band" id="contact">
+        <h3>一起跨過門檻。</h3>
+        <p>選哪個服務、資料放哪裡、自己的工具怎麼做——<br>我們以 AIかつよ 夥伴的身份，陪你一起想。</p>
+        <a href="/feedback.html" class="cta-btn">諮詢・聯絡我們</a>
+    </div>
+
+</div>
+
+<script src="/ai-katsuyo.js"></script>
+</body>
+</html>
