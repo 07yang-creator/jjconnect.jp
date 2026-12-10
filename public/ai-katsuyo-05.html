@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI活用の敷居、越えましたか？ | AIかつよ | JJConnect</title>
-    <meta name="description" content="AIかつよ No.05 — 6つの質問、30秒のミニテスト。費用、アカウント、サイト、使い方、目標、データへの考え方から、AI活用の敷居までの距離を確かめます。">
+    <meta name="description" content="AIかつよ No.05 — 7つの質問、30秒のミニテスト。費用、よく使うモデル、アカウント、サイト、使い方、目標、データへの考え方から、AI活用の敷居までの距離を確かめます。">
     <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
     <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
     <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-05.html">
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="JJCONNECT">
     <meta property="og:type" content="article">
     <meta property="og:title" content="AI活用の敷居、越えましたか？ | AIかつよ | JJConnect">
-    <meta property="og:description" content="AIかつよ No.05 — 6つの質問、30秒のミニテスト。費用、アカウント、サイト、使い方、目標、データへの考え方から、AI活用の敷居までの距離を確かめます。">
+    <meta property="og:description" content="AIかつよ No.05 — 7つの質問、30秒のミニテスト。費用、よく使うモデル、アカウント、サイト、使い方、目標、データへの考え方から、AI活用の敷居までの距離を確かめます。">
     <meta property="og:url" content="https://www.jjconnect.jp/ai-katsuyo-05.html">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="zh_TW">
@@ -34,7 +34,7 @@
 <div class="hero">
     <div class="eyebrow">AIかつよ ／ No.05</div>
     <h1>AI活用の敷居、<br>越えましたか？</h1>
-    <p class="lead">6つの質問、30秒。タップするだけです。</p>
+    <p class="lead">7つの質問、30秒。タップするだけです。</p>
     <p class="ak-byline">2026年12月9日 ・ Jin</p>
 </div>
 <nav class="lp-nav">
@@ -56,7 +56,7 @@
         <p>では、あなたは敷居のどちら側にいるでしょうか。</p>
 
         <ul class="points">
-            <li><strong>約30秒。</strong>質問は全部で6つ。選ぶだけです。</li>
+            <li><strong>約30秒。</strong>質問は全部で7つ。選ぶだけです。</li>
             <li><strong>正解はありません。</strong>いまの状態のまま選んでください。当てはまらなければ「どれもない」を。</li>
             <li><strong>記録しません。</strong>結果はあなたのブラウザの中だけで計算され、私たちには送られません。</li>
         </ul>
@@ -88,7 +88,25 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>2. 次のサービスのうち、アカウントを持っているものは？（複数選択可）</legend>
+                <legend>2. よく使うAIの大規模モデルはどれですか？（複数選択可）</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>GPT（OpenAI）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Fable</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Opus</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Sonnet</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Haiku</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Gemini（Google）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Grok（xAI）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>DeepSeek</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Qwen（Alibaba）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Llama（Meta）</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Mistral</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="model" data-none><span>よく分からない。アプリ任せ</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>3. 次のサービスのうち、アカウントを持っているものは？（複数選択可）</legend>
                 <p class="th-sub">AIとの対話・制作</p>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>ChatGPT</span></label>
@@ -114,7 +132,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>3. 自分のサイトや発信の場はありますか？（複数選択可）</legend>
+                <legend>4. 自分のサイトや発信の場はありますか？（複数選択可）</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5"><span>自分のサイトがある（独自ドメイン）</span></label>
                     <label class="th-opt"><input type="checkbox" name="site" data-pts="1"><span>会社のサイトを管理している</span></label>
@@ -127,7 +145,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>4. いま、AIをどう使っていますか？（複数選択可）</legend>
+                <legend>5. いま、AIをどう使っていますか？（複数選択可）</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="use" data-pts="0"><span>質問・調べもの</span></label>
                     <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>仕事の計画や解決策づくり</span></label>
@@ -137,7 +155,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>5. AIを使う目標は何ですか？（複数選択可）</legend>
+                <legend>6. AIを使う目標は何ですか？（複数選択可）</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="goal" data-pts="0.5"><span>知識を学び、自分を高める</span></label>
                     <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>質の高いコンテンツをつくって発信する</span></label>
@@ -148,7 +166,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>6. AIと自分のデータについて、いちばん近いのは？</legend>
+                <legend>7. AIと自分のデータについて、いちばん近いのは？</legend>
                 <div class="th-opts th-opts--col">
                     <label class="th-opt"><input type="radio" name="safe" data-pts="0"><span>プライバシーや大事なデータは、AIに渡さない。</span></label>
                     <label class="th-opt"><input type="radio" name="safe" data-pts="1"><span>仕事や学習に必要な分だけ、一部を渡す。</span></label>

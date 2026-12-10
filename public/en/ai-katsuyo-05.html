@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The AI threshold: have you crossed it? | AIかつよ | JJConnect</title>
-    <meta name="description" content="AIかつよ No.05 — a 30-second, six-question test: what you spend, which accounts you have, where you publish, how you use AI, what you aim for and how you treat your data. How far are you from the threshold?">
+    <meta name="description" content="AIかつよ No.05 — a 30-second, seven-question test: what you spend, which models you use, which accounts you have, where you publish, how you use AI, what you aim for and how you treat your data. How far are you from the threshold?">
     <link rel="icon" href="/brand/jjconnect-logo.png?v=2" type="image/png">
     <link rel="alternate" hreflang="ja" href="https://www.jjconnect.jp/ai-katsuyo-05.html">
     <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.jjconnect.jp/zh-tw/ai-katsuyo-05.html">
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="JJCONNECT">
     <meta property="og:type" content="article">
     <meta property="og:title" content="The AI threshold: have you crossed it? | AIかつよ | JJConnect">
-    <meta property="og:description" content="AIかつよ No.05 — a 30-second, six-question test: what you spend, which accounts you have, where you publish, how you use AI, what you aim for and how you treat your data. How far are you from the threshold?">
+    <meta property="og:description" content="AIかつよ No.05 — a 30-second, seven-question test: what you spend, which models you use, which accounts you have, where you publish, how you use AI, what you aim for and how you treat your data. How far are you from the threshold?">
     <meta property="og:url" content="https://www.jjconnect.jp/en/ai-katsuyo-05.html">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
@@ -34,7 +34,7 @@
 <div class="hero">
     <div class="eyebrow">AIかつよ ／ No.05</div>
     <h1>The AI threshold:<br>have you crossed it?</h1>
-    <p class="lead">Six questions, thirty seconds. Just tap.</p>
+    <p class="lead">Seven questions, thirty seconds. Just tap.</p>
     <p class="ak-byline">9 December 2026 · Jin</p>
 </div>
 <nav class="lp-nav">
@@ -56,7 +56,7 @@
         <p>So which side of it are you on?</p>
 
         <ul class="points">
-            <li><strong>About 30 seconds.</strong> Six questions; just tap your answers.</li>
+            <li><strong>About 30 seconds.</strong> Seven questions; just tap your answers.</li>
             <li><strong>No right or wrong.</strong> Answer as things are. If nothing applies, choose “None of these”.</li>
             <li><strong>Nothing is recorded.</strong> The result is worked out in your browser and never sent to us.</li>
         </ul>
@@ -88,7 +88,25 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>2. Which of these services do you have an account with? (choose any)</legend>
+                <legend>2. Which large AI models do you use most? (choose any)</legend>
+                <div class="th-opts">
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>GPT (OpenAI)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Fable</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Opus</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Sonnet</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Claude Haiku</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Gemini (Google)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Grok (xAI)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>DeepSeek</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Qwen (Alibaba)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Llama (Meta)</span></label>
+                    <label class="th-opt"><input type="checkbox" name="model" data-pts="0"><span>Mistral</span></label>
+                    <label class="th-opt th-none"><input type="checkbox" name="model" data-none><span>Not sure — whatever the app uses</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="th-q" hidden>
+                <legend>3. Which of these services do you have an account with? (choose any)</legend>
                 <p class="th-sub">AI chat and creation</p>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="0"><span>ChatGPT</span></label>
@@ -114,7 +132,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>3. Do you have a website or somewhere you publish? (choose any)</legend>
+                <legend>4. Do you have a website or somewhere you publish? (choose any)</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="site" data-pts="1.5"><span>My own website (my own domain)</span></label>
                     <label class="th-opt"><input type="checkbox" name="site" data-pts="1"><span>I manage my company’s website</span></label>
@@ -127,7 +145,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>4. How do you use AI now? (choose any)</legend>
+                <legend>5. How do you use AI now? (choose any)</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="use" data-pts="0"><span>Questions and looking things up</span></label>
                     <label class="th-opt"><input type="checkbox" name="use" data-pts="1"><span>Work plans and solutions</span></label>
@@ -137,7 +155,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>5. What are your goals with AI? (choose any)</legend>
+                <legend>6. What are your goals with AI? (choose any)</legend>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="goal" data-pts="0.5"><span>Learning and improving myself</span></label>
                     <label class="th-opt"><input type="checkbox" name="goal" data-pts="1"><span>Making polished content to share</span></label>
@@ -148,7 +166,7 @@
             </fieldset>
 
             <fieldset class="th-q" hidden>
-                <legend>6. About AI and your data — which sounds most like you?</legend>
+                <legend>7. About AI and your data — which sounds most like you?</legend>
                 <div class="th-opts th-opts--col">
                     <label class="th-opt"><input type="radio" name="safe" data-pts="0"><span>I don’t give my private or important data to AI.</span></label>
                     <label class="th-opt"><input type="radio" name="safe" data-pts="1"><span>I hand over some, when work or study needs it.</span></label>
