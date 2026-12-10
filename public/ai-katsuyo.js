@@ -391,15 +391,17 @@
         inputs().forEach(function (i) { if (i.checked && i.getAttribute('data-tip')) { chosen[i.getAttribute('data-tip')] = true; } });
         var room = Number(test.getAttribute('data-tips') || 4);
         var tips = result.querySelector('.th-tips');
-        var extra = 0;
-        Array.prototype.forEach.call(tips.children, function (li) {
-            var missing = !chosen[li.getAttribute('data-tip')];
-            li.hidden = !missing || room <= 0;
-            li.classList.toggle('th-extra', missing && room <= 0);
-            if (missing) { if (room > 0) { room--; } else { extra++; } }
+        // glossary always shows: terms the reader did not pick come first, the first `room` are open,
+        // the rest sit behind the "more" button
+        var items = Array.prototype.slice.call(tips.children);
+        var ordered = items.filter(function (li) { return !chosen[li.getAttribute('data-tip')]; })
+            .concat(items.filter(function (li) { return chosen[li.getAttribute('data-tip')]; }));
+        ordered.forEach(function (li, k) {
+            tips.appendChild(li);
+            li.hidden = k >= room;
+            li.classList.toggle('th-extra', k >= room);
         });
-        tips.hidden = tier === 'pass';
-        if (more) { more.hidden = tier === 'pass' || !extra; }
+        if (more) { more.hidden = ordered.length <= room; }
         // blocks shown only for some answers: data-if="flag" <- an input with data-flag="flag" is checked
         var flags = {};
         inputs().forEach(function (i) { if (i.checked && i.getAttribute('data-flag')) { flags[i.getAttribute('data-flag')] = true; } });

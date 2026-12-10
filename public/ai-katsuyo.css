@@ -837,6 +837,7 @@ html[lang^="zh"] body { font-family: -apple-system, BlinkMacSystemFont, "PingFan
 .th-nav button:disabled { opacity: 0.4; cursor: default; }
 .th-result h3 { font-size: 1.35rem; color: #2B6CB0; margin-bottom: 0.75rem; }
 .th-verdict[data-tier="pass"] h3 { color: #2F855A; }
+.th-tips-title { font-size: 1rem; font-weight: 700; color: #1A202C; margin: 0.25rem 0 0.75rem; }
 .th-tips { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .th-tips li { background: #F7FAFC; border-left: 3px solid #F6AD55; border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.95rem; line-height: 1.75; color: #4A5568; }
 .th-tips li strong { color: #1A202C; }
