@@ -101,11 +101,11 @@
                 <p class="th-sub">開発者がよく使うもの</p>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1.5" data-tip="github"><span>GitHub</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Vercel</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Cloudflare</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="vercel"><span>Vercel</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="cloudflare"><span>Cloudflare</span></label>
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="db"><span>Supabase</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Fireworks AI</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Hugging Face</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="fireworks"><span>Fireworks AI</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="hf"><span>Hugging Face</span></label>
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="tokens"><span>OpenAI Platform／Claude Console（API）</span></label>
                 </div>
                 <div class="th-opts">
@@ -178,11 +178,13 @@
                 </div>
                 <h4 class="th-tips-title">用語解説</h4>
                 <ul class="th-tips">
-                    <li data-tip="tokens"><strong>API利用枠（トークン）</strong>：サブスクはAIと話すためのもの。トークンを買うのは、自分の道具の中でAIに働いてもらうためです。使った分だけの支払いで、データの扱いもチャットサービスより明確です。</li>
-                    <li data-tip="github"><strong>GitHub</strong>：プログラムと、その変更履歴を置いておく場所。AIが書いたコードもここに記録が残り、壊しても元に戻せます。</li>
-                    <li data-tip="deploy"><strong>Vercel・Cloudflare</strong>：プログラムを、誰でも開けるURLに変えてくれます。「つくった」から「使える」まで、残るのはこの一歩です。</li>
-                    <li data-tip="db"><strong>Supabase</strong>：あなたのアプリに、データベースとログイン機能を。データを自分の場所に置けます。</li>
-                    <li data-tip="models"><strong>Fireworks・Hugging Face</strong>：オープンなモデルの入り口。同じ仕事を、もっと安い、あるいはもっと合ったモデルに任せられます。</li>
+                    <li data-tip="tokens"><strong>API利用枠（トークン）</strong>：OpenAI Platform や Claude Console など、開発者向けプラットフォームで使った分だけ払うモデルの利用枠。サブスクはAIと話すため、トークンは自分の道具やプログラムの中でAIに働いてもらうためのものです。</li>
+                    <li data-tip="github"><strong>GitHub</strong>：Microsoft傘下の、世界最大のコード管理プラットフォーム。プログラムと変更履歴をすべて残し、AIが書いたコードを壊しても元に戻せます。</li>
+                    <li data-tip="vercel"><strong>Vercel</strong>：Next.jsの開発元でもある、アメリカのサイト公開プラットフォーム。コードをワンクリックで誰でも開けるサイトにし、修正のたびに自動で反映します。</li>
+                    <li data-tip="cloudflare"><strong>Cloudflare</strong>：高速化とセキュリティで知られる、世界最大級のネットワーク基盤企業。サイトのドメイン・高速化・防御をまとめて引き受け、サイトやプログラムの公開もできます。</li>
+                    <li data-tip="db"><strong>Supabase</strong>：PostgreSQLを中心にしたオープンソースのバックエンド基盤。アプリにデータベース・ログイン・ファイル保存をまとめて用意し、データを自分の場所に置けます。</li>
+                    <li data-tip="fireworks"><strong>Fireworks AI</strong>：オープンなモデルを動かすことに特化したAIクラウド。Llama・DeepSeek・Qwenなどのオープンソースモデルを、APIで速く安く呼び出せます。</li>
+                    <li data-tip="hf"><strong>Hugging Face</strong>：「AI界のGitHub」とも呼ばれる、世界最大のオープンなAIモデルとデータセットのコミュニティ。公開されているほぼすべてのAIモデルを、ここで探し、試し、ダウンロードできます。</li>
                 </ul>
                 <button type="button" class="th-more" hidden>もっと見る ▾</button>
                 <div class="th-advice" data-if="lowspend" hidden>

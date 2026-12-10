@@ -101,11 +101,11 @@
                 <p class="th-sub">開發者常用</p>
                 <div class="th-opts">
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1.5" data-tip="github"><span>GitHub</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Vercel</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="deploy"><span>Cloudflare</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="vercel"><span>Vercel</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="cloudflare"><span>Cloudflare</span></label>
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="db"><span>Supabase</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Fireworks AI</span></label>
-                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="models"><span>Hugging Face</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="fireworks"><span>Fireworks AI</span></label>
+                    <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="hf"><span>Hugging Face</span></label>
                     <label class="th-opt"><input type="checkbox" name="acct" data-pts="1" data-tip="tokens"><span>OpenAI Platform／Claude Console（API）</span></label>
                 </div>
                 <div class="th-opts">
@@ -178,11 +178,13 @@
                 </div>
                 <h4 class="th-tips-title">名詞解釋</h4>
                 <ul class="th-tips">
-                    <li data-tip="tokens"><strong>API 額度（token）</strong>：訂閱，是你和 AI 聊天；買 token，是讓 AI 在你自己的工具裡替你工作。按用量付費，資料條款也比聊天服務清楚。</li>
-                    <li data-tip="github"><strong>GitHub</strong>：存放程式碼和每一次修改的地方。AI 寫的程式在這裡留下紀錄，改壞了也找得回來。</li>
-                    <li data-tip="deploy"><strong>Vercel、Cloudflare</strong>：把程式變成一個誰都能打開的網址。從「做出來」到「用起來」，就差這一步。</li>
-                    <li data-tip="db"><strong>Supabase</strong>：給你的 App 一個資料庫和登入功能，讓資料放在你自己的地方。</li>
-                    <li data-tip="models"><strong>Fireworks、Hugging Face</strong>：開放模型的入口。同一件事，可以換一個更便宜、或更合適的模型來做。</li>
+                    <li data-tip="tokens"><strong>API 額度（token）</strong>：OpenAI Platform、Claude Console 等開發者平台按用量計費的模型額度。訂閱是你和 AI 聊天；買 token，是讓 AI 在你自己的工具和程式裡替你工作。</li>
+                    <li data-tip="github"><strong>GitHub</strong>：全球最大的程式碼託管平台，屬於 Microsoft。存放程式碼和每一次修改的紀錄，AI 寫的程式改壞了也找得回來。</li>
+                    <li data-tip="vercel"><strong>Vercel</strong>：美國的網站部署平台，也是 Next.js 的開發者。把程式碼一鍵變成誰都能打開的網站，每次修改自動上線。</li>
+                    <li data-tip="cloudflare"><strong>Cloudflare</strong>：全球規模最大的網路基礎服務公司之一，以加速和資安防護聞名。替你的網站管理網域、加速和防護，也能直接託管網站與程式。</li>
+                    <li data-tip="db"><strong>Supabase</strong>：以 PostgreSQL 為核心的開源後端平台。一次給你的 App 資料庫、使用者登入和檔案儲存，資料放在你自己的地方。</li>
+                    <li data-tip="fireworks"><strong>Fireworks AI</strong>：專門執行開放模型的 AI 雲平台。用 API 呼叫 Llama、DeepSeek、Qwen 等開源模型，速度快、價格低。</li>
+                    <li data-tip="hf"><strong>Hugging Face</strong>：全球最大的開源 AI 模型與資料集社群，常被稱為「AI 界的 GitHub」。在這裡可以找到、試用、下載幾乎所有公開的 AI 模型。</li>
                 </ul>
                 <button type="button" class="th-more" hidden>更多 ▾</button>
                 <div class="th-advice" data-if="lowspend" hidden>
